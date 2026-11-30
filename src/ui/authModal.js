@@ -1,5 +1,5 @@
 import { h, icon } from "../dom.js";
-import { loginWithGoogle, loginWithEmail, signupWithEmail, logout } from "../firebase.js";
+import { loginWithGoogle, loginWithEmail, signupWithEmail, logout, lastAuthError, clearAuthError } from "../firebase.js";
 import { store } from "../storage.js";
 
 function friendlyAuthError(err) {
@@ -33,6 +33,10 @@ export function openAuthModal() {
     errorEl.textContent = msg;
     errorEl.hidden = !msg;
   };
+  if (lastAuthError) {
+    showError(friendlyAuthError(lastAuthError));
+    clearAuthError();
+  }
 
   let body;
   if (user) {

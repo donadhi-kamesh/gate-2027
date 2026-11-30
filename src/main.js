@@ -4,6 +4,8 @@ import { store } from "./storage.js";
 import { renderTracker } from "./ui/tracker.js";
 import { renderChapter } from "./ui/chapter.js";
 import { updateHeaderLive } from "./ui/header.js";
+import { onAuthError, lastAuthError } from "./firebase.js";
+import { openAuthModal } from "./ui/authModal.js";
 
 const appEl = document.getElementById("app");
 let chapters = {};
@@ -61,10 +63,14 @@ window.addEventListener("hashchange", () => render(false));
 
 async function boot() {
   store.init();
+  onAuthError(() => {
+    if (dataLoaded) openAuthModal();
+  });
   const data = await loadSyllabusData();
   chapters = data.chapters;
   dataLoaded = true;
   render(false);
+  if (lastAuthError) openAuthModal();
 }
 
 boot();

@@ -12,6 +12,7 @@
         "supportEmail": "donadhi.kamesh.12@gmail.com",
         "authorizedRedirectUris": [
           "https://gate-ec-2027-kamesh.firebaseapp.com/__/auth/handler",
+          "https://gate-2027-phi.vercel.app/__/auth/handler",
           "https://gate-2027-phi.vercel.app",
           "http://localhost:5173"
         ]
