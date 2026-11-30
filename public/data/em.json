@@ -1,0 +1,691 @@
+{
+  "id": "em",
+  "name": "Engineering Mathematics",
+  "section": "Section 1: Engineering Mathematics",
+  "approach": "Engineering Mathematics is the most predictable scoring area of the paper: the questions are short, formula-driven and repeat the same ideas year after year. Start with linear algebra and probability (they are also used in signals, control and communications), then calculus and differential equations, and leave complex analysis and vector calculus for last. Skip ExamSide's numerical-methods chapter; it is no longer in the syllabus.",
+  "chapters": [
+    {
+      "id": "em1",
+      "title": "Linear algebra",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Vector space, basis, linear dependence and independence, matrix algebra, eigen values and eigen vectors, rank, solution of linear equations - existence and uniqueness.",
+      "subtopics": [
+        "Vector space, subspace, span; checking closure under addition and scalar multiplication",
+        "Linear dependence and independence of a set of vectors (determinant / rank test)",
+        "Basis and dimension; dimension of the null space and column space",
+        "Matrix algebra: transpose, inverse, adjoint, symmetric, skew-symmetric, orthogonal matrices",
+        "Determinant properties (row operations, product rule, scaling)",
+        "Rank by row-echelon form; rank-nullity theorem",
+        "Consistency of Ax = b: unique, infinitely many or no solution",
+        "Homogeneous systems: when a non-trivial solution exists",
+        "Characteristic equation, eigenvalues and eigenvectors of 2x2 and 3x3 matrices",
+        "Eigenvalues of special matrices: triangular, symmetric, orthogonal, idempotent, nilpotent",
+        "Eigenvalues of A^k, A^{-1}, A + kI and of a polynomial p(A)",
+        "Cayley-Hamilton theorem: computing powers and inverses",
+        "Diagonalisation and algebraic vs geometric multiplicity"
+      ],
+      "formulas": [
+        {
+          "name": "Rank-nullity (A is m x n)",
+          "tex": "\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n"
+        },
+        {
+          "name": "Consistency of Ax = b (n unknowns)",
+          "tex": "\\rho(A)=\\rho([A\\,|\\,b]) \\Rightarrow \\text{consistent};\\quad \\rho = n \\Rightarrow \\text{unique},\\ \\rho < n \\Rightarrow \\infty \\text{ solutions}"
+        },
+        {
+          "name": "Characteristic equation",
+          "tex": "\\det(A - \\lambda I) = 0"
+        },
+        {
+          "name": "Trace and determinant from eigenvalues",
+          "tex": "\\sum_i \\lambda_i = \\operatorname{tr}(A),\\qquad \\prod_i \\lambda_i = \\det(A)"
+        },
+        {
+          "name": "2x2 characteristic equation",
+          "tex": "\\lambda^2 - (\\operatorname{tr}A)\\,\\lambda + \\det A = 0"
+        },
+        {
+          "name": "Eigenvalues of functions of A (same eigenvectors)",
+          "tex": "A^k \\to \\lambda^k,\\quad A^{-1} \\to \\tfrac{1}{\\lambda},\\quad A + kI \\to \\lambda + k,\\quad p(A) \\to p(\\lambda)"
+        },
+        {
+          "name": "Cayley-Hamilton theorem",
+          "tex": "p(\\lambda) = \\det(\\lambda I - A) \\;\\Rightarrow\\; p(A) = 0"
+        },
+        {
+          "name": "Inverse of a 2x2 matrix",
+          "tex": "\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}"
+        },
+        {
+          "name": "Determinant rules (A is n x n)",
+          "tex": "\\det(AB) = \\det A \\det B,\\quad \\det(kA) = k^n \\det A,\\quad \\det(A^{-1}) = \\frac{1}{\\det A}"
+        },
+        {
+          "name": "Adjoint relations (A is n x n)",
+          "tex": "A\\,\\operatorname{adj}(A) = \\det(A)\\, I,\\qquad \\det(\\operatorname{adj}A) = (\\det A)^{\\,n-1}"
+        },
+        {
+          "name": "Rank of a product",
+          "tex": "\\rho(AB) \\le \\min\\{\\rho(A), \\rho(B)\\}"
+        }
+      ],
+      "traps": [
+        "Rank-nullity uses the number of columns n, not the number of rows.",
+        "A repeated eigenvalue does not guarantee two independent eigenvectors; check the rank of A - lambda I.",
+        "For a 3x3 system, det(A) = 0 alone does not mean 'no solution'; compare rank(A) with rank of the augmented matrix.",
+        "Eigenvalues of A + B are not the sums of the eigenvalues of A and B unless the matrices share eigenvectors.",
+        "Row operations preserve rank and the solution set but change eigenvalues; never row-reduce before finding eigenvalues."
+      ],
+      "pyq": [
+        {
+          "label": "Linear Algebra",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/engineering-mathematics/linear-algebra"
+        }
+      ],
+      "pyqTip": "Expect eigenvalue shortcuts (trace, determinant, eigenvalues of powers or polynomials of A), rank and the nature of solutions of a linear system. Practise doing these from properties instead of full expansion.",
+      "read": "Gilbert Strang - Introduction to Linear Algebra (chapters on solving linear equations, vector spaces and eigenvalues); Kreyszig - Advanced Engineering Mathematics, 'Linear Algebra: Matrices, Vectors, Determinants. Linear Systems' and 'Matrix Eigenvalue Problems'",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "The matrix $A = \\begin{bmatrix} 3 & 1 \\\\ 2 & 2 \\end{bmatrix}$ has eigenvalues $\\lambda_1 \\ge \\lambda_2$. The value of $\\lambda_1$ is ____.",
+          "answer": "4 (range 3.99 to 4.01)",
+          "solution": "For a $2\\times2$ matrix the characteristic equation is $\\lambda^2 - (\\operatorname{tr}A)\\lambda + \\det A = 0$. Here $\\operatorname{tr}A = 3 + 2 = 5$ and $\\det A = 6 - 2 = 4$. So $\\lambda^2 - 5\\lambda + 4 = 0$, i.e. $(\\lambda - 4)(\\lambda - 1) = 0$. The eigenvalues are 4 and 1, so $\\lambda_1 = 4$. Check: $4 + 1 = 5 = \\operatorname{tr}A$ and $4 \\times 1 = 4 = \\det A$."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "Consider the system $x + y + z = 6$, $\\;x + 2y + 3z = 10$, $\\;x + 2y + kz = m$. The system has NO solution when",
+          "options": [
+            "(A) $k = 3,\\ m = 10$",
+            "(B) $k = 3,\\ m \\ne 10$",
+            "(C) $k \\ne 3$, for any $m$",
+            "(D) $k \\ne 3,\\ m = 10$"
+          ],
+          "answer": "(B)",
+          "solution": "The coefficient determinant is $\\det\\begin{bmatrix}1&1&1\\\\1&2&3\\\\1&2&k\\end{bmatrix} = k - 3$. If $k \\ne 3$ the determinant is non-zero, so the solution is unique for every $m$; this rules out (C) and (D). If $k = 3$, subtract the second equation from the third: $0 = m - 10$. When $m \\ne 10$ this is a contradiction, so $\\rho(A) = 2$ but $\\rho([A|b]) = 3$ and there is no solution. When $m = 10$ the third equation repeats the second, $\\rho(A) = \\rho([A|b]) = 2 < 3$, and there are infinitely many solutions. Hence the answer is (B)."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "Let $A = \\begin{bmatrix} 1 & 2 & 0 \\\\ 2 & 1 & 0 \\\\ 0 & 0 & 3 \\end{bmatrix}$. The value of $\\det\\left(A^3 - 2A^2 + I\\right)$ is ____.",
+          "answer": "-200 (range -200.5 to -199.5)",
+          "solution": "Do not multiply matrices; use eigenvalues. $A$ is block diagonal: the block $\\begin{bmatrix}1&2\\\\2&1\\end{bmatrix}$ has trace 2 and determinant $-3$, so its eigenvalues satisfy $\\lambda^2 - 2\\lambda - 3 = 0$, giving $3$ and $-1$. The third eigenvalue is 3. So the eigenvalues of $A$ are $3, -1, 3$. For a polynomial $p(\\lambda) = \\lambda^3 - 2\\lambda^2 + 1$, the eigenvalues of $p(A)$ are $p(\\lambda_i)$: $p(3) = 27 - 18 + 1 = 10$ and $p(-1) = -1 - 2 + 1 = -2$. The determinant is the product of eigenvalues: $10 \\times (-2) \\times 10 = -200$."
+        }
+      ]
+    },
+    {
+      "id": "em2",
+      "title": "Calculus",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Mean value theorems, theorems of integral calculus, evaluation of definite and improper integrals, partial derivatives, maxima and minima, multiple integrals, line, surface and volume integrals, Taylor series.",
+      "subtopics": [
+        "Limits, continuity and differentiability; L'Hospital's rule for 0/0 and infinity/infinity forms",
+        "Rolle's theorem, Lagrange's and Cauchy's mean value theorems: finding the point c",
+        "Fundamental theorem of calculus and differentiating an integral with variable limits",
+        "Definite integral properties: even/odd functions, f(a - x) substitution, periodicity",
+        "Improper integrals: convergence (p-test) and Gamma-function results",
+        "Taylor and Maclaurin series of standard functions; using them for limits and approximations",
+        "Partial derivatives, chain rule, Euler's theorem for homogeneous functions",
+        "Maxima and minima of one variable (first and second derivative tests, end points)",
+        "Maxima, minima and saddle points of two variables (rt - s^2 test)",
+        "Constrained extrema with Lagrange multipliers",
+        "Double and triple integrals; changing the order of integration",
+        "Change to polar, cylindrical and spherical coordinates (Jacobians)",
+        "Area and volume using multiple integrals"
+      ],
+      "formulas": [
+        {
+          "name": "Lagrange's mean value theorem",
+          "tex": "f'(c) = \\frac{f(b) - f(a)}{b - a},\\quad c \\in (a, b)"
+        },
+        {
+          "name": "Cauchy's mean value theorem",
+          "tex": "\\frac{f'(c)}{g'(c)} = \\frac{f(b) - f(a)}{g(b) - g(a)}"
+        },
+        {
+          "name": "Taylor series about x = a",
+          "tex": "f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x - a)^n"
+        },
+        {
+          "name": "Standard Maclaurin series",
+          "tex": "e^x = \\sum \\frac{x^n}{n!},\\quad \\sin x = x - \\frac{x^3}{3!} + \\cdots,\\quad \\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\cdots"
+        },
+        {
+          "name": "Leibniz rule (variable limits)",
+          "tex": "\\frac{d}{dx}\\int_{a(x)}^{b(x)} f(t)\\,dt = f(b(x))\\,b'(x) - f(a(x))\\,a'(x)"
+        },
+        {
+          "name": "Gamma integral (a > 0, n a non-negative integer)",
+          "tex": "\\int_0^{\\infty} x^n e^{-ax}\\,dx = \\frac{n!}{a^{n+1}},\\qquad \\int_{-\\infty}^{\\infty} e^{-x^2}dx = \\sqrt{\\pi}"
+        },
+        {
+          "name": "Useful definite-integral property",
+          "tex": "\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx"
+        },
+        {
+          "name": "p-test for improper integrals",
+          "tex": "\\int_1^{\\infty} \\frac{dx}{x^p} \\text{ converges} \\iff p > 1;\\qquad \\int_0^1 \\frac{dx}{x^p} \\text{ converges} \\iff p < 1"
+        },
+        {
+          "name": "Two-variable extremum test (r = f_xx, s = f_xy, t = f_yy at a critical point)",
+          "tex": "rt - s^2 > 0,\\ r > 0 \\Rightarrow \\min;\\quad rt - s^2 > 0,\\ r < 0 \\Rightarrow \\max;\\quad rt - s^2 < 0 \\Rightarrow \\text{saddle}"
+        },
+        {
+          "name": "Euler's theorem (f homogeneous of degree n)",
+          "tex": "x\\frac{\\partial f}{\\partial x} + y\\frac{\\partial f}{\\partial y} = n f"
+        },
+        {
+          "name": "Jacobians for change of variables",
+          "tex": "dx\\,dy = r\\,dr\\,d\\theta;\\qquad dV = r\\,dr\\,d\\theta\\,dz \\ (\\text{cyl.});\\qquad dV = r^2 \\sin\\theta\\,dr\\,d\\theta\\,d\\phi \\ (\\text{sph.})"
+        },
+        {
+          "name": "Wallis formula",
+          "tex": "\\int_0^{\\pi/2} \\sin^n x\\,dx = \\int_0^{\\pi/2} \\cos^n x\\,dx = \\frac{(n-1)(n-3)\\cdots}{n(n-2)\\cdots}\\times\\left(\\frac{\\pi}{2}\\ \\text{if } n \\text{ even}\\right)"
+        }
+      ],
+      "traps": [
+        "Global maximum or minimum on a closed interval must also check the end points, not only where f'(x) = 0.",
+        "When rt - s^2 = 0 the second-derivative test is inconclusive; do not call the point a saddle or an extremum without further checking.",
+        "Forgetting the Jacobian factor r when switching to polar coordinates is the most common multiple-integral error.",
+        "When changing the order of integration, redraw the region first; swapping the limits mechanically gives wrong bounds.",
+        "An improper integral with a singularity inside the interval (for example 1/x on [-1, 1]) must be split at the singularity before evaluating."
+      ],
+      "pyq": [
+        {
+          "label": "Calculus",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/engineering-mathematics/calculus"
+        }
+      ],
+      "pyqTip": "Typical questions ask for a limit, a mean-value point, a definite or improper integral, the maximum of a function, or a double integral that becomes easy after changing order or switching to polar form. Speed with standard integrals matters more than theory.",
+      "read": "B. S. Grewal - Higher Engineering Mathematics (chapters on differential calculus, partial differentiation and multiple integrals); Thomas' Calculus for concepts",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "Lagrange's mean value theorem is applied to $f(x) = x^3$ on the interval $[0, 2]$. The value of $c \\in (0, 2)$ guaranteed by the theorem is ____ (round to three decimal places).",
+          "answer": "1.155 (range 1.150 to 1.160)",
+          "solution": "The theorem gives $f'(c) = \\frac{f(2) - f(0)}{2 - 0} = \\frac{8 - 0}{2} = 4$. Since $f'(x) = 3x^2$, we need $3c^2 = 4$, so $c^2 = 4/3$. Taking the root inside $(0, 2)$: $c = 2/\\sqrt{3} \\approx 1.155$."
+        },
+        {
+          "level": 2,
+          "type": "MSQ",
+          "q": "For $f(x, y) = x^3 + y^3 - 3xy$ defined on $\\mathbb{R}^2$, which of the following statements is/are correct?",
+          "options": [
+            "(A) $(0, 0)$ is a saddle point of $f$",
+            "(B) $f$ has a local minimum at $(1, 1)$",
+            "(C) The local minimum value of $f$ is $-1$",
+            "(D) $f$ attains a global minimum on $\\mathbb{R}^2$"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "Critical points: $f_x = 3x^2 - 3y = 0$ and $f_y = 3y^2 - 3x = 0$, so $y = x^2$ and $x = y^2 = x^4$, giving real points $(0,0)$ and $(1,1)$. Second derivatives: $r = 6x$, $s = -3$, $t = 6y$. At $(0,0)$: $rt - s^2 = 0 - 9 < 0$, so it is a saddle point; (A) is true. At $(1,1)$: $rt - s^2 = 36 - 9 = 27 > 0$ and $r = 6 > 0$, so it is a local minimum with value $1 + 1 - 3 = -1$; (B) and (C) are true. Along the line $y = 0$, $f = x^3 \\to -\\infty$ as $x \\to -\\infty$, so there is no global minimum; (D) is false."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "The volume of the solid that lies above the plane $z = 0$, below the paraboloid $z = 4 - x^2 - y^2$ and inside the cylinder $x^2 + y^2 = 2x$ is ____ (round to two decimal places).",
+          "answer": "7.85 (range 7.80 to 7.90); exact value 5*pi/2",
+          "solution": "In polar coordinates the cylinder $x^2 + y^2 = 2x$ becomes $r = 2\\cos\\theta$ with $-\\pi/2 \\le \\theta \\le \\pi/2$. Inside it $r \\le 2$, so the paraboloid height $4 - r^2$ is non-negative and the solid sits on $z = 0$. Volume: $V = \\int_{-\\pi/2}^{\\pi/2}\\int_0^{2\\cos\\theta} (4 - r^2)\\, r\\,dr\\,d\\theta$. The inner integral is $\\left[2r^2 - r^4/4\\right]_0^{2\\cos\\theta} = 8\\cos^2\\theta - 4\\cos^4\\theta$. Using $\\int_{-\\pi/2}^{\\pi/2}\\cos^2\\theta\\,d\\theta = \\pi/2$ and $\\int_{-\\pi/2}^{\\pi/2}\\cos^4\\theta\\,d\\theta = 3\\pi/8$: $V = 8\\cdot\\frac{\\pi}{2} - 4\\cdot\\frac{3\\pi}{8} = 4\\pi - \\frac{3\\pi}{2} = \\frac{5\\pi}{2} \\approx 7.85$."
+        }
+      ]
+    },
+    {
+      "id": "em3",
+      "title": "Differential equations",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Linear differential equations, Euler-Cauchy equation, Nonhomogeneous equations, methods of solution using variation of parameters, complementary function and particular integral, partial differential equations, variable separable method, initial and boundary value problems.",
+      "subtopics": [
+        "Order, degree and linearity of a differential equation",
+        "First-order linear ODE with integrating factor; exact equations",
+        "Variable separable first-order equations",
+        "Constant-coefficient homogeneous ODEs: real, repeated and complex roots",
+        "Complementary function (CF) and particular integral (PI) for exponential, sinusoidal and polynomial inputs",
+        "Resonance case: PI when the input matches a root of the auxiliary equation",
+        "Euler-Cauchy equation via the substitution y = x^m (or x = e^t)",
+        "Wronskian and linear independence of solutions",
+        "Variation of parameters for inputs like sec x, tan x, e^x / x",
+        "Initial value problems: finding constants from y(0) and y'(0)",
+        "Boundary value problems and when a non-trivial solution exists",
+        "Classification of second-order PDEs: elliptic, parabolic, hyperbolic",
+        "Separation of variables for the 1-D heat and wave equations"
+      ],
+      "formulas": [
+        {
+          "name": "First-order linear ODE y' + P(x) y = Q(x)",
+          "tex": "y\\,e^{\\int P\\,dx} = \\int Q\\,e^{\\int P\\,dx}\\,dx + C"
+        },
+        {
+          "name": "Constant-coefficient roots m of the auxiliary equation",
+          "tex": "m_1 \\ne m_2: c_1e^{m_1x} + c_2e^{m_2x};\\quad m_1 = m_2 = m: (c_1 + c_2x)e^{mx};\\quad \\alpha \\pm j\\beta: e^{\\alpha x}(c_1\\cos\\beta x + c_2\\sin\\beta x)"
+        },
+        {
+          "name": "PI for exponential input (f(D) is the operator polynomial)",
+          "tex": "\\frac{1}{f(D)}e^{ax} = \\frac{e^{ax}}{f(a)}\\ (f(a) \\ne 0);\\qquad = \\frac{x\\,e^{ax}}{f'(a)}\\ (f(a) = 0)"
+        },
+        {
+          "name": "PI for sinusoidal input",
+          "tex": "\\frac{1}{f(D^2)}\\sin ax = \\frac{\\sin ax}{f(-a^2)}\\quad (f(-a^2) \\ne 0)"
+        },
+        {
+          "name": "Euler-Cauchy equation and its auxiliary equation",
+          "tex": "x^2y'' + a\\,x\\,y' + b\\,y = 0,\\quad y = x^m:\\ m^2 + (a - 1)m + b = 0"
+        },
+        {
+          "name": "Euler-Cauchy special roots",
+          "tex": "\\text{repeated } m: y = x^m(c_1 + c_2\\ln x);\\qquad m = \\alpha \\pm j\\beta: y = x^{\\alpha}\\left[c_1\\cos(\\beta\\ln x) + c_2\\sin(\\beta\\ln x)\\right]"
+        },
+        {
+          "name": "Wronskian",
+          "tex": "W(y_1, y_2) = y_1y_2' - y_1'y_2"
+        },
+        {
+          "name": "Variation of parameters for y'' + p(x)y' + q(x)y = R(x) (leading coefficient 1)",
+          "tex": "y_p = -y_1\\int \\frac{y_2 R}{W}\\,dx + y_2\\int \\frac{y_1 R}{W}\\,dx"
+        },
+        {
+          "name": "PDE type for A u_xx + B u_xy + C u_yy + ... = 0",
+          "tex": "B^2 - 4AC < 0: \\text{elliptic};\\quad = 0: \\text{parabolic};\\quad > 0: \\text{hyperbolic}"
+        },
+        {
+          "name": "1-D heat equation u_t = c^2 u_xx, u(0,t) = u(L,t) = 0",
+          "tex": "u(x,t) = \\sum_{n=1}^{\\infty} b_n \\sin\\frac{n\\pi x}{L}\\,e^{-c^2 n^2\\pi^2 t/L^2}"
+        },
+        {
+          "name": "1-D wave equation u_tt = c^2 u_xx, fixed ends, zero initial velocity",
+          "tex": "u(x,t) = \\sum_{n=1}^{\\infty} b_n \\sin\\frac{n\\pi x}{L}\\cos\\frac{n\\pi c\\,t}{L}"
+        }
+      ],
+      "traps": [
+        "Variation of parameters needs the equation in standard form with y'' coefficient 1; divide through first (this matters for Euler-Cauchy equations).",
+        "In Euler-Cauchy equations the auxiliary equation is m(m - 1) + a m + b = 0, not m^2 + a m + b = 0.",
+        "If the input e^{ax} has a matching root of the auxiliary equation, the PI needs an extra factor x (x^2 for a double root).",
+        "Apply initial conditions to the complete solution CF + PI, never to the CF alone.",
+        "For the heat equation each mode decays as e^{-c^2 n^2 pi^2 t / L^2}; it does not oscillate in time."
+      ],
+      "pyq": [
+        {
+          "label": "Differential Equations",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/engineering-mathematics/differential-equations"
+        },
+        {
+          "label": "Transform Theory",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/engineering-mathematics/transform-theory"
+        }
+      ],
+      "pyqTip": "Questions usually give an ODE with initial conditions and ask for y at a point, or ask for the form of the general solution. From the Transform Theory set, do the Laplace-transform-based ODE questions; the pure Fourier and z-transform ones are better practised under Signals and Systems.",
+      "read": "Kreyszig - Advanced Engineering Mathematics, 'First-Order ODEs', 'Second-Order Linear ODEs' and 'Partial Differential Equations (PDEs)'; B. S. Grewal - Higher Engineering Mathematics for practice",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A particular integral of $y'' - 5y' + 6y = e^{x}$ is",
+          "options": [
+            "(A) $\\dfrac{e^{x}}{2}$",
+            "(B) $\\dfrac{e^{x}}{12}$",
+            "(C) $-\\dfrac{e^{x}}{2}$",
+            "(D) $x\\,e^{x}$"
+          ],
+          "answer": "(A)",
+          "solution": "Write the equation as $f(D)y = e^x$ with $f(D) = D^2 - 5D + 6$. For an exponential input, $\\text{PI} = e^{ax}/f(a)$ provided $f(a) \\ne 0$. Here $a = 1$ and $f(1) = 1 - 5 + 6 = 2$. So $\\text{PI} = e^{x}/2$. The auxiliary roots are 2 and 3, so there is no resonance and no extra factor of $x$ is needed. Check: $y = e^x/2$ gives $\\frac{1}{2}(1 - 5 + 6)e^x = e^x$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "$y(x)$ satisfies $x^2y'' - 3xy' + 4y = 0$ for $x > 0$, with $y(1) = 1$ and $y'(1) = 0$. The value of $y(e)$ is ____ (round to two decimal places).",
+          "answer": "-7.39 (range -7.40 to -7.38); exact value -e^2",
+          "solution": "This is an Euler-Cauchy equation. Put $y = x^m$: $m(m - 1) - 3m + 4 = 0$, i.e. $m^2 - 4m + 4 = 0$, so $m = 2$ is a double root. The general solution is $y = x^2(c_1 + c_2\\ln x)$. From $y(1) = 1$: $c_1 = 1$. Differentiating, $y' = 2x(c_1 + c_2\\ln x) + c_2 x$, so $y'(1) = 2c_1 + c_2 = 0$ and $c_2 = -2$. Thus $y = x^2(1 - 2\\ln x)$, and $y(e) = e^2(1 - 2) = -e^2 \\approx -7.39$."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "$y(x)$ satisfies $y'' + y = \\sec x$ for $0 \\le x < \\pi/2$, with $y(0) = 0$ and $y'(0) = 0$. The value of $y(\\pi/4)$ is ____ (round to three decimal places).",
+          "answer": "0.310 (range 0.305 to 0.315)",
+          "solution": "The CF is $c_1\\cos x + c_2\\sin x$, so take $y_1 = \\cos x$, $y_2 = \\sin x$, with Wronskian $W = \\cos^2 x + \\sin^2 x = 1$. The undetermined-coefficients method fails for $\\sec x$, so use variation of parameters with $R = \\sec x$: $y_p = -\\cos x\\int \\sin x\\sec x\\,dx + \\sin x\\int \\cos x\\sec x\\,dx = -\\cos x\\int\\tan x\\,dx + \\sin x\\int 1\\,dx = \\cos x\\ln(\\cos x) + x\\sin x$. Now $y_p(0) = 0$ and $y_p'(x) = -\\sin x\\ln(\\cos x) - \\sin x + \\sin x + x\\cos x$, so $y_p'(0) = 0$. Both initial conditions are already met, so $c_1 = c_2 = 0$ and $y = x\\sin x + \\cos x\\ln(\\cos x)$. At $x = \\pi/4$: $y = \\frac{\\pi}{4}\\cdot\\frac{1}{\\sqrt2} + \\frac{1}{\\sqrt2}\\ln\\frac{1}{\\sqrt2} = 0.5554 - 0.2451 = 0.310$."
+        }
+      ]
+    },
+    {
+      "id": "em4",
+      "title": "Vector analysis",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Vectors in plane and space, vector operations, gradient, divergence and curl, Gauss's, Green's and Stokes' theorems.",
+      "subtopics": [
+        "Dot and cross products; angle between vectors, projection",
+        "Scalar triple product and volume of a parallelepiped; coplanarity test",
+        "Gradient of a scalar field; unit normal to a surface",
+        "Directional derivative and the direction of maximum increase",
+        "Divergence and curl; solenoidal and irrotational fields",
+        "Vector identities: div curl = 0, curl grad = 0, Laplacian",
+        "Conservative fields and potential functions; path independence",
+        "Line integrals along straight lines, circles and parametric curves",
+        "Surface integrals and flux through simple surfaces",
+        "Green's theorem in the plane (including area of a region)",
+        "Gauss divergence theorem for closed surfaces",
+        "Stokes' theorem relating circulation and curl"
+      ],
+      "formulas": [
+        {
+          "name": "Gradient and directional derivative along unit vector a",
+          "tex": "\\nabla f = \\frac{\\partial f}{\\partial x}\\hat{i} + \\frac{\\partial f}{\\partial y}\\hat{j} + \\frac{\\partial f}{\\partial z}\\hat{k},\\qquad D_{\\hat a}f = \\nabla f\\cdot\\hat{a}"
+        },
+        {
+          "name": "Divergence",
+          "tex": "\\nabla\\cdot\\vec F = \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y} + \\frac{\\partial F_z}{\\partial z}"
+        },
+        {
+          "name": "Curl",
+          "tex": "\\nabla\\times\\vec F = \\begin{vmatrix} \\hat i & \\hat j & \\hat k \\\\ \\partial_x & \\partial_y & \\partial_z \\\\ F_x & F_y & F_z \\end{vmatrix}"
+        },
+        {
+          "name": "Key identities",
+          "tex": "\\nabla\\cdot(\\nabla\\times\\vec F) = 0,\\qquad \\nabla\\times(\\nabla f) = \\vec 0,\\qquad \\nabla\\cdot\\nabla f = \\nabla^2 f"
+        },
+        {
+          "name": "Unit normal to the surface phi(x, y, z) = c",
+          "tex": "\\hat n = \\frac{\\nabla\\phi}{|\\nabla\\phi|}"
+        },
+        {
+          "name": "Scalar triple product (volume of parallelepiped)",
+          "tex": "\\vec a\\cdot(\\vec b\\times\\vec c) = \\begin{vmatrix} a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\\\ c_1 & c_2 & c_3 \\end{vmatrix}"
+        },
+        {
+          "name": "Gauss divergence theorem (outward normal)",
+          "tex": "\\oint_S \\vec F\\cdot d\\vec S = \\iiint_V (\\nabla\\cdot\\vec F)\\,dV"
+        },
+        {
+          "name": "Stokes' theorem (right-hand rule orientation)",
+          "tex": "\\oint_C \\vec F\\cdot d\\vec r = \\iint_S (\\nabla\\times\\vec F)\\cdot d\\vec S"
+        },
+        {
+          "name": "Green's theorem (C counter-clockwise)",
+          "tex": "\\oint_C (M\\,dx + N\\,dy) = \\iint_R \\left(\\frac{\\partial N}{\\partial x} - \\frac{\\partial M}{\\partial y}\\right)dA"
+        },
+        {
+          "name": "Area enclosed by a closed curve (counter-clockwise)",
+          "tex": "A = \\frac{1}{2}\\oint_C (x\\,dy - y\\,dx)"
+        },
+        {
+          "name": "Conservative field (simply connected region)",
+          "tex": "\\nabla\\times\\vec F = \\vec 0 \\iff \\vec F = \\nabla\\phi \\iff \\int_A^B \\vec F\\cdot d\\vec r = \\phi(B) - \\phi(A)"
+        }
+      ],
+      "traps": [
+        "Directional derivative needs a unit vector; divide the given direction by its magnitude first.",
+        "Green's theorem gives the counter-clockwise integral; a clockwise path flips the sign.",
+        "The divergence theorem needs a closed surface; for an open surface, close it, apply the theorem, then subtract the flux through the added caps.",
+        "In Stokes' theorem the normal of the surface and the direction of the curve must follow the right-hand rule.",
+        "Zero curl implies path independence only on a simply connected region."
+      ],
+      "pyq": [
+        {
+          "label": "Vector Calculus",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/engineering-mathematics/vector-calculus"
+        }
+      ],
+      "pyqTip": "Common asks are a directional derivative, divergence or curl at a point, and a line or surface integral that collapses quickly with Green's, Stokes' or Gauss's theorem. Always check first whether a theorem turns a hard integral into an easy one.",
+      "read": "Kreyszig - Advanced Engineering Mathematics, 'Vector Differential Calculus. Grad, Div, Curl' and 'Vector Integral Calculus. Integral Theorems'",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "For $\\vec F = x^2y\\,\\hat i + yz\\,\\hat j + xz^2\\,\\hat k$, the value of $\\nabla\\cdot\\vec F$ at the point $(1, 1, 1)$ is ____.",
+          "answer": "5 (range 4.99 to 5.01)",
+          "solution": "$\\nabla\\cdot\\vec F = \\frac{\\partial}{\\partial x}(x^2y) + \\frac{\\partial}{\\partial y}(yz) + \\frac{\\partial}{\\partial z}(xz^2) = 2xy + z + 2xz$. At $(1,1,1)$ this is $2 + 1 + 2 = 5$."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "$C$ is the boundary of the upper half of the unit disk ($x^2 + y^2 \\le 1$, $y \\ge 0$), traversed counter-clockwise. The value of $\\oint_C \\left(y^2\\,dx + 3xy\\,dy\\right)$ is",
+          "options": [
+            "(A) 0",
+            "(B) $\\dfrac{1}{3}$",
+            "(C) $\\dfrac{2}{3}$",
+            "(D) $\\dfrac{\\pi}{2}$"
+          ],
+          "answer": "(C)",
+          "solution": "Use Green's theorem with $M = y^2$ and $N = 3xy$: $\\frac{\\partial N}{\\partial x} - \\frac{\\partial M}{\\partial y} = 3y - 2y = y$. So the integral equals $\\iint_R y\\,dA$ over the half disk. In polar form: $\\int_0^{\\pi}\\int_0^1 (r\\sin\\theta)\\,r\\,dr\\,d\\theta = \\frac{1}{3}\\int_0^{\\pi}\\sin\\theta\\,d\\theta = \\frac{1}{3}\\cdot 2 = \\frac{2}{3}$. A direct check along the semicircle and the diameter gives the same value."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "$\\vec F = xy^2\\,\\hat i + x^2y\\,\\hat j + z\\,\\hat k$. $S$ is the curved (side) surface only of the cylinder $x^2 + y^2 = 4$, $0 \\le z \\le 3$, with outward normal. The flux $\\iint_S \\vec F\\cdot d\\vec S$ is ____ (round to one decimal place).",
+          "answer": "75.4 (range 75.2 to 75.6); exact value 24*pi",
+          "solution": "Close the surface with the top disk ($z = 3$) and bottom disk ($z = 0$) and apply the divergence theorem. $\\nabla\\cdot\\vec F = y^2 + x^2 + 1 = r^2 + 1$. Total outward flux $= \\int_0^3\\int_0^{2\\pi}\\int_0^2 (r^2 + 1)\\,r\\,dr\\,d\\theta\\,dz = 3\\cdot 2\\pi\\cdot\\left[\\frac{r^4}{4} + \\frac{r^2}{2}\\right]_0^2 = 6\\pi(4 + 2) = 36\\pi$. Top disk: normal $\\hat k$, $\\vec F\\cdot\\hat k = z = 3$, area $4\\pi$, flux $12\\pi$. Bottom disk: normal $-\\hat k$, $\\vec F\\cdot(-\\hat k) = -z = 0$, flux 0. Curved surface flux $= 36\\pi - 12\\pi - 0 = 24\\pi \\approx 75.4$. Direct check: on the side $\\hat n = (x, y, 0)/2$, so $\\vec F\\cdot\\hat n = x^2y^2 = 16\\cos^2\\theta\\sin^2\\theta$, and $\\int_0^3\\int_0^{2\\pi} 16\\cos^2\\theta\\sin^2\\theta\\cdot 2\\,d\\theta\\,dz = 96\\cdot\\frac{\\pi}{4} = 24\\pi$."
+        }
+      ]
+    },
+    {
+      "id": "em5",
+      "title": "Complex analysis",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Analytic functions, Cauchy's integral theorem, Cauchy's integral formula, sequences, series, convergence tests, Taylor and Laurent series, residue theorem.",
+      "subtopics": [
+        "Complex numbers: modulus, argument, polar and exponential forms, roots of unity",
+        "Analytic functions and the Cauchy-Riemann equations (Cartesian and polar)",
+        "Harmonic functions and finding the harmonic conjugate",
+        "Constructing f(z) from u or v (Milne-Thomson method)",
+        "Sequences and series: convergence, ratio test, root test, comparison test",
+        "Radius of convergence of a power series",
+        "Taylor series of analytic functions",
+        "Laurent series in different annular regions",
+        "Zeros, poles (order) and essential singularities; removable singularities",
+        "Cauchy's integral theorem and when a contour integral is zero",
+        "Cauchy's integral formula and its derivative form",
+        "Residues at simple and higher-order poles",
+        "Residue theorem for contour integrals and real integrals"
+      ],
+      "formulas": [
+        {
+          "name": "Cauchy-Riemann equations, f = u + jv",
+          "tex": "u_x = v_y,\\qquad u_y = -v_x"
+        },
+        {
+          "name": "Cauchy-Riemann equations (polar form)",
+          "tex": "u_r = \\frac{1}{r}v_\\theta,\\qquad v_r = -\\frac{1}{r}u_\\theta"
+        },
+        {
+          "name": "Cauchy's integral theorem (f analytic on and inside C)",
+          "tex": "\\oint_C f(z)\\,dz = 0"
+        },
+        {
+          "name": "Cauchy's integral formula and derivative form (a inside C)",
+          "tex": "\\oint_C \\frac{f(z)}{(z - a)^{n+1}}\\,dz = \\frac{2\\pi j}{n!}f^{(n)}(a)"
+        },
+        {
+          "name": "Residue at a simple pole",
+          "tex": "\\operatorname{Res}_{z=a} f = \\lim_{z\\to a}(z - a)f(z) = \\frac{p(a)}{q'(a)}\\ \\text{ for } f = \\frac{p}{q}"
+        },
+        {
+          "name": "Residue at a pole of order m",
+          "tex": "\\operatorname{Res}_{z=a} f = \\frac{1}{(m-1)!}\\lim_{z\\to a}\\frac{d^{m-1}}{dz^{m-1}}\\left[(z - a)^m f(z)\\right]"
+        },
+        {
+          "name": "Residue theorem (C counter-clockwise)",
+          "tex": "\\oint_C f(z)\\,dz = 2\\pi j\\sum \\operatorname{Res}(\\text{poles inside } C)"
+        },
+        {
+          "name": "Geometric series (basis of most Laurent expansions)",
+          "tex": "\\frac{1}{1 - w} = \\sum_{n=0}^{\\infty} w^n,\\quad |w| < 1"
+        },
+        {
+          "name": "Ratio test and radius of convergence of sum a_n z^n",
+          "tex": "\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| < 1 \\Rightarrow \\text{converges};\\qquad R = \\lim_{n\\to\\infty}\\left|\\frac{a_n}{a_{n+1}}\\right|"
+        },
+        {
+          "name": "Trigonometric integrals with z = e^{j theta}",
+          "tex": "\\cos\\theta = \\frac{z + z^{-1}}{2},\\quad \\sin\\theta = \\frac{z - z^{-1}}{2j},\\quad d\\theta = \\frac{dz}{jz}"
+        },
+        {
+          "name": "Real integral via upper-half-plane residues (deg Q >= deg P + 1, Jordan's lemma, m > 0)",
+          "tex": "\\int_{-\\infty}^{\\infty}\\frac{P(x)}{Q(x)}e^{jmx}\\,dx = 2\\pi j\\sum \\operatorname{Res}_{\\operatorname{Im} z > 0}\\left[\\frac{P(z)}{Q(z)}e^{jmz}\\right]"
+        }
+      ],
+      "traps": [
+        "Only poles inside the contour count; check |a| against the contour radius for each pole.",
+        "The Cauchy-Riemann equations are necessary but not sufficient; the partial derivatives must also be continuous.",
+        "A Laurent series depends on the annulus; the same function has different expansions for |z| < 1 and |z| > 1.",
+        "For a pole of order m, multiply by (z - a)^m and differentiate m - 1 times; using the simple-pole formula gives a wrong residue.",
+        "The harmonic series 1/n diverges even though its terms go to zero; a zero limit of terms is not enough for convergence."
+      ],
+      "pyq": [
+        {
+          "label": "Complex Variable",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/engineering-mathematics/complex-variable"
+        }
+      ],
+      "pyqTip": "Most questions are contour integrals settled by Cauchy's formula or the residue theorem, plus analyticity checks with the Cauchy-Riemann equations. Practise identifying which poles lie inside the contour quickly.",
+      "read": "Kreyszig - Advanced Engineering Mathematics, 'Complex Numbers and Functions', 'Complex Integration', 'Power Series, Taylor Series' and 'Laurent Series. Residue Integration'",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "With $z = x + jy$, which of the following functions is analytic everywhere in the complex plane?",
+          "options": [
+            "(A) $f = x^2 - y^2 + j\\,2xy$",
+            "(B) $f = x^2 + y^2$",
+            "(C) $f = x - jy$",
+            "(D) $f = x^2 - y^2 - j\\,2xy$"
+          ],
+          "answer": "(A)",
+          "solution": "Test the Cauchy-Riemann equations $u_x = v_y$, $u_y = -v_x$. (A): $u = x^2 - y^2$, $v = 2xy$; $u_x = 2x = v_y$ and $u_y = -2y = -v_x$, so it holds everywhere (this is $z^2$). (B): $u = x^2 + y^2$, $v = 0$; $u_x = 2x \\ne 0$ except at $x = 0$, so it fails. (C): $u_x = 1$ but $v_y = -1$, fails (this is $\\bar z$). (D) is $\\bar z^{\\,2}$: $u_x = 2x$ but $v_y = -2x$, so it fails except at $x = 0$. Only (A) is analytic everywhere."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "$I = \\oint_C \\dfrac{z^2 + 1}{(z - 1)(z - 2)}\\,dz$, where $C$ is the circle $|z| = 3$ traversed counter-clockwise. The value of $\\dfrac{I}{\\pi j}$ is ____.",
+          "answer": "6 (range 5.99 to 6.01)",
+          "solution": "Both poles, $z = 1$ and $z = 2$, lie inside $|z| = 3$. Residue at $z = 1$: $\\frac{1 + 1}{1 - 2} = -2$. Residue at $z = 2$: $\\frac{4 + 1}{2 - 1} = 5$. Sum of residues $= 3$. By the residue theorem $I = 2\\pi j\\times 3 = 6\\pi j$, so $I/(\\pi j) = 6$."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "The value of $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{\\cos x}{x^2 + 1}\\,dx$ is ____ (round to three decimal places).",
+          "answer": "1.156 (range 1.150 to 1.160); exact value pi/e",
+          "solution": "Write $\\cos x = \\operatorname{Re}(e^{jx})$ and consider $\\oint \\frac{e^{jz}}{z^2 + 1}dz$ over a large semicircle in the upper half-plane. Because $|e^{jz}| = e^{-y} \\le 1$ there and the denominator grows like $R^2$, the arc contribution tends to zero (Jordan's lemma). The only pole in the upper half-plane is $z = j$, with residue $\\frac{e^{j\\cdot j}}{2j} = \\frac{e^{-1}}{2j}$. So $\\int_{-\\infty}^{\\infty}\\frac{e^{jx}}{x^2 + 1}dx = 2\\pi j\\cdot\\frac{e^{-1}}{2j} = \\frac{\\pi}{e}$. This is real, so the $\\sin x$ part (an odd integrand) contributes zero and the required integral is $\\pi/e \\approx 1.156$."
+        }
+      ]
+    },
+    {
+      "id": "em6",
+      "title": "Probability and statistics",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Mean, median, mode, standard deviation, combinatorial probability, probability distributions, binomial distribution, Poisson distribution, exponential distribution, normal distribution, joint and conditional probability, correlation and regression analysis.",
+      "subtopics": [
+        "Mean, median, mode, variance and standard deviation of data and of random variables",
+        "Counting: permutations, combinations, arrangements with repetition",
+        "Axioms of probability, addition rule, mutually exclusive vs independent events",
+        "Conditional probability, total probability theorem, Bayes' theorem",
+        "Discrete and continuous random variables; PMF, PDF, CDF and their properties",
+        "Expectation and variance rules: E[aX + b], Var(aX + b), sums of independent variables",
+        "Binomial distribution and when to use it",
+        "Poisson distribution and Poisson approximation to binomial",
+        "Exponential distribution and the memoryless property",
+        "Uniform and normal distributions; standardising with Z",
+        "Joint PMF/PDF, marginals, independence, conditional distributions",
+        "Covariance and correlation coefficient",
+        "Least-squares regression lines (y on x and x on y) and their relation to r"
+      ],
+      "formulas": [
+        {
+          "name": "Variance",
+          "tex": "\\sigma^2 = E[X^2] - (E[X])^2,\\qquad \\operatorname{Var}(aX + b) = a^2\\operatorname{Var}(X)"
+        },
+        {
+          "name": "Conditional probability and Bayes' theorem",
+          "tex": "P(A|B) = \\frac{P(A\\cap B)}{P(B)},\\qquad P(A_i|B) = \\frac{P(B|A_i)P(A_i)}{\\sum_k P(B|A_k)P(A_k)}"
+        },
+        {
+          "name": "Binomial",
+          "tex": "P(X = k) = \\binom{n}{k}p^k(1 - p)^{n-k},\\quad \\mu = np,\\quad \\sigma^2 = np(1 - p)"
+        },
+        {
+          "name": "Poisson",
+          "tex": "P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!},\\quad \\mu = \\sigma^2 = \\lambda"
+        },
+        {
+          "name": "Exponential (rate lambda)",
+          "tex": "f(x) = \\lambda e^{-\\lambda x}\\ (x \\ge 0),\\quad P(X > x) = e^{-\\lambda x},\\quad \\mu = \\frac{1}{\\lambda},\\quad \\sigma^2 = \\frac{1}{\\lambda^2}"
+        },
+        {
+          "name": "Uniform on (a, b)",
+          "tex": "\\mu = \\frac{a + b}{2},\\qquad \\sigma^2 = \\frac{(b - a)^2}{12}"
+        },
+        {
+          "name": "Normal and standardisation",
+          "tex": "f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}},\\qquad Z = \\frac{X - \\mu}{\\sigma}"
+        },
+        {
+          "name": "Normal: 68-95-99.7 rule",
+          "tex": "P(|X - \\mu| < \\sigma,\\ 2\\sigma,\\ 3\\sigma) \\approx 0.683,\\ 0.954,\\ 0.997"
+        },
+        {
+          "name": "Empirical mean-median-mode relation (moderately skewed data)",
+          "tex": "\\text{Mode} \\approx 3\\,\\text{Median} - 2\\,\\text{Mean}"
+        },
+        {
+          "name": "Correlation coefficient",
+          "tex": "r = \\frac{\\operatorname{Cov}(X, Y)}{\\sigma_X\\sigma_Y},\\qquad -1 \\le r \\le 1"
+        },
+        {
+          "name": "Regression lines (both pass through the means)",
+          "tex": "y - \\bar y = b_{yx}(x - \\bar x),\\ b_{yx} = r\\frac{\\sigma_y}{\\sigma_x};\\qquad x - \\bar x = b_{xy}(y - \\bar y),\\ b_{xy} = r\\frac{\\sigma_x}{\\sigma_y}"
+        },
+        {
+          "name": "r from regression coefficients",
+          "tex": "r^2 = b_{yx}\\,b_{xy},\\quad \\operatorname{sign}(r) = \\operatorname{sign}(b_{yx}) = \\operatorname{sign}(b_{xy})"
+        }
+      ],
+      "traps": [
+        "Mutually exclusive events (cannot both happen) are not the same as independent events (P(A and B) = P(A)P(B)).",
+        "Var(X - Y) = Var(X) + Var(Y) for independent X and Y; the variances add, they do not subtract.",
+        "For a continuous random variable P(X = a) = 0, so < and <= give the same probability.",
+        "When given two regression lines, the assignment of 'y on x' and 'x on y' must make b_yx * b_xy <= 1; try both and keep the valid one.",
+        "'At least one' problems are fastest as 1 - P(none)."
+      ],
+      "pyq": [
+        {
+          "label": "Probability and Statistics",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/engineering-mathematics/probability-and-statistics"
+        }
+      ],
+      "pyqTip": "Expect combinatorial probability, conditional probability or Bayes, expected value from a PDF, and Poisson/exponential/normal distribution questions. Correlation and regression are now explicit in the syllabus, so practise them from the problems here even if few old questions exist.",
+      "read": "Sheldon Ross - A First Course in Probability; Kreyszig - Advanced Engineering Mathematics, 'Data Analysis. Probability Theory' and 'Mathematical Statistics' (regression and correlation)",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "Two fair six-sided dice are thrown. The probability that the sum of the numbers shown is 8 is ____ (round to three decimal places).",
+          "answer": "0.139 (range 0.135 to 0.142); exact value 5/36",
+          "solution": "There are $6\\times6 = 36$ equally likely outcomes. The pairs with sum 8 are $(2,6), (3,5), (4,4), (5,3), (6,2)$, which is 5 outcomes. So the probability is $5/36 \\approx 0.139$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "Packets arrive at a router as a Poisson process with an average of 2 packets per millisecond. The probability that at least 2 packets arrive in a given millisecond is ____ (round to three decimal places).",
+          "answer": "0.594 (range 0.590 to 0.598)",
+          "solution": "The count $X$ in one millisecond is Poisson with $\\lambda = 2$. Use the complement: $P(X \\ge 2) = 1 - P(X = 0) - P(X = 1)$. $P(X = 0) = e^{-2}$ and $P(X = 1) = 2e^{-2}$. So $P(X \\ge 2) = 1 - 3e^{-2} = 1 - 3(0.1353) = 0.594$."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "The two least-squares regression lines for a bivariate data set are $9x + 10y = 77$ and $5x + 2y = 25$. Which of the following is/are correct?",
+          "options": [
+            "(A) $\\bar x = 3$",
+            "(B) $\\bar y = 5$",
+            "(C) The correlation coefficient is $r = -0.6$",
+            "(D) $5x + 2y = 25$ is the regression line of $y$ on $x$"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "Both regression lines pass through $(\\bar x, \\bar y)$, so solve them together: from $5x + 2y = 25$, $y = (25 - 5x)/2$; substituting, $9x + 5(25 - 5x) = 77$ gives $x = 3$, $y = 5$. So (A) and (B) are true. Now decide which line is which. Option 1: $9x + 10y = 77$ is $y$ on $x$, giving $b_{yx} = -0.9$, and $5x + 2y = 25$ is $x$ on $y$, i.e. $x = 5 - 0.4y$, giving $b_{xy} = -0.4$; then $r^2 = 0.36 \\le 1$, which is valid. Option 2 (the other way round) gives $b_{yx} = -2.5$ and $b_{xy} = -10/9$, so $r^2 = 25/9 > 1$, which is impossible. Hence $r^2 = 0.36$ and, since both coefficients are negative, $r = -0.6$; (C) is true. Option 1 also shows $5x + 2y = 25$ is the line of $x$ on $y$, so (D) is false."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,673 @@
+{
+  "id": "ed",
+  "name": "Electronic Devices",
+  "section": "Section 3: Electronic Devices",
+  "approach": "Start with carrier concentration and transport, because every device formula (junction, BJT, MOSFET, solar cell) is built from them. Most GATE device questions are one- or two-step numericals, so learn each formula with its units and practise with the stated constants until built-in potential, depletion width, threshold voltage and MOSFET currents are routine. The pn junction and MOS capacitor/MOSFET carry the most weight; the optoelectronic chapter is new and quick to score once its few formulas are known.",
+  "chapters": [
+    {
+      "id": "ed1",
+      "title": "Energy bands and carrier concentration",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Formation of energy bands in solids, energy bands in intrinsic and extrinsic semiconductors, equilibrium carrier concentration, direct and indirect band-gap semiconductors.",
+      "subtopics": [
+        "How discrete atomic levels split into bands; conductor vs semiconductor vs insulator by band gap",
+        "Intrinsic semiconductor: electrons and holes in equal numbers, meaning of $n_i$",
+        "Temperature dependence of $n_i$ ($\\propto T^{3/2}e^{-E_g/2kT}$)",
+        "Donors and acceptors; complete ionization at room temperature",
+        "Fermi-Dirac distribution and the Boltzmann approximation",
+        "Effective density of states $N_C$, $N_V$; $n_0 = N_C e^{-(E_C-E_F)/kT}$",
+        "Mass-action law $n_0p_0=n_i^2$ and finding the minority carrier density",
+        "Fermi level position from doping: $E_F-E_i$ for n-type and p-type",
+        "Compensated semiconductors: net doping $|N_D-N_A|$",
+        "Charge neutrality when $n_i$ is comparable to doping (high temperature)",
+        "Freeze-out, extrinsic and intrinsic temperature regions",
+        "Direct vs indirect band gap: E-k picture, phonon involvement, why GaAs emits light and Si does not",
+        "Effective mass and the small offset of $E_i$ from midgap"
+      ],
+      "formulas": [
+        {
+          "name": "Electron concentration (Boltzmann)",
+          "tex": "n_0 = N_C\\, e^{-(E_C-E_F)/kT} = n_i\\, e^{(E_F-E_i)/kT}"
+        },
+        {
+          "name": "Hole concentration (Boltzmann)",
+          "tex": "p_0 = N_V\\, e^{-(E_F-E_V)/kT} = n_i\\, e^{(E_i-E_F)/kT}"
+        },
+        {
+          "name": "Mass-action law",
+          "tex": "n_0 p_0 = n_i^2"
+        },
+        {
+          "name": "Intrinsic concentration",
+          "tex": "n_i = \\sqrt{N_C N_V}\\, e^{-E_g/2kT} \\propto T^{3/2} e^{-E_g/2kT}"
+        },
+        {
+          "name": "Fermi level, n-type ($N_D \\gg n_i$)",
+          "tex": "E_F - E_i = kT \\ln\\frac{N_D}{n_i}"
+        },
+        {
+          "name": "Fermi level, p-type ($N_A \\gg n_i$)",
+          "tex": "E_i - E_F = kT \\ln\\frac{N_A}{n_i}"
+        },
+        {
+          "name": "Charge neutrality (general, full ionization)",
+          "tex": "n_0 = \\frac{N_D-N_A}{2} + \\sqrt{\\left(\\frac{N_D-N_A}{2}\\right)^2 + n_i^2}"
+        },
+        {
+          "name": "Fermi-Dirac distribution",
+          "tex": "f(E) = \\frac{1}{1+e^{(E-E_F)/kT}}"
+        },
+        {
+          "name": "Intrinsic level offset from midgap",
+          "tex": "E_i - \\frac{E_C+E_V}{2} = \\frac{3}{4}kT\\ln\\frac{m_p^*}{m_n^*}"
+        },
+        {
+          "name": "Photon energy and wavelength",
+          "tex": "\\lambda\\,(\\mu m) = \\frac{1.24}{E_g\\,(\\text{eV})}"
+        }
+      ],
+      "traps": [
+        "Doping does not change $n_0p_0$ at equilibrium; it is always $n_i^2$ (in non-degenerate material).",
+        "For compensated material use the net doping $|N_D-N_A|$, not the larger of the two.",
+        "When $n_i$ is comparable to the doping (high temperature), $n_0 \\approx N_D$ is wrong; solve the charge-neutrality quadratic.",
+        "$E_F-E_i$ in eV equals $kT/q$ (in V) times the log; do not mix eV and J when $k$ is in J/K.",
+        "Direct band gap means the conduction-band minimum and valence-band maximum are at the same $k$, not that the gap is small."
+      ],
+      "pyq": [
+        {
+          "label": "Semiconductor Physics",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electronic-devices-and-vlsi/semiconductor-physics"
+        }
+      ],
+      "pyqTip": "GATE asks short numericals on carrier concentration, Fermi-level position and $n_i$ vs temperature, plus conceptual MCQs on direct/indirect gaps and band diagrams. Master the mass-action law and the log formula for $E_F$ first.",
+      "read": "Streetman and Banerjee, Solid State Electronic Devices, chapter 'Energy Bands and Charge Carriers in Semiconductors'; or Pierret, Semiconductor Device Fundamentals, chapters on carrier modeling.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MSQ",
+          "q": "Which of the following statements are correct for semiconductors in thermal equilibrium?",
+          "options": [
+            "(A) GaAs is a direct band-gap semiconductor.",
+            "(B) Silicon is an indirect band-gap semiconductor.",
+            "(C) In an indirect band-gap semiconductor, a band-to-band transition needs a phonon to conserve crystal momentum.",
+            "(D) Adding donor atoms to intrinsic Si increases the product $n_0p_0$."
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "GaAs has its conduction-band minimum and valence-band maximum at the same $k$ (the $\\Gamma$ point), so it is direct; (A) is correct. Silicon's conduction-band minimum lies away from $k=0$, so it is indirect; (B) is correct. In an indirect material the electron must change its crystal momentum during the transition, and a photon carries almost none, so a phonon must take part; (C) is correct. At equilibrium $n_0p_0 = n_i^2$ regardless of doping: donors raise $n_0$ and lower $p_0$ in the same ratio, so (D) is wrong."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A silicon sample at 300 K is doped with $N_A = 2\\times10^{16}\\ \\text{cm}^{-3}$ and $N_D = 5\\times10^{15}\\ \\text{cm}^{-3}$. Take $n_i = 1.5\\times10^{10}\\ \\text{cm}^{-3}$, $kT/q = 0.0259$ V and full ionization. The position of the intrinsic level above the Fermi level, $E_i - E_F$, in eV is ______ (round to 3 decimals).",
+          "answer": "0.358 (range 0.355 to 0.361)",
+          "solution": "The sample is compensated and net p-type: $p_0 \\approx N_A - N_D = 1.5\\times10^{16}\\ \\text{cm}^{-3}$. Then $E_i - E_F = kT\\ln(p_0/n_i) = 0.0259\\ln(1.5\\times10^{16}/1.5\\times10^{10}) = 0.0259\\ln(10^6)$. $\\ln 10^6 = 13.82$, so $E_i - E_F = 0.358$ eV. The electron density is $n_0 = n_i^2/p_0 = 1.5\\times10^4\\ \\text{cm}^{-3}$. Using $N_A$ alone (ignoring compensation) would give 0.368 eV, which is the trap."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A silicon sample is doped with $N_D = 10^{14}\\ \\text{cm}^{-3}$ (fully ionized). At 300 K, $n_i = 10^{10}\\ \\text{cm}^{-3}$. Assume $n_i \\propto T^{3/2}e^{-E_g/2kT}$ with $E_g = 1.12$ eV independent of temperature and $k = 8.617\\times10^{-5}$ eV/K. At $T = 500$ K, the equilibrium electron concentration, in units of $10^{14}\\ \\text{cm}^{-3}$, is ______ (round to 2 decimals).",
+          "answer": "1.84 (range 1.80 to 1.88)",
+          "solution": "First scale $n_i$: $n_i(500) = n_i(300)\\,(500/300)^{3/2}\\exp\\left[-\\frac{E_g}{2k}\\left(\\frac{1}{500}-\\frac{1}{300}\\right)\\right]$. $(5/3)^{1.5} = 2.152$ and the exponent is $\\frac{1.12}{2\\times8.617\\times10^{-5}}\\times1.333\\times10^{-3} = 8.665$, so the exponential is $5.80\\times10^3$. Hence $n_i(500) \\approx 1.25\\times10^{14}\\ \\text{cm}^{-3}$, larger than $N_D$. So $n_0 \\approx N_D$ is invalid; use charge neutrality: $n_0 = N_D/2 + \\sqrt{(N_D/2)^2 + n_i^2} = 0.5\\times10^{14} + \\sqrt{0.25\\times10^{28} + 1.556\\times10^{28}} = 1.84\\times10^{14}\\ \\text{cm}^{-3}$. The hole density is $p_0 = n_i^2/n_0 \\approx 0.84\\times10^{14}\\ \\text{cm}^{-3}$, so the sample is close to intrinsic."
+        }
+      ]
+    },
+    {
+      "id": "ed2",
+      "title": "Carrier transport",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Carrier Transport: Diffusion current, drift current, mobility and resistivity, generation and recombination of carriers, Poisson and continuity equations.",
+      "subtopics": [
+        "Drift velocity, mobility, and velocity saturation at high fields",
+        "Mobility vs doping and temperature (lattice and impurity scattering)",
+        "Conductivity and resistivity of intrinsic, n-type and p-type material",
+        "Resistance of a bar ($R = \\rho L/A$) and sheet resistance",
+        "Diffusion current from a concentration gradient; sign conventions for electrons and holes",
+        "Total current = drift + diffusion for each carrier",
+        "Einstein relation $D/\\mu = kT/q$",
+        "Built-in field in non-uniformly doped material at equilibrium",
+        "Generation and recombination; low-level injection; minority carrier lifetime",
+        "Continuity equation and its steady-state solutions",
+        "Diffusion length $L = \\sqrt{D\\tau}$ and exponential decay of excess carriers",
+        "Poisson's equation linking charge, field and potential",
+        "Quasi-Fermi levels under illumination or injection",
+        "Hall effect: sign of carriers, carrier density and mobility from Hall voltage"
+      ],
+      "formulas": [
+        {
+          "name": "Drift current density",
+          "tex": "J_{drift} = q(n\\mu_n + p\\mu_p)E"
+        },
+        {
+          "name": "Conductivity and resistivity",
+          "tex": "\\sigma = q(n\\mu_n + p\\mu_p),\\quad \\rho = \\frac{1}{\\sigma}"
+        },
+        {
+          "name": "Diffusion currents (x-directed)",
+          "tex": "J_n = qD_n\\frac{dn}{dx},\\quad J_p = -qD_p\\frac{dp}{dx}"
+        },
+        {
+          "name": "Einstein relation",
+          "tex": "\\frac{D_n}{\\mu_n} = \\frac{D_p}{\\mu_p} = \\frac{kT}{q}"
+        },
+        {
+          "name": "Diffusion length",
+          "tex": "L_p = \\sqrt{D_p\\tau_p},\\quad L_n = \\sqrt{D_n\\tau_n}"
+        },
+        {
+          "name": "Hole continuity equation (n-type, low injection)",
+          "tex": "\\frac{\\partial \\Delta p}{\\partial t} = D_p\\frac{\\partial^2 \\Delta p}{\\partial x^2} - \\mu_p\\frac{\\partial(\\Delta p\\, E)}{\\partial x} + G_L - \\frac{\\Delta p}{\\tau_p}"
+        },
+        {
+          "name": "Steady-state decay of injected minority carriers (long sample)",
+          "tex": "\\Delta p(x) = \\Delta p(0)\\, e^{-x/L_p}"
+        },
+        {
+          "name": "Poisson's equation",
+          "tex": "\\frac{d^2V}{dx^2} = -\\frac{dE}{dx} = -\\frac{\\rho}{\\varepsilon_s} = -\\frac{q(p - n + N_D^+ - N_A^-)}{\\varepsilon_s}"
+        },
+        {
+          "name": "Hall voltage and Hall coefficient (p-type, thickness t along B)",
+          "tex": "V_H = \\frac{IB}{qp\\,t},\\quad R_H = \\frac{1}{qp},\\quad \\mu = |R_H|\\sigma"
+        },
+        {
+          "name": "Uniform generation, steady state",
+          "tex": "\\Delta n = \\Delta p = G_L\\tau"
+        }
+      ],
+      "traps": [
+        "Electron diffusion current flows in the same direction as the concentration gradient; hole diffusion current flows against it. Check signs carefully.",
+        "In the Einstein relation use $kT/q$ in volts (0.0259 V at 300 K) so that $D$ comes out in cm$^2$/s when $\\mu$ is in cm$^2$/V·s.",
+        "Keep units consistent: lengths in cm if doping is in cm$^{-3}$; $1\\ \\mu m = 10^{-4}$ cm.",
+        "Lifetime and diffusion length refer to minority carriers; the majority density barely changes under low-level injection.",
+        "For near-intrinsic samples include both electrons and holes in the conductivity."
+      ],
+      "pyq": [
+        {
+          "label": "Semiconductor Physics",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electronic-devices-and-vlsi/semiconductor-physics"
+        }
+      ],
+      "pyqTip": "Expect drift/diffusion current numericals, resistivity with given mobilities, the Einstein relation, and continuity-equation problems such as excess-carrier profiles under illumination. Hall-effect questions also appear in this ExamSide chapter.",
+      "read": "Streetman and Banerjee, Solid State Electronic Devices, chapters 'Energy Bands and Charge Carriers in Semiconductors' (drift) and 'Excess Carriers in Semiconductors'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "An n-type silicon sample is doped with $N_D = 10^{16}\\ \\text{cm}^{-3}$. The electron mobility is $1350\\ \\text{cm}^2/\\text{V·s}$ and $q = 1.6\\times10^{-19}$ C. Neglecting holes, the resistivity in $\\Omega$·cm is ______ (round to 3 decimals).",
+          "answer": "0.463 (range 0.455 to 0.470)",
+          "solution": "With $n \\approx N_D$ and the hole contribution negligible, $\\sigma = qn\\mu_n = 1.6\\times10^{-19}\\times10^{16}\\times1350 = 2.16\\ (\\Omega\\cdot\\text{cm})^{-1}$. So $\\rho = 1/\\sigma = 0.463\\ \\Omega$·cm."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "In n-type silicon at 300 K the hole mobility is $480\\ \\text{cm}^2/\\text{V·s}$ and the hole lifetime is $1\\ \\mu s$. Using $kT/q = 0.0259$ V, the hole diffusion length is closest to",
+          "options": [
+            "(A) 3.5 μm",
+            "(B) 12.4 μm",
+            "(C) 35.3 μm",
+            "(D) 111 μm"
+          ],
+          "answer": "(C)",
+          "solution": "Einstein relation: $D_p = \\mu_p(kT/q) = 480\\times0.0259 = 12.43\\ \\text{cm}^2/\\text{s}$. Then $L_p = \\sqrt{D_p\\tau_p} = \\sqrt{12.43\\times10^{-6}}\\ \\text{cm} = 3.53\\times10^{-3}$ cm $= 35.3\\ \\mu m$. Option (B) is the number for $D_p$ mistaken for a length, and (A) comes from a wrong unit conversion."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A long n-type silicon bar ($N_D = 10^{16}\\ \\text{cm}^{-3}$) has a steady excess hole density $\\Delta p(0) = 10^{14}\\ \\text{cm}^{-3}$ maintained at its surface $x=0$ by a thin illuminated layer; there is no generation for $x>0$ and no electric field. The hole mobility is $450\\ \\text{cm}^2/\\text{V·s}$, $\\tau_p = 1\\ \\mu s$, $kT/q = 0.0259$ V, $q = 1.6\\times10^{-19}$ C. The magnitude of the hole diffusion current density at $x = 20\\ \\mu m$, in mA/cm$^2$, is ______ (round to 1 decimal).",
+          "answer": "30.4 (range 29.5 to 31.3)",
+          "solution": "Steady-state continuity with no field and no generation gives $D_p\\,d^2\\Delta p/dx^2 = \\Delta p/\\tau_p$, so $\\Delta p(x) = \\Delta p(0)e^{-x/L_p}$ for a long bar. $D_p = 450\\times0.0259 = 11.66\\ \\text{cm}^2/\\text{s}$, $L_p = \\sqrt{11.66\\times10^{-6}} = 3.414\\times10^{-3}$ cm $= 34.1\\ \\mu m$. The diffusion current is $J_p = -qD_p\\,d\\Delta p/dx = \\frac{qD_p\\Delta p(0)}{L_p}e^{-x/L_p}$. At $x=0$ this is $\\frac{1.6\\times10^{-19}\\times11.66\\times10^{14}}{3.414\\times10^{-3}} = 54.6\\ \\text{mA/cm}^2$. At $x = 20\\ \\mu m$, $e^{-20/34.14} = 0.557$, giving $J_p = 30.4\\ \\text{mA/cm}^2$ (directed along $+x$)."
+        }
+      ]
+    },
+    {
+      "id": "ed3",
+      "title": "PN junction and Zener diode",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "P-N junction, Zener diode.",
+      "subtopics": [
+        "Equilibrium band diagram and the origin of the built-in potential",
+        "Depletion approximation: charge, field and potential profiles",
+        "Depletion width for step junctions; one-sided ($p^+n$, $n^+p$) junctions",
+        "Peak electric field and its dependence on bias",
+        "Junction (depletion) capacitance and the $1/C^2$ vs $V$ plot to extract $V_{bi}$ and doping",
+        "Linearly graded junction: $C \\propto (V_{bi}+V_R)^{-1/3}$",
+        "Minority carrier injection and the law of the junction",
+        "Ideal diode equation; long-diode and short-diode saturation current",
+        "Diffusion (storage) capacitance under forward bias",
+        "Small-signal resistance $r_d = nV_T/I_D$; 60 mV per decade rule",
+        "Temperature dependence: $I_S$ rises steeply, $V_D$ falls about 2 mV/°C at fixed current",
+        "Breakdown: Zener (tunnelling) vs avalanche (impact ionization) and their temperature coefficients",
+        "Zener diode as a reference: $V_Z$, $r_z$, minimum knee current",
+        "Reverse recovery and storage time (qualitative)"
+      ],
+      "formulas": [
+        {
+          "name": "Built-in potential",
+          "tex": "V_{bi} = \\frac{kT}{q}\\ln\\frac{N_A N_D}{n_i^2}"
+        },
+        {
+          "name": "Depletion width (step junction, reverse bias $V_R$)",
+          "tex": "W = \\sqrt{\\frac{2\\varepsilon_s (V_{bi}+V_R)}{q}\\left(\\frac{1}{N_A}+\\frac{1}{N_D}\\right)}"
+        },
+        {
+          "name": "Charge balance",
+          "tex": "N_A x_p = N_D x_n,\\quad W = x_n + x_p"
+        },
+        {
+          "name": "Peak field",
+          "tex": "E_{max} = \\frac{qN_D x_n}{\\varepsilon_s} = \\frac{2(V_{bi}+V_R)}{W}"
+        },
+        {
+          "name": "Junction capacitance per unit area",
+          "tex": "C_j = \\frac{\\varepsilon_s}{W} = \\sqrt{\\frac{q\\varepsilon_s}{2(V_{bi}+V_R)}\\cdot\\frac{N_A N_D}{N_A+N_D}}"
+        },
+        {
+          "name": "$1/C^2$ plot (one-sided $p^+n$, area $A$)",
+          "tex": "\\frac{1}{C_j^2} = \\frac{2(V_{bi}+V_R)}{q\\varepsilon_s N_D A^2}"
+        },
+        {
+          "name": "Diode equation",
+          "tex": "I = I_S\\left(e^{V/nV_T}-1\\right)"
+        },
+        {
+          "name": "Long-diode saturation current",
+          "tex": "I_S = qAn_i^2\\left(\\frac{D_p}{L_p N_D} + \\frac{D_n}{L_n N_A}\\right)"
+        },
+        {
+          "name": "Small-signal resistance and diffusion capacitance",
+          "tex": "r_d = \\frac{nV_T}{I_D},\\quad C_d = \\frac{\\tau_T I_D}{nV_T}"
+        },
+        {
+          "name": "Voltage change per decade of current ($n=1$, 300 K)",
+          "tex": "\\Delta V = V_T\\ln 10 \\approx 60\\ \\text{mV}"
+        }
+      ],
+      "traps": [
+        "In a one-sided junction almost all of the depletion region lies in the lightly doped side, and $C_j$ is set by the lighter doping.",
+        "Forward bias reduces the barrier: use $V_{bi} - V_F$ in the depletion-width formula.",
+        "Junction capacitance dominates in reverse bias; diffusion capacitance dominates in forward bias.",
+        "Zener (tunnelling) breakdown has a negative temperature coefficient; avalanche breakdown has a positive one. Diodes near 5–6 V have nearly zero TC.",
+        "$I_S$ is proportional to $n_i^2$, so it rises strongly with temperature; it is not a constant across temperature."
+      ],
+      "pyq": [
+        {
+          "label": "PN Junction",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electronic-devices-and-vlsi/pn-junction"
+        }
+      ],
+      "pyqTip": "Built-in potential, depletion width, peak field, C-V (especially $1/C^2$ plots) and diode-equation numericals come up repeatedly. Also expect conceptual questions on breakdown and on how capacitance changes with bias.",
+      "read": "Streetman and Banerjee, Solid State Electronic Devices, chapter 'Junctions'; Pierret, Semiconductor Device Fundamentals, chapters on pn junction electrostatics and I-V characteristics.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A silicon step junction has $N_A = 10^{17}\\ \\text{cm}^{-3}$ and $N_D = 10^{16}\\ \\text{cm}^{-3}$. With $n_i = 1.5\\times10^{10}\\ \\text{cm}^{-3}$ and $kT/q = 0.0259$ V, the built-in potential in volts is ______ (round to 3 decimals).",
+          "answer": "0.754 (range 0.750 to 0.758)",
+          "solution": "$V_{bi} = \\frac{kT}{q}\\ln\\frac{N_AN_D}{n_i^2} = 0.0259\\ln\\frac{10^{33}}{2.25\\times10^{20}} = 0.0259\\ln(4.44\\times10^{12})$. $\\ln(4.44\\times10^{12}) = 29.12$, so $V_{bi} = 0.754$ V."
+        },
+        {
+          "level": 2,
+          "type": "MSQ",
+          "q": "A silicon diode ($n = 1$, $V_T = 25.9$ mV) carries 1 mA at a forward voltage of 0.600 V at room temperature. Which statements are correct?",
+          "options": [
+            "(A) At 10 mA the forward voltage is about 0.660 V.",
+            "(B) The small-signal resistance at 1 mA is about 25.9 Ω.",
+            "(C) At 0.540 V the current is about 0.1 mA.",
+            "(D) The avalanche breakdown voltage of a diode decreases as temperature rises."
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "Well above $V_T$, $I \\approx I_Se^{V/V_T}$, so a tenfold change in current shifts the voltage by $V_T\\ln10 = 59.6$ mV. (A): $0.600 + 0.0596 = 0.660$ V, correct. (B): $r_d = V_T/I_D = 25.9\\ \\text{mV}/1\\ \\text{mA} = 25.9\\ \\Omega$, correct. (C): dropping 60 mV divides the current by $e^{0.06/0.0259} = 10.1$, giving 0.099 mA, correct. (D) is wrong: at higher temperature carriers lose more energy to lattice scattering, so a larger field is needed for impact ionization and the avalanche voltage increases (positive temperature coefficient)."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A silicon $p^+n$ diode of area $10^{-4}\\ \\text{cm}^2$ has junction capacitance 1.8 pF at a reverse bias of 1 V and 1.0 pF at a reverse bias of 5 V. Take $\\varepsilon_s = 11.7\\times8.854\\times10^{-14}$ F/cm and $q = 1.6\\times10^{-19}$ C. The donor concentration on the n side, in units of $10^{15}\\ \\text{cm}^{-3}$, is ______ (round to 2 decimals).",
+          "answer": "6.98 (range 6.85 to 7.10)",
+          "solution": "For a one-sided step junction $C_j \\propto (V_{bi}+V_R)^{-1/2}$, so $(C_1/C_2)^2 = \\frac{V_{bi}+5}{V_{bi}+1}$. $(1.8)^2 = 3.24$ gives $3.24V_{bi} + 3.24 = V_{bi} + 5$, so $V_{bi} = 1.76/2.24 = 0.786$ V. Next, $C_j/A = \\sqrt{\\frac{q\\varepsilon_s N_D}{2(V_{bi}+V_R)}}$, so $N_D = \\frac{2(V_{bi}+V_R)(C_j/A)^2}{q\\varepsilon_s}$. At $V_R = 5$ V: $C_j/A = 10^{-12}/10^{-4} = 10^{-8}$ F/cm$^2$ and $\\varepsilon_s = 1.036\\times10^{-12}$ F/cm. $N_D = \\frac{2\\times5.786\\times10^{-16}}{1.6\\times10^{-19}\\times1.036\\times10^{-12}} = 6.98\\times10^{15}\\ \\text{cm}^{-3}$. The 1 V data point gives the same value, which is a good check."
+        }
+      ]
+    },
+    {
+      "id": "ed4",
+      "title": "BJT device physics",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "BJT.",
+      "subtopics": [
+        "Structure and doping profile of npn/pnp transistors (heavily doped emitter, thin lightly doped base)",
+        "Operating regions: active, saturation, cut-off, reverse active; junction bias in each",
+        "Minority carrier profiles in the base for each region",
+        "Current components: injected electrons, back-injected holes, base recombination, $I_{CBO}$",
+        "Emitter injection efficiency $\\gamma$ and base transport factor $\\alpha_T$",
+        "$\\alpha = \\gamma\\alpha_T$ and $\\beta = \\alpha/(1-\\alpha)$",
+        "How base width and the emitter/base doping ratio affect $\\beta$",
+        "Early effect: base-width modulation, Early voltage, output resistance",
+        "Punch-through and avalanche breakdown ($BV_{CEO}$ vs $BV_{CBO}$)",
+        "Ebers-Moll model basics and saturation $V_{CE(sat)}$",
+        "Leakage currents $I_{CBO}$ and $I_{CEO} = (\\beta+1)I_{CBO}$",
+        "High-injection fall-off of $\\beta$ and Kirk effect (qualitative)"
+      ],
+      "formulas": [
+        {
+          "name": "Current relations",
+          "tex": "I_E = I_C + I_B,\\quad I_C = \\alpha I_E + I_{CBO}"
+        },
+        {
+          "name": "Alpha and beta",
+          "tex": "\\beta = \\frac{\\alpha}{1-\\alpha},\\quad \\alpha = \\frac{\\beta}{\\beta+1}"
+        },
+        {
+          "name": "Common-base current gain",
+          "tex": "\\alpha = \\gamma\\,\\alpha_T"
+        },
+        {
+          "name": "Emitter injection efficiency (npn, short emitter and base)",
+          "tex": "\\gamma = \\frac{1}{1 + \\dfrac{D_E N_B W_B}{D_B N_E W_E}}"
+        },
+        {
+          "name": "Base transport factor",
+          "tex": "\\alpha_T \\approx 1 - \\frac{W_B^2}{2L_B^2}"
+        },
+        {
+          "name": "Collector current in active mode (with Early effect)",
+          "tex": "I_C = I_S\\, e^{V_{BE}/V_T}\\left(1 + \\frac{V_{CE}}{V_A}\\right)"
+        },
+        {
+          "name": "Saturation current (npn, uniform base)",
+          "tex": "I_S = \\frac{qAD_n n_i^2}{N_B W_B}"
+        },
+        {
+          "name": "Output resistance (Early)",
+          "tex": "r_o = \\frac{V_A}{I_C}"
+        },
+        {
+          "name": "Leakage with open base",
+          "tex": "I_{CEO} = (\\beta + 1)I_{CBO}"
+        },
+        {
+          "name": "Ebers-Moll (npn, transport form)",
+          "tex": "I_C = I_S\\left(e^{V_{BE}/V_T} - e^{V_{BC}/V_T}\\right) - \\frac{I_S}{\\beta_R}\\left(e^{V_{BC}/V_T}-1\\right)"
+        }
+      ],
+      "traps": [
+        "A small change in $\\alpha$ near 1 is a large change in $\\beta$; carry enough digits.",
+        "$\\beta$ improves with a heavier emitter and a lighter, thinner base; a wider base lowers both $\\alpha_T$ and $\\beta$.",
+        "In saturation both junctions are forward biased and $I_C < \\beta I_B$.",
+        "The Early effect raises $I_C$ with $V_{CE}$ because the effective base width shrinks, which steepens the minority-carrier gradient.",
+        "$BV_{CEO}$ is lower than $BV_{CBO}$ because of the internal current gain."
+      ],
+      "pyq": [
+        {
+          "label": "BJT and FET",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electronic-devices-and-vlsi/bjt-and-fet"
+        }
+      ],
+      "pyqTip": "Device-level BJT questions ask for $\\alpha$/$\\beta$ from current components, injection efficiency, the effect of base width and doping, operating region from junction voltages, and Early-voltage numericals. FET questions in the same ExamSide chapter belong to ed5.",
+      "read": "Streetman and Banerjee, Solid State Electronic Devices, chapter 'Bipolar Junction Transistors'; Neamen, Semiconductor Physics and Devices, chapter 'The Bipolar Transistor'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "In an npn transistor operating in the active region, the emitter current is 5.05 mA and the base current is 50 μA. Neglecting leakage, the common-emitter current gain $\\beta$ is ______.",
+          "answer": "100 (range 99 to 101)",
+          "solution": "$I_C = I_E - I_B = 5.05 - 0.05 = 5.00$ mA. $\\beta = I_C/I_B = 5.00/0.05 = 100$. Correspondingly $\\alpha = \\beta/(\\beta+1) = 0.990$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "An npn transistor in the active region has $I_C = 1$ mA at $V_{CE} = 2$ V. Its Early voltage is 50 V. Keeping $V_{BE}$ fixed, the collector current at $V_{CE} = 10$ V, in mA, is ______ (round to 3 decimals).",
+          "answer": "1.154 (range 1.150 to 1.158)",
+          "solution": "With the Early effect, $I_C = I_Se^{V_{BE}/V_T}(1 + V_{CE}/V_A)$. Taking the ratio at the two values of $V_{CE}$: $\\frac{I_C(10)}{I_C(2)} = \\frac{1 + 10/50}{1 + 2/50} = \\frac{1.2}{1.04} = 1.1538$. So $I_C(10) = 1.154$ mA. The quicker estimate $I_C(2) + \\Delta V_{CE}/r_o$ with $r_o = V_A/I_C = 50\\ \\text{k}\\Omega$ gives 1.16 mA, slightly high because it uses $V_A$ instead of $V_A + V_{CE}$."
+        },
+        {
+          "level": 3,
+          "type": "MCQ",
+          "q": "An npn BJT has emitter doping $10^{19}\\ \\text{cm}^{-3}$, base doping $10^{17}\\ \\text{cm}^{-3}$, and emitter width = base width = 0.5 μm (both short compared with the diffusion lengths). The hole diffusion coefficient in the emitter is $2\\ \\text{cm}^2/\\text{s}$, the electron diffusion coefficient in the base is $20\\ \\text{cm}^2/\\text{s}$, and the electron diffusion length in the base is 10 μm. Using $\\gamma = [1 + D_EN_BW_B/(D_BN_EW_E)]^{-1}$ and $\\alpha_T = 1 - W_B^2/(2L_B^2)$, the common-emitter current gain $\\beta$ is closest to",
+          "options": [
+            "(A) 99",
+            "(B) 444",
+            "(C) 800",
+            "(D) 1000"
+          ],
+          "answer": "(B)",
+          "solution": "$\\frac{D_EN_BW_B}{D_BN_EW_E} = \\frac{2\\times10^{17}\\times0.5}{20\\times10^{19}\\times0.5} = 10^{-3}$, so $\\gamma = 1/1.001 = 0.999001$. $\\alpha_T = 1 - \\frac{0.5^2}{2\\times10^2} = 1 - 0.00125 = 0.99875$. $\\alpha = \\gamma\\alpha_T = 0.997752$, and $\\beta = \\alpha/(1-\\alpha) = 444$. A useful check: $1/\\beta \\approx (1-\\gamma) + (1-\\alpha_T) = 0.001 + 0.00125$; each loss mechanism alone would limit $\\beta$ to about 1000 and 800, and together they give about 444. Options (C) and (D) come from keeping only one factor."
+        }
+      ]
+    },
+    {
+      "id": "ed5",
+      "title": "MOS capacitor and MOSFET",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "MOS capacitor, MOSFET, scaling in MOSFETs.",
+      "subtopics": [
+        "MOS capacitor band diagrams: accumulation, depletion, inversion (p-substrate and n-substrate)",
+        "Flat-band voltage: work-function difference and oxide charge",
+        "Surface potential and the onset of strong inversion at $\\psi_s = 2\\phi_F$",
+        "Threshold voltage expression and how it depends on doping, $t_{ox}$ and $V_{FB}$",
+        "Maximum depletion width and depletion charge at threshold",
+        "C-V curves: low-frequency vs high-frequency, minimum capacitance, deep depletion",
+        "MOSFET I-V: linear (triode) and saturation regions; pinch-off",
+        "Square-law model and $V_{DS(sat)} = V_{GS}-V_T$",
+        "Channel-length modulation ($\\lambda$) and output resistance",
+        "Body effect: $\\gamma$, $V_{SB}$, threshold shift",
+        "Transconductance $g_m$ in its three forms",
+        "Enhancement vs depletion devices; NMOS and PMOS sign conventions",
+        "Subthreshold conduction and swing (qualitative)",
+        "Scaling: constant-field vs constant-voltage, effect on delay, power, power density"
+      ],
+      "formulas": [
+        {
+          "name": "Oxide capacitance per unit area",
+          "tex": "C_{ox} = \\frac{\\varepsilon_{ox}}{t_{ox}}"
+        },
+        {
+          "name": "Fermi potential (p-substrate)",
+          "tex": "\\phi_F = \\frac{kT}{q}\\ln\\frac{N_A}{n_i}"
+        },
+        {
+          "name": "Threshold voltage (NMOS)",
+          "tex": "V_T = V_{FB} + 2\\phi_F + \\frac{\\sqrt{2\\varepsilon_s qN_A(2\\phi_F)}}{C_{ox}}"
+        },
+        {
+          "name": "Flat-band voltage",
+          "tex": "V_{FB} = \\phi_{ms} - \\frac{Q_{ox}}{C_{ox}}"
+        },
+        {
+          "name": "Maximum depletion width",
+          "tex": "W_{max} = \\sqrt{\\frac{2\\varepsilon_s(2\\phi_F)}{qN_A}}"
+        },
+        {
+          "name": "High-frequency minimum capacitance",
+          "tex": "\\frac{1}{C_{min}} = \\frac{1}{C_{ox}} + \\frac{W_{max}}{\\varepsilon_s}"
+        },
+        {
+          "name": "Triode region",
+          "tex": "I_D = \\mu_nC_{ox}\\frac{W}{L}\\left[(V_{GS}-V_T)V_{DS} - \\frac{V_{DS}^2}{2}\\right]"
+        },
+        {
+          "name": "Saturation region with CLM",
+          "tex": "I_D = \\frac{1}{2}\\mu_nC_{ox}\\frac{W}{L}(V_{GS}-V_T)^2(1+\\lambda V_{DS})"
+        },
+        {
+          "name": "Body effect",
+          "tex": "V_T = V_{T0} + \\gamma\\left(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F}\\right),\\quad \\gamma = \\frac{\\sqrt{2q\\varepsilon_sN_A}}{C_{ox}}"
+        },
+        {
+          "name": "Transconductance and output resistance",
+          "tex": "g_m = \\mu_nC_{ox}\\frac{W}{L}V_{ov} = \\sqrt{2\\mu_nC_{ox}\\frac{W}{L}I_D} = \\frac{2I_D}{V_{ov}},\\quad r_o = \\frac{1}{\\lambda I_D}"
+        },
+        {
+          "name": "Constant-field scaling by $\\kappa$ (dimensions and voltages divided by $\\kappa$, doping times $\\kappa$)",
+          "tex": "I \\to \\frac{I}{\\kappa},\\ \\ \\tau \\to \\frac{\\tau}{\\kappa},\\ \\ P \\to \\frac{P}{\\kappa^2},\\ \\ \\frac{P}{A}\\ \\text{unchanged}"
+        },
+        {
+          "name": "Constant-voltage scaling by $\\kappa$ (dimensions divided by $\\kappa$, voltages fixed)",
+          "tex": "I \\to \\kappa I,\\ \\ \\tau \\to \\frac{\\tau}{\\kappa^2},\\ \\ P \\to \\kappa P,\\ \\ \\frac{P}{A} \\to \\kappa^3\\frac{P}{A}"
+        }
+      ],
+      "traps": [
+        "Strong inversion starts at surface potential $2\\phi_F$, not $\\phi_F$.",
+        "High-frequency C-V stays at $C_{min}$ in inversion because the inversion charge cannot follow the signal; low-frequency C-V returns to $C_{ox}$.",
+        "Check the region before using a formula: saturation needs $V_{DS} \\ge V_{GS}-V_T$, using the body-adjusted $V_T$.",
+        "For PMOS, $V_T$, $V_{GS}$ and $V_{DS}$ are negative; work with magnitudes consistently.",
+        "Under constant-voltage scaling, power density rises as $\\kappa^3$; that is why it was abandoned, not because delay gets worse."
+      ],
+      "pyq": [
+        {
+          "label": "IC Basics and MOSFET",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electronic-devices-and-vlsi/ic-basics-and-mosfet"
+        },
+        {
+          "label": "BJT and FET",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electronic-devices-and-vlsi/bjt-and-fet"
+        }
+      ],
+      "pyqTip": "MOS capacitor C-V shapes and threshold voltage, MOSFET region identification with I-V numericals, body effect and channel-length modulation come up often. Scaling questions usually ask which quantity stays constant or how delay or power changes.",
+      "read": "Streetman and Banerjee, Solid State Electronic Devices, chapter 'Field-Effect Transistors'; Sedra and Smith, Microelectronic Circuits, chapter 'MOS Field-Effect Transistors (MOSFETs)'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MSQ",
+          "q": "For an MOS capacitor on a p-type substrate, and for MOSFET scaling by a factor $\\kappa > 1$, which statements are correct?",
+          "options": [
+            "(A) The surface is accumulated with holes when the gate voltage is below the flat-band voltage.",
+            "(B) In strong inversion, the high-frequency capacitance returns to $C_{ox}$.",
+            "(C) Under constant-field scaling, the power dissipated per transistor falls by $\\kappa^2$.",
+            "(D) Under constant-voltage scaling, the power density stays unchanged."
+          ],
+          "answer": "(A), (C)",
+          "solution": "(A) For $V_G < V_{FB}$ the bands bend up at the surface and holes pile up: accumulation. Correct. (B) At high frequency the inversion charge cannot respond, so the capacitance stays at the series combination of $C_{ox}$ and the maximum-depletion capacitance, $C_{min}$; only the low-frequency curve returns to $C_{ox}$. Wrong. (C) With constant-field scaling $V \\to V/\\kappa$ and $I \\to I/\\kappa$, so $P = VI \\to P/\\kappa^2$; area also falls by $\\kappa^2$, which keeps power density constant. Correct. (D) With constant-voltage scaling $I \\to \\kappa I$ and $V$ fixed, so $P \\to \\kappa P$ while area falls by $\\kappa^2$: power density rises as $\\kappa^3$. Wrong."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "An n-channel MOSFET is built on a p-type silicon substrate with $N_A = 10^{17}\\ \\text{cm}^{-3}$ and gate oxide thickness 10 nm. The flat-band voltage is $-0.9$ V. Use $n_i = 1.5\\times10^{10}\\ \\text{cm}^{-3}$, $kT/q = 0.0259$ V, $\\varepsilon_{ox} = 3.9\\varepsilon_0$, $\\varepsilon_s = 11.7\\varepsilon_0$, $\\varepsilon_0 = 8.854\\times10^{-14}$ F/cm, $q = 1.6\\times10^{-19}$ C. The threshold voltage in volts is ______ (round to 2 decimals).",
+          "answer": "0.39 (range 0.37 to 0.41)",
+          "solution": "$\\phi_F = 0.0259\\ln(10^{17}/1.5\\times10^{10}) = 0.407$ V, so $2\\phi_F = 0.814$ V. $C_{ox} = 3.9\\times8.854\\times10^{-14}/10^{-6} = 3.453\\times10^{-7}$ F/cm$^2$. Depletion charge at threshold: $Q_d = \\sqrt{2\\varepsilon_sqN_A(2\\phi_F)} = \\sqrt{2\\times1.036\\times10^{-12}\\times1.6\\times10^{-19}\\times10^{17}\\times0.814} = 1.643\\times10^{-7}$ C/cm$^2$, so $Q_d/C_{ox} = 0.476$ V. $V_T = V_{FB} + 2\\phi_F + Q_d/C_{ox} = -0.9 + 0.814 + 0.476 = 0.39$ V."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "An NMOS transistor has $V_{T0} = 0.5$ V, body-effect coefficient $\\gamma = 0.4\\ \\text{V}^{1/2}$, $2\\phi_F = 0.7$ V, $\\mu_nC_{ox}(W/L) = 1\\ \\text{mA/V}^2$ and $\\lambda = 0.1\\ \\text{V}^{-1}$. Its body is grounded and its source sits at 0.5 V. The gate and drain are both at 2.0 V. The drain current in mA is ______ (round to 3 decimals).",
+          "answer": "0.462 (range 0.455 to 0.470)",
+          "solution": "$V_{SB} = 0.5$ V, so $V_T = 0.5 + 0.4(\\sqrt{1.2} - \\sqrt{0.7}) = 0.5 + 0.4(1.0954 - 0.8367) = 0.6035$ V. $V_{GS} = 1.5$ V, giving $V_{ov} = 0.8965$ V. $V_{DS} = 1.5$ V $> V_{ov}$, so the device is in saturation. $I_D = \\frac{1}{2}(1\\ \\text{mA/V}^2)(0.8965)^2(1 + 0.1\\times1.5) = 0.4019\\times1.15 = 0.462$ mA. Ignoring the body effect would give 0.575 mA, and ignoring channel-length modulation would give 0.402 mA; both are traps."
+        }
+      ]
+    },
+    {
+      "id": "ed6",
+      "title": "LED, photodiode and solar cell",
+      "priority": "medium",
+      "new2027": true,
+      "syllabus": "LED, photo diode and solar cell.",
+      "subtopics": [
+        "Optical absorption: photon energy must exceed $E_g$; absorption coefficient and penetration depth",
+        "Why LEDs use direct band-gap materials (GaAs, GaN, InGaN, GaAsP)",
+        "LED emission wavelength from band gap; colour vs material",
+        "Internal, extraction and external quantum efficiency of an LED",
+        "LED optical output power from current and efficiency",
+        "Photodiode operation in reverse bias; photocurrent from generation in and near the depletion region",
+        "Quantum efficiency and responsivity of a photodetector; cut-off wavelength",
+        "PIN photodiode and avalanche photodiode (gain $M$) in brief",
+        "Solar cell I-V: $I = I_{sc} - I_0(e^{V/nV_T}-1)$, operation in the fourth quadrant",
+        "Open-circuit voltage, short-circuit current, maximum power point",
+        "Fill factor and conversion efficiency",
+        "Effect of temperature and light intensity on $V_{oc}$ and $I_{sc}$"
+      ],
+      "formulas": [
+        {
+          "name": "Photon energy",
+          "tex": "E = h\\nu = \\frac{hc}{\\lambda},\\quad \\lambda(\\mu m) \\approx \\frac{1.24}{E(\\text{eV})}"
+        },
+        {
+          "name": "Photon flux from optical power",
+          "tex": "\\Phi = \\frac{P_{opt}}{h\\nu}"
+        },
+        {
+          "name": "Quantum efficiency (photodetector)",
+          "tex": "\\eta = \\frac{I_{ph}/q}{P_{opt}/h\\nu}"
+        },
+        {
+          "name": "Responsivity",
+          "tex": "R = \\frac{I_{ph}}{P_{opt}} = \\frac{\\eta q}{h\\nu} = \\frac{\\eta\\,\\lambda(\\mu m)}{1.24}\\ \\text{A/W}"
+        },
+        {
+          "name": "LED output power",
+          "tex": "P_{opt} = \\eta_{ext}\\frac{I}{q}h\\nu,\\quad \\eta_{ext} = \\eta_{int}\\,\\eta_{extraction}"
+        },
+        {
+          "name": "Absorption (Beer-Lambert)",
+          "tex": "P(x) = P_0\\, e^{-\\alpha x}"
+        },
+        {
+          "name": "Solar cell I-V (generator convention)",
+          "tex": "I = I_{sc} - I_0\\left(e^{V/nV_T}-1\\right)"
+        },
+        {
+          "name": "Open-circuit voltage",
+          "tex": "V_{oc} = nV_T\\ln\\left(\\frac{I_{sc}}{I_0}+1\\right)"
+        },
+        {
+          "name": "Fill factor and efficiency",
+          "tex": "FF = \\frac{V_mI_m}{V_{oc}I_{sc}},\\quad \\eta = \\frac{FF\\,V_{oc}I_{sc}}{P_{in}}"
+        },
+        {
+          "name": "Avalanche photodiode current",
+          "tex": "I_{APD} = M\\, I_{ph}"
+        }
+      ],
+      "traps": [
+        "Use $\\lambda(\\mu m) = 1.24/E(\\text{eV})$; an answer in nm needs a factor of 1000.",
+        "Responsivity rises with wavelength at fixed $\\eta$ (more photons per watt), until the photon energy drops below $E_g$ and it falls to zero.",
+        "Light with photon energy below $E_g$ is not absorbed; above $E_g$ the extra energy is lost as heat.",
+        "$V_{oc}$ rises only logarithmically with light intensity, while $I_{sc}$ is proportional to it.",
+        "Fill factor compares the maximum power with $V_{oc}I_{sc}$; it is not $V_{oc}I_{sc}/P_{in}$."
+      ],
+      "pyq": [
+        {
+          "label": "PN Junction",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electronic-devices-and-vlsi/pn-junction"
+        },
+        {
+          "label": "Semiconductor Physics",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electronic-devices-and-vlsi/semiconductor-physics"
+        }
+      ],
+      "pyqTip": "LED, photodiode and solar cell are newly explicit in the 2027 syllabus, so past questions are few; look for the optoelectronic ones (wavelength vs band gap, responsivity, solar-cell $V_{oc}$) scattered in these chapters. Practise mainly from the problems here.",
+      "read": "Streetman and Banerjee, Solid State Electronic Devices, chapter 'Optoelectronic Devices'; Neamen, Semiconductor Physics and Devices, chapter 'Optical Devices'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "An LED is made of GaAs with band gap 1.42 eV. Using $\\lambda(\\mu m) = 1.24/E_g(\\text{eV})$, the peak emission wavelength in nm is ______ (round to the nearest integer).",
+          "answer": "873 (range 869 to 877)",
+          "solution": "Band-to-band recombination emits photons with energy close to $E_g$. $\\lambda = 1.24/1.42\\ \\mu m = 0.8732\\ \\mu m = 873$ nm, in the near infrared. Using the more precise $hc/q = 1.2398\\ \\mu m\\cdot$V also gives 873 nm."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A silicon photodiode has quantum efficiency 0.8 at $\\lambda = 850$ nm. If 50 μW of light at this wavelength falls on it, the photocurrent is closest to (use $hc/q = 1.24\\ \\mu m\\cdot$V)",
+          "options": [
+            "(A) 21.9 μA",
+            "(B) 27.4 μA",
+            "(C) 34.3 μA",
+            "(D) 54.8 μA"
+          ],
+          "answer": "(B)",
+          "solution": "Responsivity $R = \\eta\\lambda(\\mu m)/1.24 = 0.8\\times0.85/1.24 = 0.548$ A/W. Photocurrent $I_{ph} = RP_{opt} = 0.548\\times50\\ \\mu W = 27.4\\ \\mu A$. Option (C) assumes $\\eta = 1$, and (D) is a factor-of-2 slip."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A silicon solar cell of area 100 cm$^2$ has short-circuit current 3.5 A under 1000 W/m$^2$ illumination and dark saturation current $I_0 = 10^{-10}$ A. Take ideality factor 1 and $V_T = 0.0259$ V, and use $I = I_{sc} - I_0(e^{V/V_T}-1)$. The maximum power conversion efficiency in percent is ______ (round to 1 decimal).",
+          "answer": "18.3 (range 17.9 to 18.7)",
+          "solution": "$V_{oc} = V_T\\ln(I_{sc}/I_0 + 1) = 0.0259\\ln(3.5\\times10^{10}) = 0.629$ V. For maximum power set $d(VI)/dV = 0$, which gives $(1 + V_m/V_T)e^{V_m/V_T} = 1 + I_{sc}/I_0$. Iterating $V_m = V_{oc} - V_T\\ln(1 + V_m/V_T)$ from $V_m = V_{oc}$ converges to $V_m \\approx 0.549$ V. Then $I_m = I_{sc} - I_0(e^{V_m/V_T}-1) = 3.34$ A and $P_m = 1.833$ W. Fill factor $= 1.833/(0.629\\times3.5) = 0.833$. Input power is $1000\\ \\text{W/m}^2\\times0.01\\ \\text{m}^2 = 10$ W, so $\\eta = 18.3\\%$."
+        }
+      ]
+    }
+  ]
+}

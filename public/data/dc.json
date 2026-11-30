@@ -1,0 +1,1070 @@
+{
+  "id": "dc",
+  "name": "Digital Circuits",
+  "section": "Section 5: Digital Circuits",
+  "approach": "Start with number systems and Boolean algebra/K-maps, since every later chapter uses them, then do combinational circuits, flip-flops and counters/FSMs, which give the most marks. The 2027 syllabus adds floating point, static CMOS gates, timing (setup/hold, critical path) and computer organization, so give these new chapters steady time and practise them from the problems here. Converters and memories are formula-driven and score easily once the formulas are memorised.",
+  "chapters": [
+    {
+      "id": "dc1",
+      "title": "Number representations",
+      "priority": "high",
+      "new2027": true,
+      "syllabus": "Number Representations: Binary, integer and floating-point numbers.",
+      "subtopics": [
+        "Conversions between binary, octal, decimal and hexadecimal (integer and fractional parts)",
+        "Unsigned range of n bits: 0 to 2^n - 1",
+        "Signed magnitude, 1's complement and 2's complement: encoding, range, the two zeros problem",
+        "Sign extension of 2's complement numbers",
+        "Addition and subtraction in 2's complement; overflow detection (sign rule and carry rule)",
+        "BCD (8421) representation and BCD addition with the +6 correction",
+        "Excess-3 code and its self-complementing property",
+        "Gray code: binary-to-Gray and Gray-to-binary conversion",
+        "Fixed-point binary fractions and their precision",
+        "IEEE 754 single precision: sign, 8-bit biased exponent (bias 127), 23-bit fraction with hidden 1",
+        "IEEE 754 double precision layout (11-bit exponent, bias 1023, 52-bit fraction)",
+        "Special values: zero, denormals (exponent field all 0s), infinity and NaN (exponent field all 1s)",
+        "Converting a decimal number to IEEE 754 hex and back; largest/smallest normalized values"
+      ],
+      "formulas": [
+        {
+          "name": "Range of n-bit 2's complement",
+          "tex": "-2^{n-1} \\le x \\le 2^{n-1}-1"
+        },
+        {
+          "name": "Range of n-bit signed magnitude / 1's complement",
+          "tex": "-(2^{n-1}-1) \\le x \\le 2^{n-1}-1"
+        },
+        {
+          "name": "Value of 2's complement word b_{n-1}...b_0",
+          "tex": "x = -b_{n-1}2^{n-1} + \\sum_{i=0}^{n-2} b_i 2^i"
+        },
+        {
+          "name": "Overflow flag (carry into and out of MSB)",
+          "tex": "V = C_{n} \\oplus C_{n-1}"
+        },
+        {
+          "name": "Binary to Gray",
+          "tex": "g_{n-1}=b_{n-1},\\quad g_i = b_{i+1}\\oplus b_i"
+        },
+        {
+          "name": "Gray to binary",
+          "tex": "b_{n-1}=g_{n-1},\\quad b_i = b_{i+1}\\oplus g_i"
+        },
+        {
+          "name": "IEEE 754 single precision (normalized, 1 <= E <= 254)",
+          "tex": "x = (-1)^S \\times 1.F \\times 2^{E-127}"
+        },
+        {
+          "name": "IEEE 754 single precision denormal (E = 0)",
+          "tex": "x = (-1)^S \\times 0.F \\times 2^{-126}"
+        },
+        {
+          "name": "IEEE 754 double precision (normalized)",
+          "tex": "x = (-1)^S \\times 1.F \\times 2^{E-1023}"
+        },
+        {
+          "name": "Largest / smallest positive normalized single",
+          "tex": "(2-2^{-23})\\times 2^{127}\\approx 3.4\\times10^{38},\\quad 2^{-126}\\approx 1.18\\times10^{-38}"
+        }
+      ],
+      "traps": [
+        "Overflow in 2's complement is about the sign of the result, not the carry-out: a carry-out with no overflow is normal when adding numbers of opposite sign.",
+        "The most negative 2's complement number (e.g. 10000000 = -128) has no positive counterpart in the same width; negating it overflows.",
+        "IEEE 754 uses a hidden leading 1 for normalized numbers; forgetting it (or adding it for denormals) gives a wrong value.",
+        "The exponent field is biased: stored E = actual exponent + 127 (single), so E = 0 and E = 255 are reserved, not ordinary exponents.",
+        "BCD addition needs a +6 (0110) correction when the 4-bit sum exceeds 9 or produces a carry, not only when it exceeds 15."
+      ],
+      "pyq": [
+        {
+          "label": "Number System and Code Conversions",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/number-system-and-code-convertions"
+        }
+      ],
+      "pyqTip": "GATE asks base conversions, 2's complement range/overflow and code (BCD, Gray) questions; these are quick marks. Floating point is new in 2027, so practise IEEE 754 encode/decode from the problems here since older papers have little on it.",
+      "read": "M. Morris Mano & M. D. Ciletti, Digital Design - chapter 'Digital Systems and Binary Numbers'; for IEEE 754, Patterson & Hennessy, Computer Organization and Design - chapter 'Arithmetic for Computers' (floating point section).",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "The 8-bit word $10110110$ is a number in 2's complement form. Its decimal value is ______.",
+          "answer": "-74 (exact)",
+          "solution": "The MSB is 1, so the number is negative. As an unsigned number $10110110_2 = 128+32+16+4+2 = 182$. For an 8-bit 2's complement word the value is $182 - 2^8 = 182 - 256 = -74$. Check by negation: invert $10110110 \\to 01001001$ and add 1 to get $01001010 = 74$, so the original is $-74$."
+        },
+        {
+          "level": 2,
+          "type": "MSQ",
+          "q": "Four additions are done on an 8-bit 2's complement adder. Which of them produce an overflow?",
+          "options": [
+            "(A) $01100100 + 00110010$",
+            "(B) $11001000 + 10011100$",
+            "(C) $01111111 + 10000001$",
+            "(D) $11110000 + 11110000$"
+          ],
+          "answer": "(A), (B)",
+          "solution": "Convert each operand. (A) $100 + 50 = 150$, which exceeds the maximum $+127$; the 8-bit result $10010110$ reads as $-106$, so overflow. (B) $-56 + (-100) = -156$, below $-128$; the result $01100100$ reads as $+100$, so overflow. (C) $127 + (-127) = 0$, and the result $00000000$ is correct (there is a carry-out, but operands have opposite signs so overflow is impossible). (D) $-16 + (-16) = -32$, result $11100000 = -32$, correct. Rule: overflow occurs only when both operands have the same sign and the result's sign differs, equivalently $C_8 \\oplus C_7 = 1$."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "Two IEEE 754 single-precision numbers are stored as $X = \\text{C1460000}_{16}$ and $Y = \\text{3F200000}_{16}$. The decimal value of the product $X \\times Y$ is ______ (up to three decimal places).",
+          "answer": "-7.734 (range -7.74 to -7.73)",
+          "solution": "$X$: $\\text{C1460000} = 1\\,10000010\\,10001100\\ldots0$. Sign $S=1$, exponent field $10000010_2 = 130$, so actual exponent $130-127 = 3$. Fraction $.1000110_2$, so significand $1.1000110_2 = 1 + 0.5 + 0.03125 + 0.015625 = 1.546875$. Hence $X = -1.546875 \\times 2^3 = -12.375$. $Y$: $\\text{3F200000} = 0\\,01111110\\,0100\\ldots0$. Exponent $126 - 127 = -1$, significand $1.01_2 = 1.25$, so $Y = 1.25 \\times 0.5 = 0.625$. Product: $X Y = -12.375 \\times 0.625 = -7.734375$. (For practice: this product is stored as $\\text{C0F78000}_{16}$.)"
+        }
+      ]
+    },
+    {
+      "id": "dc2",
+      "title": "Boolean algebra and K-maps",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Combinatorial circuits: Boolean algebra, minimization of functions using Boolean identities and Karnaugh map.",
+      "subtopics": [
+        "Basic postulates, De Morgan's theorems and duality",
+        "Absorption, consensus and redundancy theorems",
+        "Canonical SOP (minterms, sum of m) and POS (maxterms, product of M) forms and converting between them",
+        "Counting functions: number of Boolean functions of n variables is 2^(2^n)",
+        "Self-dual functions and the dual of an expression",
+        "K-maps for 2, 3, 4 (and 5) variables with Gray-code ordering",
+        "Grouping rules: groups of 1, 2, 4, 8 adjacent cells, wrap-around adjacency",
+        "Don't-care conditions and when to include them",
+        "Prime implicants and essential prime implicants",
+        "Minimal SOP and minimal POS (grouping 0s)",
+        "Counting literals and terms in a minimal expression; multiple minimal solutions",
+        "XOR/XNOR algebra and their K-map checkerboard pattern"
+      ],
+      "formulas": [
+        {
+          "name": "De Morgan",
+          "tex": "\\overline{A+B}=\\bar A\\,\\bar B,\\qquad \\overline{AB}=\\bar A+\\bar B"
+        },
+        {
+          "name": "Absorption",
+          "tex": "A + AB = A,\\quad A(A+B)=A,\\quad A+\\bar A B = A+B"
+        },
+        {
+          "name": "Consensus theorem",
+          "tex": "AB + \\bar A C + BC = AB + \\bar A C"
+        },
+        {
+          "name": "Consensus (POS dual)",
+          "tex": "(A+B)(\\bar A + C)(B+C) = (A+B)(\\bar A+C)"
+        },
+        {
+          "name": "Distributive (OR over AND)",
+          "tex": "A + BC = (A+B)(A+C)"
+        },
+        {
+          "name": "XOR identities",
+          "tex": "A\\oplus B = A\\bar B + \\bar A B,\\quad A\\oplus 1=\\bar A,\\quad A\\oplus A = 0"
+        },
+        {
+          "name": "Number of Boolean functions of n variables",
+          "tex": "N = 2^{2^{n}}"
+        },
+        {
+          "name": "Number of self-dual functions of n variables",
+          "tex": "N_{sd} = 2^{2^{n-1}}"
+        },
+        {
+          "name": "Minterm/maxterm relation",
+          "tex": "F=\\sum m(S)\\iff F=\\prod M(\\overline{S}),\\qquad \\bar F = \\sum m(\\overline{S})"
+        }
+      ],
+      "traps": [
+        "A K-map's rows/columns follow Gray order (00, 01, 11, 10); placing minterms in binary order breaks adjacency.",
+        "Don't-cares are used only if they enlarge a group; you never need to cover a don't-care.",
+        "An essential prime implicant must cover at least one minterm (not a don't-care) that no other prime implicant covers.",
+        "When the question asks for the number of prime implicants, count all of them, not just those in the minimal cover.",
+        "Minimal POS comes from grouping 0s and then complementing each group's literals; do not just complement the SOP answer."
+      ],
+      "pyq": [
+        {
+          "label": "Boolean Algebra",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/boolean-algebra"
+        },
+        {
+          "label": "Logic Gates",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/logic-gates"
+        }
+      ],
+      "pyqTip": "Expect K-map minimisation (often with don't-cares), counting prime/essential prime implicants, and simplifying expressions with identities. Practise identifying prime implicants systematically rather than by eye.",
+      "read": "M. Morris Mano & M. D. Ciletti, Digital Design - chapters 'Boolean Algebra and Logic Gates' and 'Gate-Level Minimization'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "The expression $F = AB + \\bar A C + BC$ simplifies to",
+          "options": [
+            "(A) $AB + \\bar A C$",
+            "(B) $AB + BC$",
+            "(C) $\\bar A C + BC$",
+            "(D) $A + C$"
+          ],
+          "answer": "(A)",
+          "solution": "By the consensus theorem, $BC$ is the consensus of $AB$ and $\\bar A C$ (the variable $A$ appears true in one and complemented in the other; the consensus is the product of the remaining literals, $BC$). Proof: $BC = BC(A+\\bar A) = ABC + \\bar A BC$, and $ABC$ is absorbed by $AB$ while $\\bar A BC$ is absorbed by $\\bar A C$. Hence $F = AB + \\bar A C$. A truth-table check confirms (A) matches on all 8 rows, while (B), (C), (D) each differ on some row."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "$F(A,B,C,D) = \\sum m(1,3,7,11,15) + d(0,2,5)$. The number of literals in a minimal sum-of-products expression for $F$ is ______.",
+          "answer": "4 (exact)",
+          "solution": "Minterms 3, 7, 11, 15 form the column $CD = 11$, giving the group $CD$ (2 literals). This is the only prime implicant covering 11 and 15, so it is essential. Minterm 1 still needs cover. Prime implicants containing 1: $\\bar A\\bar B$ (cells 0,1,2,3 using don't-cares 0 and 2) and $\\bar A D$ (cells 1,3,5,7 using don't-care 5). Either one finishes the cover, so there are two minimal solutions, $F = CD + \\bar A\\bar B$ or $F = CD + \\bar A D$, each with 4 literals. The literal count is 4 either way."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "For $F(A,B,C,D) = \\sum m(0,1,2,5,6,7,8,9,10,14)$, which of the following statements are TRUE?",
+          "options": [
+            "(A) $F$ has exactly 6 prime implicants",
+            "(B) $F$ has exactly 2 essential prime implicants",
+            "(C) A minimal SOP of $F$ has 7 literals",
+            "(D) $\\bar B\\bar D$ appears in every minimal SOP of $F$"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "Prime implicants (largest groups not contained in others): $\\bar B\\bar C$ (0,1,8,9), $\\bar B\\bar D$ (0,2,8,10), $C\\bar D$ (2,6,10,14), $\\bar A\\bar C D$ (1,5), $\\bar A B D$ (5,7), $\\bar A B C$ (6,7): six in all, so (A) is true. Minterm 9 is covered only by $\\bar B\\bar C$ and minterm 14 only by $C\\bar D$, so these two are essential; every other minterm has at least two covering PIs, so (B) is true. After the EPIs, minterms 0,1,2,6,8,9,10,14 are covered; 5 and 7 remain, and $\\bar A B D$ covers both. So $F = \\bar B\\bar C + C\\bar D + \\bar A B D$ with $2+2+3 = 7$ literals; no 2-term cover exists and every alternative needs more literals, so (C) is true. $\\bar B\\bar D$ is a prime implicant but is redundant (its minterms 0,2,8,10 are already covered by the EPIs), so (D) is false."
+        }
+      ]
+    },
+    {
+      "id": "dc3",
+      "title": "Logic gates and static CMOS",
+      "priority": "high",
+      "new2027": true,
+      "syllabus": "Combinatorial circuits: logic gates and their static CMOS implementations.",
+      "subtopics": [
+        "Basic gates (NOT, AND, OR, NAND, NOR, XOR, XNOR) and their truth tables",
+        "NAND and NOR as universal gates; building AND/OR/XOR from only NAND or only NOR",
+        "Minimum NAND/NOR gate counts for common functions (e.g. XOR needs 4 two-input NANDs)",
+        "Static CMOS structure: pull-up network of pMOS, pull-down network of nMOS, always complementary",
+        "Series nMOS = AND, parallel nMOS = OR in the pull-down network; the PUN is its dual",
+        "Static CMOS gates are inherently inverting: a single stage gives NOT(f) of the PDN function",
+        "Transistor count: n-input NAND/NOR uses 2n transistors; AND/OR add an inverter (2 more)",
+        "Complex gates: AOI (AND-OR-INVERT) and OAI (OR-AND-INVERT), e.g. AOI21, AOI22",
+        "Deriving the function from a given transistor schematic and vice versa",
+        "Worst-case series stack and why NAND is preferred over NOR in CMOS (pMOS mobility)",
+        "CMOS inverter basics: VTC, noise margins, near-zero static power, dynamic power C V^2 f",
+        "Logic families (TTL, ECL) only for awareness; they are no longer named in the syllabus"
+      ],
+      "formulas": [
+        {
+          "name": "Static CMOS output (PDN conducting function f)",
+          "tex": "Y = \\overline{f_{PDN}}"
+        },
+        {
+          "name": "Transistors in an n-input static CMOS NAND/NOR",
+          "tex": "N_T = 2n"
+        },
+        {
+          "name": "Transistors in a static CMOS complex gate with k inputs (each used once)",
+          "tex": "N_T = 2k"
+        },
+        {
+          "name": "AOI22",
+          "tex": "Y = \\overline{AB + CD}"
+        },
+        {
+          "name": "OAI22",
+          "tex": "Y = \\overline{(A+B)(C+D)}"
+        },
+        {
+          "name": "XOR as AOI22 with inverted inputs",
+          "tex": "A\\oplus B = \\overline{AB + \\bar A\\bar B}"
+        },
+        {
+          "name": "Dynamic (switching) power",
+          "tex": "P_{dyn} = \\alpha\\, C_L V_{DD}^2 f"
+        },
+        {
+          "name": "Noise margins",
+          "tex": "NM_H = V_{OH}-V_{IH},\\quad NM_L = V_{IL}-V_{OL}"
+        }
+      ],
+      "traps": [
+        "A single static CMOS stage cannot produce a non-inverting function like AND or OR; you need an extra inverter.",
+        "The PUN is the dual of the PDN: series in one becomes parallel in the other, but both are driven by the same (uncomplemented) inputs.",
+        "If a function needs complemented inputs (like XOR), count the input inverters in the transistor total.",
+        "NOR has series pMOS in the pull-up; since pMOS are slower, a wide NOR is slower than a NAND of the same fan-in.",
+        "Do not mix up AOI and OAI: AOI is AND first, then OR, then invert."
+      ],
+      "pyq": [
+        {
+          "label": "Logic Gates",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/logic-gates"
+        },
+        {
+          "label": "Logic Families",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/logic-families"
+        }
+      ],
+      "pyqTip": "Practise reading a CMOS transistor schematic and writing its Boolean function, and designing PUN/PDN for a given function. In the Logic Families PYQs keep only the CMOS questions; skip TTL/ECL/DTL circuit questions as those families are no longer in the syllabus.",
+      "read": "Weste & Harris, CMOS VLSI Design - chapter 'Introduction' (CMOS logic, complex gates); Rabaey, Chandrakasan & Nikolic, Digital Integrated Circuits - chapter 'Designing Combinational Logic Gates in CMOS'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "In a static CMOS 3-input NOR gate, the pull-up network consists of",
+          "options": [
+            "(A) three pMOS transistors in series",
+            "(B) three pMOS transistors in parallel",
+            "(C) three nMOS transistors in series",
+            "(D) three nMOS transistors in parallel"
+          ],
+          "answer": "(A)",
+          "solution": "For NOR, $Y = \\overline{A+B+C}$, so the pull-down network must conduct when any input is 1: three nMOS in parallel. The pull-up network is the dual, so it is three pMOS in series; it conducts (pulling $Y$ high) only when all inputs are 0. Total transistor count is $2 \\times 3 = 6$."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "In a static CMOS gate, the pull-down network has nMOS transistors driven by $A$ and $B$ connected in series, and this series pair is connected in parallel with an nMOS driven by $C$. Which option correctly gives the output and the pull-up network?",
+          "options": [
+            "(A) $Y = \\overline{AB + C}$; PUN: pMOS $A$ and $B$ in parallel, the pair in series with pMOS $C$",
+            "(B) $Y = \\overline{AB + C}$; PUN: pMOS $A$ and $B$ in series, the pair in parallel with pMOS $C$",
+            "(C) $Y = AB + C$; PUN: pMOS $A$ and $B$ in parallel, the pair in series with pMOS $C$",
+            "(D) $Y = \\overline{(A+B)C}$; PUN: pMOS $A$ and $B$ in series, the pair in parallel with pMOS $C$"
+          ],
+          "answer": "(A)",
+          "solution": "Series nMOS realise AND and parallel nMOS realise OR, so the PDN conducts when $AB + C = 1$ and then pulls $Y$ low: $Y = \\overline{AB + C}$ (an AOI21 gate). The PUN is the dual network: the series pair becomes a parallel pair ($A \\parallel B$), and the parallel connection with $C$ becomes a series connection. Check: the PUN conducts when $(\\bar A + \\bar B)\\bar C = \\overline{AB + C}$, exactly complementary to the PDN, so (A) is correct."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "The function $Y = \\overline{(A+B)(C+D)E}$ is implemented as a single static CMOS complex gate (true inputs only). Which statements are TRUE?",
+          "options": [
+            "(A) The pull-down network uses 5 nMOS and its worst-case series stack is 3 transistors",
+            "(B) The pull-up network has a worst-case series stack of 3 pMOS",
+            "(C) The gate uses 10 transistors in total",
+            "(D) $Y = 0$ whenever $A = 1$, $C = 1$ and $E = 1$, irrespective of $B$ and $D$"
+          ],
+          "answer": "(A), (C), (D)",
+          "solution": "PDN: $(A \\parallel B)$ in series with $(C \\parallel D)$ in series with $E$; that is 5 nMOS, and any conducting path passes through 3 of them, so (A) is true. PUN (dual): $(A\\text{ series }B) \\parallel (C\\text{ series }D) \\parallel E$; the longest series stack is 2 pMOS, so (B) is false. Total = 5 nMOS + 5 pMOS = 10, so (C) is true. With $A = C = E = 1$, the product $(A+B)(C+D)E = 1$, the PDN conducts and $Y = 0$ for any $B, D$, so (D) is true. A brute-force check over all 32 input combinations confirms the PUN and PDN are never on together and never off together."
+        }
+      ]
+    },
+    {
+      "id": "dc4",
+      "title": "Combinational circuits",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Combinatorial circuits: arithmetic circuits, code converters, multiplexers, decoders.",
+      "subtopics": [
+        "Half adder and full adder: equations and gate-level circuits",
+        "Half and full subtractor; borrow equations",
+        "n-bit ripple-carry adder and its worst-case delay",
+        "Adder/subtractor using XOR gates on B and carry-in = M",
+        "Carry look-ahead adder: generate G_i, propagate P_i, carry equations and delay",
+        "BCD adder with correction logic",
+        "Magnitude comparator (equality and A > B logic)",
+        "Multiplexer: equation, building larger MUXes from smaller ones",
+        "Implementing an n-variable function with a 2^(n-1):1 MUX (one variable at the data inputs)",
+        "Decoders (n-to-2^n), enable inputs, and a decoder plus OR gate as a function generator",
+        "Encoders and priority encoders",
+        "Code converters: binary-to-Gray, BCD-to-excess-3, BCD-to-7-segment",
+        "Static hazards in two-level logic (awareness)"
+      ],
+      "formulas": [
+        {
+          "name": "Half adder",
+          "tex": "S = A\\oplus B,\\quad C = AB"
+        },
+        {
+          "name": "Full adder",
+          "tex": "S = A\\oplus B\\oplus C_{in},\\quad C_{out}= AB + C_{in}(A\\oplus B)"
+        },
+        {
+          "name": "Full subtractor (A - B - B_in)",
+          "tex": "D = A\\oplus B\\oplus B_{in},\\quad B_{out} = \\bar A B + B_{in}\\,\\overline{(A\\oplus B)}"
+        },
+        {
+          "name": "CLA generate / propagate",
+          "tex": "G_i = A_iB_i,\\quad P_i = A_i\\oplus B_i"
+        },
+        {
+          "name": "CLA carry recursion",
+          "tex": "C_{i+1} = G_i + P_iC_i"
+        },
+        {
+          "name": "CLA carry C2 expanded",
+          "tex": "C_2 = G_1 + P_1G_0 + P_1P_0C_0"
+        },
+        {
+          "name": "4:1 MUX output",
+          "tex": "Y = \\bar S_1\\bar S_0 I_0 + \\bar S_1 S_0 I_1 + S_1\\bar S_0 I_2 + S_1S_0 I_3"
+        },
+        {
+          "name": "2:1 MUXes needed for a 2^n:1 MUX",
+          "tex": "N = 2^n - 1"
+        },
+        {
+          "name": "2's complement subtraction",
+          "tex": "A - B = A + \\bar B + 1"
+        },
+        {
+          "name": "Ripple-carry adder worst-case delay (n bits)",
+          "tex": "t_{RCA} \\approx (n-1)\\,t_{carry} + t_{sum}"
+        }
+      ],
+      "traps": [
+        "When a MUX implements a function, check which variable is the MSB of the select lines; swapping S1 and S0 changes the function.",
+        "In a CLA built from 4-bit blocks connected in ripple, carries ripple between blocks; the delay is not the same as a single-level CLA.",
+        "A decoder with active-low outputs needs a NAND (not OR) to combine minterms.",
+        "In a priority encoder the highest-priority active input wins; lower inputs are don't-cares for that row.",
+        "For the adder/subtractor, the final carry-out in subtraction means 'no borrow', not overflow."
+      ],
+      "pyq": [
+        {
+          "label": "Combinational Circuits",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/combinational-circuits"
+        }
+      ],
+      "pyqTip": "Frequent topics: finding the function realised by a MUX/decoder circuit, adder delays and carry look-ahead logic, and code-converter logic. Trace circuits carefully with a truth table when they look unfamiliar.",
+      "read": "M. Morris Mano & M. D. Ciletti, Digital Design - chapter 'Combinational Logic'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "The minimum number of 2:1 multiplexers needed to build a 16:1 multiplexer is ______.",
+          "answer": "15 (exact)",
+          "solution": "Build a tree. The first level uses 8 MUXes to reduce 16 inputs to 8 (select $S_0$), the next uses 4 (select $S_1$), then 2 ($S_2$), then 1 ($S_3$). Total $8+4+2+1 = 15 = 2^4 - 1$."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A 4:1 MUX has select lines $S_1 = A$ (MSB) and $S_0 = B$. Its data inputs are $I_0 = C$, $I_1 = \\bar C$, $I_2 = 0$, $I_3 = 1$. The output $F(A,B,C)$ is",
+          "options": [
+            "(A) $\\sum m(1,2,6,7)$",
+            "(B) $\\sum m(1,2,4,5)$",
+            "(C) $\\sum m(0,3,6,7)$",
+            "(D) $\\sum m(1,3,6,7)$"
+          ],
+          "answer": "(A)",
+          "solution": "$F = \\bar A\\bar B C + \\bar A B\\bar C + A\\bar B\\cdot 0 + AB\\cdot 1$. The first term is minterm $001 = 1$, the second is $010 = 2$, and $AB$ covers $110 = 6$ and $111 = 7$. So $F = \\sum m(1,2,6,7)$."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A 16-bit adder is built from four 4-bit carry look-ahead (CLA) blocks connected in ripple fashion (the carry-out $C_4$ of one block is the carry-in of the next). Inside each block, $P_i = A_i\\oplus B_i$ and $G_i = A_iB_i$ take 1 unit of delay; each carry is produced from the $P$, $G$ and block carry-in signals by a two-level AND-OR circuit taking 2 units; each sum bit $S_i = P_i \\oplus C_i$ takes 1 unit. All $A$, $B$ and $C_0$ are available at $t = 0$. The time (in units) at which the last sum bit $S_{15}$ becomes valid is ______.",
+          "answer": "10 (exact)",
+          "solution": "All $P_i, G_i$ are ready at $t = 1$ in every block simultaneously. Block 1: its carries (including $C_4$) need $P, G$ (ready at 1) and $C_0$ (ready at 0), so they are ready at $1 + 2 = 3$. Block 2: $C_8$ is ready at $\\max(1, 3) + 2 = 5$. Block 3: $C_{12}$ at $5 + 2 = 7$. Block 4: internal carries $C_{13}, C_{14}, C_{15}$ (and $C_{16}$) at $7 + 2 = 9$. Then $S_{15} = P_{15}\\oplus C_{15}$ is valid at $9 + 1 = 10$ units. Compare with a pure ripple-carry adder, where the carry chain alone would take far longer; the block-ripple CLA cuts each 4-bit hop to 2 units."
+        }
+      ]
+    },
+    {
+      "id": "dc5",
+      "title": "Latches and flip-flops",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Sequential Circuits: Latches and flip-flops.",
+      "subtopics": [
+        "SR latch with NOR gates and with NAND gates; the forbidden input combination",
+        "Gated (clocked) SR and D latches; level-sensitive behaviour",
+        "Edge-triggered D flip-flop and the difference between a latch and a flip-flop",
+        "JK flip-flop: toggling when J = K = 1",
+        "T flip-flop",
+        "Characteristic tables and characteristic equations of SR, D, JK, T",
+        "Excitation tables (required inputs for each Q to Q+ transition)",
+        "Race-around condition in level-triggered JK and how master-slave or edge triggering fixes it",
+        "Master-slave flip-flop operation",
+        "Asynchronous preset and clear inputs",
+        "Flip-flop conversions (D to T, JK to D, JK to T, D to JK, etc.)",
+        "Reading output waveforms of flip-flops for a given input sequence"
+      ],
+      "formulas": [
+        {
+          "name": "SR flip-flop (SR = 0 required)",
+          "tex": "Q^{+} = S + \\bar R Q"
+        },
+        {
+          "name": "D flip-flop",
+          "tex": "Q^{+} = D"
+        },
+        {
+          "name": "JK flip-flop",
+          "tex": "Q^{+} = J\\bar Q + \\bar K Q"
+        },
+        {
+          "name": "T flip-flop",
+          "tex": "Q^{+} = T\\oplus Q"
+        },
+        {
+          "name": "JK excitation (X = don't care)",
+          "tex": "0\\to0: (0,X),\\; 0\\to1: (1,X),\\; 1\\to0: (X,1),\\; 1\\to1: (X,0)"
+        },
+        {
+          "name": "D to T conversion",
+          "tex": "D = T\\oplus Q"
+        },
+        {
+          "name": "JK to D conversion",
+          "tex": "J = D,\\quad K = \\bar D"
+        },
+        {
+          "name": "D to JK conversion",
+          "tex": "D = J\\bar Q + \\bar K Q"
+        },
+        {
+          "name": "Condition to avoid race-around in level-triggered JK",
+          "tex": "t_{pw} < t_{pd} < T_{clk}"
+        }
+      ],
+      "traps": [
+        "A NAND SR latch has active-low inputs: S' = R' = 0 is the forbidden state, and 1,1 is hold.",
+        "Latches are transparent while the enable is active; flip-flops sample only at the clock edge. Waveform questions often hinge on this.",
+        "Race-around is removed by making the pulse width shorter than the propagation delay (or by master-slave/edge triggering), not longer.",
+        "In conversions, the new input logic usually needs Q as well (e.g. D = T xor Q), so do not forget the feedback.",
+        "Asynchronous clear/preset act immediately, without waiting for a clock edge."
+      ],
+      "pyq": [
+        {
+          "label": "Sequential Circuits",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/sequential-circuits"
+        }
+      ],
+      "pyqTip": "The Sequential Circuits PYQs mix flip-flops with counters; from this chapter focus on characteristic equations, waveform tracing and conversions. Questions often give a small circuit of gates around a flip-flop and ask for the output sequence.",
+      "read": "M. Morris Mano & M. D. Ciletti, Digital Design - chapter 'Synchronous Sequential Logic' (latches and flip-flops sections).",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A D flip-flop is to be converted into a T flip-flop. The logic needed at the D input is",
+          "options": [
+            "(A) $D = TQ$",
+            "(B) $D = T + Q$",
+            "(C) $D = T\\oplus Q$",
+            "(D) $D = \\overline{T\\oplus Q}$"
+          ],
+          "answer": "(C)",
+          "solution": "For a D flip-flop $Q^+ = D$; we want $Q^+ = T\\oplus Q$ (hold when $T = 0$, toggle when $T = 1$). Equating, $D = T\\oplus Q$. Check: $T = 0$ gives $D = Q$ (hold) and $T = 1$ gives $D = \\bar Q$ (toggle)."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A positive-edge-triggered JK flip-flop starts with $Q = 0$. The inputs $(J,K)$ applied before successive clock edges are $(1,0), (1,1), (0,0), (1,1), (0,1), (1,1), (1,1)$. The values of $Q$ after each of the seven edges are",
+          "options": [
+            "(A) 1, 0, 0, 1, 0, 1, 0",
+            "(B) 1, 0, 0, 1, 1, 0, 1",
+            "(C) 1, 1, 1, 0, 0, 1, 0",
+            "(D) 1, 0, 1, 0, 0, 1, 0"
+          ],
+          "answer": "(A)",
+          "solution": "Use $Q^+ = J\\bar Q + \\bar K Q$. Edge 1: $(1,0)$ sets, $Q = 1$. Edge 2: $(1,1)$ toggles, $Q = 0$. Edge 3: $(0,0)$ holds, $Q = 0$. Edge 4: toggle, $Q = 1$. Edge 5: $(0,1)$ resets, $Q = 0$. Edge 6: toggle, $Q = 1$. Edge 7: toggle, $Q = 0$. Sequence 1, 0, 0, 1, 0, 1, 0."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "A level-triggered JK flip-flop has $J = K = 1$ and starts with $Q = 0$. Its output toggles every time 8 ns (its propagation delay) elapse while the clock is HIGH. The clock stays HIGH for 50 ns in one pulse. Which statements are TRUE?",
+          "options": [
+            "(A) $Q$ changes 6 times during the HIGH interval",
+            "(B) $Q = 0$ at the end of the pulse",
+            "(C) Race-around can be removed by making the clock pulse width larger than the propagation delay",
+            "(D) A master-slave JK flip-flop with $J = K = 1$ would toggle exactly once per clock pulse"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "While CLK is HIGH with $J = K = 1$, each change of $Q$ feeds back and causes another toggle one propagation delay later: toggles occur at 8, 16, 24, 32, 40, 48 ns, and the next one (56 ns) falls after the pulse ends. That is 6 changes, so (A) is true, and an even number of toggles from $Q = 0$ leaves $Q = 0$, so (B) is true. This repeated toggling is the race-around condition; it is avoided when $t_{pw} < t_{pd}$, i.e. a pulse SHORTER than the delay, so (C) is false. In a master-slave JK the master is enabled while the slave is disabled and vice versa, so the feedback loop is broken within a pulse and the output toggles exactly once per clock pulse; (D) is true."
+        }
+      ]
+    },
+    {
+      "id": "dc6",
+      "title": "Counters, shift registers and FSMs",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Sequential Circuits: counters, shift-registers, finite state machines.",
+      "subtopics": [
+        "Asynchronous (ripple) up/down counters and their maximum clock frequency",
+        "Mod-N counters using asynchronous clear (and the transient glitch state)",
+        "Synchronous counters: designing with T, JK or D flip-flops from a state table",
+        "Analysing a given synchronous counter: next-state equations and state sequence",
+        "Lock-out and self-starting checks for unused states",
+        "Ring counter (n states) and Johnson / twisted-ring counter (2n states)",
+        "Shift registers: SISO, SIPO, PISO, PIPO, universal shift register",
+        "Linear feedback shift registers (maximal length 2^n - 1) at awareness level",
+        "Frequency division and duty cycle of counter outputs",
+        "Mealy vs Moore machines: output timing and state count",
+        "Drawing state diagrams and state tables; state minimisation",
+        "Sequence detectors with and without overlap",
+        "State assignment and number of flip-flops needed"
+      ],
+      "formulas": [
+        {
+          "name": "Flip-flops needed for N states",
+          "tex": "n = \\lceil \\log_2 N \\rceil"
+        },
+        {
+          "name": "Ring counter / Johnson counter states (n flip-flops)",
+          "tex": "N_{ring} = n,\\qquad N_{Johnson} = 2n"
+        },
+        {
+          "name": "Unused states of an n-bit Johnson counter",
+          "tex": "2^n - 2n"
+        },
+        {
+          "name": "Ripple counter maximum clock frequency",
+          "tex": "f_{max} = \\frac{1}{n\\,t_{pd,FF}}"
+        },
+        {
+          "name": "Synchronous counter maximum clock frequency",
+          "tex": "f_{max} = \\frac{1}{t_{cq} + t_{comb} + t_{su}}"
+        },
+        {
+          "name": "Output frequency of a mod-N counter",
+          "tex": "f_{out} = \\frac{f_{clk}}{N}"
+        },
+        {
+          "name": "Minimum states for detecting an n-bit sequence (typical)",
+          "tex": "\\text{Mealy: } n,\\qquad \\text{Moore: } n+1"
+        },
+        {
+          "name": "Maximal-length LFSR period",
+          "tex": "2^n - 1"
+        }
+      ],
+      "traps": [
+        "For a mod-N ripple counter with asynchronous clear, decode the count N (not N-1); the state N appears only as a brief glitch.",
+        "Always check unused states: a counter that never returns to the main cycle from an unused state is not self-starting.",
+        "A Moore machine's output depends only on the state, so it appears one clock later than the equivalent Mealy output.",
+        "In overlapping sequence detection, after a match the machine goes to the state of the longest suffix that is also a prefix, not to the reset state.",
+        "Do not confuse ring counter (n states) with Johnson counter (2n states)."
+      ],
+      "pyq": [
+        {
+          "label": "Sequential Circuits",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/sequential-circuits"
+        }
+      ],
+      "pyqTip": "This is one of the most-tested digital areas: analysing a counter circuit to find its sequence or modulus, Johnson/ring counters, and sequence-detector FSMs. Practise drawing state tables quickly.",
+      "read": "M. Morris Mano & M. D. Ciletti, Digital Design - chapters 'Synchronous Sequential Logic' (analysis, state reduction, design) and 'Registers and Counters'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A 4-bit Johnson (twisted-ring) counter is used. The number of unused states is ______.",
+          "answer": "8 (exact)",
+          "solution": "An $n$-bit Johnson counter cycles through $2n$ states: with $n = 4$ that is 8 states (0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001). Four flip-flops have $2^4 = 16$ possible states, so $16 - 8 = 8$ are unused."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A synchronous counter uses three D flip-flops with outputs $Q_A Q_B Q_C$ ($Q_A$ is the MSB). The inputs are $D_A = Q_B$, $D_B = Q_C$, $D_C = \\bar Q_A\\bar Q_B$. Starting from 000, the state sequence (in decimal) and its nature are",
+          "options": [
+            "(A) 0, 1, 3, 6, 4, 0, ... ; mod-5 and self-starting",
+            "(B) 0, 1, 3, 7, 6, 4, 0, ... ; mod-6",
+            "(C) 0, 1, 3, 6, 4, 0, ... ; mod-5 but not self-starting",
+            "(D) 0, 4, 6, 3, 1, 0, ... ; mod-5 and self-starting"
+          ],
+          "answer": "(A)",
+          "solution": "Next state = $(Q_B,\\; Q_C,\\; \\bar Q_A\\bar Q_B)$. From 000: $(0,0,1) = 1$. From 001: $(0,1,1) = 3$. From 011: $(1,1,0) = 6$. From 110: $(1,0,0) = 4$. From 100: $(0,0,0) = 0$. So the cycle is 0, 1, 3, 6, 4: mod-5. Unused states: 2 (010) goes to (1,0,0) = 4; 5 (101) goes to (0,1,0) = 2, then 4; 7 (111) goes to (1,1,0) = 6. All unused states enter the main cycle, so the counter is self-starting."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "A synchronous FSM detects the input sequence 1011 with overlapping allowed; the output is 1 when the last bit of 1011 is received. The input stream (first bit first) is 1011011010110111011. Which statements are TRUE?",
+          "options": [
+            "(A) The minimum number of states for a Mealy implementation is 4",
+            "(B) The minimum number of states for a Moore implementation is 5",
+            "(C) For the given stream the output is 1 exactly 5 times",
+            "(D) If overlapping were not allowed (the detector resets after each detection), the output would be 1 exactly 4 times"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "Mealy states remember the longest matched prefix: S0 (none), S1 ('1'), S2 ('10'), S3 ('101'). In S3, input 1 gives output 1 and goes to S1 (the suffix '1' of 1011 is a prefix); input 0 goes to S2 ('10'). These 4 states are all distinguishable, so (A) is true. A Moore machine needs one extra state S4 whose output is 1, giving 5 states, so (B) is true. Scanning the stream 1011011010110111011, 1011 occurs starting at bit positions 1, 4, 9, 12, 16 (ending at bits 4, 7, 12, 15, 19): 5 detections, so (C) is true. Without overlap, after the match at bits 1-4 the search restarts at bit 5; the matches at 4-7 and 12-15 overlap earlier ones and are lost, leaving matches at 1-4, 9-12 and 16-19: 3, not 4, so (D) is false."
+        }
+      ]
+    },
+    {
+      "id": "dc7",
+      "title": "Timing: propagation delay, setup/hold, critical path",
+      "priority": "medium",
+      "new2027": true,
+      "syllabus": "Sequential Circuits: propagation delay, setup and hold time, critical path delay.",
+      "subtopics": [
+        "Gate propagation delay t_pHL, t_pLH and their average; contamination (minimum) delay",
+        "Flip-flop timing parameters: clock-to-Q delay, setup time, hold time",
+        "Finding the critical (longest) path through a combinational netlist between registers",
+        "Shortest path and why it matters for hold time",
+        "Setup constraint and maximum clock frequency",
+        "Hold constraint, which is independent of clock period",
+        "Clock skew: positive skew (capture clock late) helps setup and hurts hold",
+        "Setup slack and hold slack calculations; fixing violations (buffers for hold, pipelining or faster logic for setup)",
+        "Ripple vs synchronous counter speed in terms of delays",
+        "Pipelining a long combinational path to raise clock frequency",
+        "Metastability at awareness level (why setup/hold matter)"
+      ],
+      "formulas": [
+        {
+          "name": "Average propagation delay",
+          "tex": "t_{pd} = \\frac{t_{pHL}+t_{pLH}}{2}"
+        },
+        {
+          "name": "Setup constraint (skew = capture clock arrival - launch clock arrival)",
+          "tex": "T_{clk} \\ge t_{cq,max} + t_{comb,max} + t_{su} - t_{skew}"
+        },
+        {
+          "name": "Hold constraint",
+          "tex": "t_{cq,min} + t_{comb,min} \\ge t_{h} + t_{skew}"
+        },
+        {
+          "name": "Maximum clock frequency",
+          "tex": "f_{max} = \\frac{1}{T_{clk,min}}"
+        },
+        {
+          "name": "Setup slack",
+          "tex": "\\text{slack}_{su} = (T_{clk} + t_{skew}) - (t_{cq} + t_{comb,max} + t_{su})"
+        },
+        {
+          "name": "Hold slack",
+          "tex": "\\text{slack}_{h} = (t_{cq,min} + t_{comb,min}) - (t_h + t_{skew})"
+        },
+        {
+          "name": "Critical path delay",
+          "tex": "t_{crit} = \\max_{\\text{paths}} \\sum t_{pd,gate}"
+        }
+      ],
+      "traps": [
+        "Hold time does not depend on the clock period; slowing the clock never fixes a hold violation.",
+        "Use the longest path (max delays) for setup and the shortest path (min delays) for hold.",
+        "Positive skew (capture flip-flop clocked later) relaxes setup but makes hold harder; get the sign convention right before substituting.",
+        "Include clock-to-Q delay of the launching flip-flop; the path does not start at time zero.",
+        "When several register-to-register paths exist, the clock period is set by the worst one, not by the one through the most gates."
+      ],
+      "pyq": [
+        {
+          "label": "Sequential Circuits",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/sequential-circuits"
+        },
+        {
+          "label": "Logic Gates",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/logic-gates"
+        }
+      ],
+      "pyqTip": "This is new in 2027, so older papers have only a few delay questions (mostly maximum frequency of ripple/synchronous counters and gate-delay tracing). Practise setup/hold and skew numericals from the problems here.",
+      "read": "Harris & Harris, Digital Design and Computer Architecture - chapter 'Sequential Logic Design' (timing of sequential logic, clock skew); Rabaey, Digital Integrated Circuits - chapter 'Timing Issues in Digital Circuits'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "In a synchronous circuit, the clock-to-Q delay of the flip-flops is 2 ns, the longest combinational path delay is 10 ns and the setup time is 1 ns. Ignoring skew, the maximum clock frequency in MHz is ______.",
+          "answer": "76.92 (range 76.5 to 77.3)",
+          "solution": "The data launched at a clock edge must arrive one setup time before the next edge: $T_{min} = t_{cq} + t_{comb} + t_{su} = 2 + 10 + 1 = 13$ ns. So $f_{max} = 1/13\\,\\text{ns} = 76.92$ MHz."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "For a register-to-register path, the launching flip-flop has minimum clock-to-Q delay 0.6 ns, the shortest combinational path is 0.3 ns, and the capturing flip-flop has hold time 0.8 ns. The clock reaches the capturing flip-flop 0.9 ns later than the launching one. The minimum delay (in ns) of a buffer that must be inserted in the short path to remove the hold violation is ______.",
+          "answer": "0.8 (range 0.79 to 0.81)",
+          "solution": "Hold requires $t_{cq,min} + t_{comb,min} \\ge t_h + t_{skew}$. Left side $= 0.6 + 0.3 = 0.9$ ns; right side $= 0.8 + 0.9 = 1.7$ ns. Hold slack $= 0.9 - 1.7 = -0.8$ ns, a violation. Adding a buffer of delay $d$ to the short path makes the slack $d - 0.8$, so the minimum $d = 0.8$ ns. Changing the clock period would not help, since the hold condition has no $T_{clk}$ term."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "Flip-flops R1, R2, R3 launch data (clock-to-Q delay 1.5 ns). Gates: G1 = NAND(R1, R2), 2 ns; G2 = XOR(G1, R3), 3 ns; G3 = NOR(R2, R3), 2 ns; G4 = AND(G2, G3), 2.5 ns; G5 = OR(G1, G4), 2 ns. G5 drives flip-flop R4 and G3 drives flip-flop R5. Setup time is 1 ns and hold time 0.5 ns for all flip-flops. The clock reaches R4 1 ns later than all other flip-flops (R1, R2, R3, R5 have zero skew). The maximum clock frequency in MHz is ______.",
+          "answer": "90.91 (range 90.5 to 91.3)",
+          "solution": "Latest arrival times (from the clock edge): R outputs at 1.5; G1 = 1.5 + 2 = 3.5; G2 = max(3.5, 1.5) + 3 = 6.5; G3 = 1.5 + 2 = 3.5; G4 = max(6.5, 3.5) + 2.5 = 9.0; G5 = max(3.5, 9.0) + 2 = 11.0 ns. Path to R4 (critical path R1/R2 to G1, G2, G4, G5): need $T + t_{skew} \\ge 11.0 + 1$, so $T \\ge 12 - 1 = 11$ ns. Path to R5: $T \\ge 3.5 + 1 = 4.5$ ns. So $T_{min} = 11$ ns and $f_{max} = 1/11\\,\\text{ns} = 90.91$ MHz (without the skew it would be 83.33 MHz). Hold check: the shortest path into R4 is R1/R2 to G1 to G5 = 1.5 + 2 + 2 = 5.5 ns, which exceeds $t_h + t_{skew} = 1.5$ ns; into R5 it is 3.5 ns > 0.5 ns, so there is no hold problem."
+        }
+      ]
+    },
+    {
+      "id": "dc8",
+      "title": "Data converters: S/H, ADC, DAC",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Data Converters: Sample and hold circuits, ADCs and DACs.",
+      "subtopics": [
+        "Sample-and-hold circuit: acquisition time, aperture time, droop rate",
+        "Choosing the hold capacitor: droop (leakage) versus acquisition speed",
+        "DAC basics: resolution (step size), full-scale output, percentage resolution",
+        "Binary-weighted resistor DAC and its resistor-spread problem",
+        "R-2R ladder DAC: why each node sees R, output for a given code",
+        "DAC accuracy terms: offset, gain error, monotonicity, DNL/INL (awareness)",
+        "Flash ADC: 2^n - 1 comparators, fastest conversion",
+        "Successive approximation (SAR) ADC: n clock cycles, binary search operation",
+        "Counter-type (digital ramp) ADC: worst case 2^n - 1 clock cycles",
+        "Dual-slope integrating ADC: conversion relation, noise rejection, slow speed",
+        "Quantization error, LSB size and SQNR",
+        "Sampling rate requirements (Nyquist) for an ADC"
+      ],
+      "formulas": [
+        {
+          "name": "DAC output (n bits, code D, reference V_R)",
+          "tex": "V_o = V_R\\frac{D}{2^n}"
+        },
+        {
+          "name": "Step size / LSB",
+          "tex": "\\Delta = \\frac{V_R}{2^n}\\quad(\\text{some books use } V_{FS}/(2^n-1))"
+        },
+        {
+          "name": "Weighted-resistor DAC (MSB resistor R, inverting op-amp, feedback R_f)",
+          "tex": "V_o = -\\frac{R_f V_R}{R}\\sum_{k=0}^{n-1} \\frac{b_{k}}{2^{\\,n-1-k}}"
+        },
+        {
+          "name": "R-2R ladder DAC (inverting, feedback R_f)",
+          "tex": "V_o = -\\frac{R_f}{R}V_R\\frac{D}{2^n}"
+        },
+        {
+          "name": "Flash ADC comparators",
+          "tex": "N_{comp} = 2^n - 1"
+        },
+        {
+          "name": "SAR ADC conversion time",
+          "tex": "T_c = n\\,T_{clk}"
+        },
+        {
+          "name": "Counter-type ADC worst-case conversion time",
+          "tex": "T_c = (2^n-1)\\,T_{clk}"
+        },
+        {
+          "name": "Dual-slope ADC",
+          "tex": "T_2 = T_1\\frac{V_{in}}{V_{R}}\\;\\Rightarrow\\; N_2 = N_1\\frac{V_{in}}{V_R}"
+        },
+        {
+          "name": "Maximum quantization error (rounding)",
+          "tex": "|e_q| \\le \\frac{\\Delta}{2}"
+        },
+        {
+          "name": "SQNR for full-scale sinusoid",
+          "tex": "\\text{SQNR} = 6.02n + 1.76\\ \\text{dB}"
+        },
+        {
+          "name": "Hold capacitor droop",
+          "tex": "\\frac{dV}{dt} = \\frac{I_{leak}}{C_H}"
+        }
+      ],
+      "traps": [
+        "Check whether the question defines resolution as V_R/2^n or V_FS/(2^n - 1); the two differ slightly.",
+        "In a weighted-resistor DAC the MSB gets the smallest resistor (largest current).",
+        "SAR takes n clocks regardless of input; the counter-type ADC's time depends on the input value.",
+        "Flash ADC needs 2^n - 1 comparators, not 2^n.",
+        "In a dual-slope ADC the result is independent of R and C of the integrator; only the reference and counts matter."
+      ],
+      "pyq": [
+        {
+          "label": "ADC and DAC",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/analog-to-digital-and-digital-to-analog-converters"
+        }
+      ],
+      "pyqTip": "Typical questions: DAC output for a code, R-2R/weighted resistor circuits, comparator counts and conversion times of flash/SAR/counter/dual-slope ADCs. Sample-and-hold is named in the syllabus, so also practise droop and acquisition calculations.",
+      "read": "Taub & Schilling, Digital Integrated Electronics - chapter on D/A and A/D converters; R. P. Jain, Modern Digital Electronics - chapter 'A/D and D/A Converters'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "An 8-bit DAC gives $V_o = V_R\\,D/2^8$ with $V_R = 5.12$ V. For the input code $10010110$, the output voltage is",
+          "options": [
+            "(A) 2.50 V",
+            "(B) 3.00 V",
+            "(C) 3.20 V",
+            "(D) 4.80 V"
+          ],
+          "answer": "(B)",
+          "solution": "$10010110_2 = 128 + 16 + 4 + 2 = 150$. Step size $= 5.12/256 = 20$ mV. $V_o = 150 \\times 20\\,\\text{mV} = 3.00$ V."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A 4-bit R-2R ladder DAC has $V_R = 10$ V applied at the MSB end of the ladder (series resistors $R$, shunt legs $2R$, LSB end terminated by $2R$ to ground). Each $2R$ leg is switched to the virtual-ground inverting input of an ideal op-amp when its bit is 1 and to ground when it is 0. The op-amp feedback resistor is $R_f = R$. For input $b_3b_2b_1b_0 = 1011$, the output voltage (in V) is ______.",
+          "answer": "-6.875 (range -6.90 to -6.85)",
+          "solution": "Since both switch positions are at 0 V, the ladder currents do not depend on the code. Looking into each node, the resistance to ground is $R$, so the current drawn from $V_R$ is $V_R/R$ and it halves at each node: the MSB leg carries $V_R/(2R)$, the next $V_R/(4R)$, then $V_R/(8R)$, $V_R/(16R)$. Current into the op-amp $= \\frac{V_R}{R}\\left(\\frac{1}{2} + \\frac{0}{4} + \\frac{1}{8} + \\frac{1}{16}\\right) = \\frac{V_R}{R}\\cdot\\frac{11}{16}$. Then $V_o = -R_f I = -10 \\times 11/16 = -6.875$ V. A nodal solve of the full ladder in Python gives the same value."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A 10-bit SAR ADC with $V_R = 5.12$ V (LSB $= V_R/2^{10}$) is clocked at 2 MHz and decides one bit per clock. Its input is held by a sample-and-hold whose hold capacitor sees a leakage current of 10 nA. For the held voltage to droop by less than half an LSB during one full conversion, the minimum hold capacitance (in pF) is ______.",
+          "answer": "20 (range 19.8 to 20.2)",
+          "solution": "LSB $= 5.12/1024 = 5$ mV, so the allowed droop is $\\Delta V = 2.5$ mV. Conversion time of a 10-bit SAR $= 10$ clocks $= 10/(2\\,\\text{MHz}) = 5\\,\\mu$s. Droop $\\Delta V = I_{leak}t/C$, so $C \\ge I_{leak}t/\\Delta V = (10\\times10^{-9})(5\\times10^{-6})/(2.5\\times10^{-3}) = 20\\times10^{-12}$ F $= 20$ pF. A larger capacitor reduces droop but lengthens acquisition time, which is the basic S/H trade-off."
+        }
+      ]
+    },
+    {
+      "id": "dc9",
+      "title": "Semiconductor memories",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Semiconductor Memories: ROM, SRAM, DRAM.",
+      "subtopics": [
+        "Memory organisation: words x bits, address lines = log2(words), data lines",
+        "ROM, PROM, EPROM, EEPROM and flash: how each is programmed and erased",
+        "Using a ROM as a combinational function generator (truth-table look-up)",
+        "SRAM 6T cell: cross-coupled inverters plus two access transistors; read and write operation",
+        "SRAM read stability and write ability at awareness level (cell sizing ratios)",
+        "DRAM 1T1C cell: charge storage, destructive read, sense amplifiers",
+        "DRAM refresh: why it is needed, refresh interval and refresh overhead",
+        "Comparing SRAM vs DRAM: density, speed, power, use (cache vs main memory)",
+        "Memory expansion: word (depth) expansion and bit (width) expansion",
+        "Number of chips needed and decoder size for a memory bank",
+        "Address decoding: full vs partial decoding, memory maps, aliasing (foldback)",
+        "Row/column (2D) decoding in memory arrays"
+      ],
+      "formulas": [
+        {
+          "name": "Address lines for M words",
+          "tex": "n = \\log_2 M"
+        },
+        {
+          "name": "Memory capacity",
+          "tex": "C = 2^{n}\\times w\\ \\text{bits}"
+        },
+        {
+          "name": "Chips needed to build M x W from m x w chips",
+          "tex": "N = \\frac{M}{m}\\times\\frac{W}{w}"
+        },
+        {
+          "name": "Decoder for word expansion",
+          "tex": "\\log_2\\!\\left(\\frac{M}{m}\\right)\\text{-to-}\\frac{M}{m}\\ \\text{decoder}"
+        },
+        {
+          "name": "DRAM refresh overhead (row-by-row refresh)",
+          "tex": "\\eta = \\frac{N_{rows}\\, t_{refresh,row}}{T_{refresh}}"
+        },
+        {
+          "name": "Aliases under partial decoding (k unused address bits)",
+          "tex": "N_{alias} = 2^{k}"
+        },
+        {
+          "name": "SRAM / DRAM cell transistor counts",
+          "tex": "\\text{SRAM: 6T},\\qquad \\text{DRAM: 1T + 1C}"
+        }
+      ],
+      "traps": [
+        "DRAM read is destructive; the sense amplifier must write the data back.",
+        "In partial decoding each chip appears at several address ranges; count the aliases as 2^(unused bits).",
+        "Bit (width) expansion needs no extra decoder; only word (depth) expansion does.",
+        "A K x 8 memory means K words of 8 bits each; capacity in bits is K times 8.",
+        "Do not call SRAM 'static' because it needs no power; it needs power but no refresh."
+      ],
+      "pyq": [
+        {
+          "label": "Semiconductor Memories",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/digital-circuits/semiconductor-memories"
+        }
+      ],
+      "pyqTip": "Expect memory size/chip-count/address-line questions, address decoding and memory maps, and the structure of SRAM and DRAM cells. Some older memory-interfacing questions use 8085 address maps; the decoding logic is still useful, but skip anything that needs 8085 instructions.",
+      "read": "Rabaey, Chandrakasan & Nikolic, Digital Integrated Circuits - chapter 'Designing Memory and Array Structures'; M. Morris Mano & M. D. Ciletti, Digital Design - chapter 'Memory and Programmable Logic'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "The number of $1\\text{K}\\times 4$ memory chips needed to build an $8\\text{K}\\times 8$ memory is ______.",
+          "answer": "16 (exact)",
+          "solution": "Width: 2 chips side by side make 8 bits. Depth: $8\\text{K}/1\\text{K} = 8$ rows of chips. Total $= 8 \\times 2 = 16$ chips (with a 3-to-8 decoder selecting the row)."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A DRAM has 8192 rows. Each row must be refreshed once every 64 ms, and refreshing one row takes 50 ns during which the memory cannot be accessed. The percentage of time the memory is unavailable due to refresh is ______.",
+          "answer": "0.64 (range 0.63 to 0.65)",
+          "solution": "Time spent refreshing per 64 ms period $= 8192 \\times 50\\,\\text{ns} = 409.6\\,\\mu$s. Fraction $= 409.6\\,\\mu\\text{s}/64\\,\\text{ms} = 0.0064$, i.e. $0.64\\%$."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "A system with a 16-bit address bus ($A_{15}$ to $A_0$) uses eight $4\\text{K}\\times 8$ memory chips, numbered 0 to 7. Address lines $A_{11}$ to $A_0$ go to every chip. A 3-to-8 decoder driven by $A_{14}A_{13}A_{12}$ (with $A_{14}$ as MSB) selects chip $k$ when its input equals $k$. $A_{15}$ is not connected. Which statements are TRUE?",
+          "options": [
+            "(A) Chip 5 responds to both 5000H-5FFFH and D000H-DFFFH",
+            "(B) The total distinct memory available is 32 KB",
+            "(C) Address 9ABCH accesses chip 1",
+            "(D) Address 3FFFH accesses chip 4"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "The chip number is given by $A_{14}A_{13}A_{12}$, i.e. the lower three bits of the top hex digit ($A_{15}$ is dropped). For 5xxxH the top nibble is 0101: $A_{15} = 0$, $A_{14}A_{13}A_{12} = 101 = 5$. For DxxxH it is 1101: same 101 = chip 5, since $A_{15}$ is ignored. So (A) is true (partial decoding gives $2^1 = 2$ aliases). Capacity $= 8 \\times 4\\,\\text{KB} = 32$ KB, so (B) is true. 9ABCH has top nibble 1001, so $A_{14}A_{13}A_{12} = 001$: chip 1, (C) true. 3FFFH has top nibble 0011: chip 3, not chip 4, so (D) is false."
+        }
+      ]
+    },
+    {
+      "id": "dc10",
+      "title": "Computer organization",
+      "priority": "medium",
+      "new2027": true,
+      "syllabus": "Computer Organization: Machine instructions and addressing modes, ALU, data-path and control unit, instruction pipelining.",
+      "subtopics": [
+        "Instruction formats: opcode and operand fields; 0-, 1-, 2-, 3-address instructions",
+        "Counting opcodes from instruction width and field sizes (including expanding opcodes)",
+        "Addressing modes: immediate, register, direct, indirect, register indirect, displacement/indexed, relative, auto-increment",
+        "Computing the effective address and the number of memory accesses for each mode",
+        "ALU: arithmetic and logic operations, status flags (zero, carry, overflow, sign)",
+        "Single-cycle datapath: PC, instruction memory, register file, ALU, data memory, multiplexers",
+        "Multi-cycle datapath and the instruction cycle (fetch, decode, execute, memory, write-back)",
+        "Control unit: hardwired vs microprogrammed (control memory, horizontal vs vertical microcode)",
+        "Pipelining: stages, clock period set by the slowest stage plus latch delay",
+        "Pipeline speedup, throughput and efficiency for n instructions",
+        "Hazards: structural, data (RAW) and control; forwarding and stalls",
+        "Branch penalty, predict-not-taken, and effective CPI with stalls",
+        "Execution time = instruction count x CPI x clock period"
+      ],
+      "formulas": [
+        {
+          "name": "Number of opcodes",
+          "tex": "N_{op} = 2^{\\,w - \\sum \\text{operand field bits}}"
+        },
+        {
+          "name": "Pipeline clock period (k stages)",
+          "tex": "T_p = \\max_i(\\tau_i) + t_{latch}"
+        },
+        {
+          "name": "Time for n instructions on a k-stage pipeline",
+          "tex": "T_{pipe} = (k + n - 1)\\,T_p"
+        },
+        {
+          "name": "Speedup over non-pipelined",
+          "tex": "S = \\frac{n\\,T_{np}}{(k+n-1)\\,T_p}\\;\\xrightarrow{n\\to\\infty}\\;\\frac{T_{np}}{T_p}"
+        },
+        {
+          "name": "Ideal speedup (equal stages, no latch)",
+          "tex": "S_{max} = k"
+        },
+        {
+          "name": "Effective CPI with stalls",
+          "tex": "\\text{CPI} = 1 + \\sum_j f_j\\, s_j"
+        },
+        {
+          "name": "Branch penalty contribution",
+          "tex": "\\Delta\\text{CPI} = f_{branch}\\times p_{taken}\\times(\\text{penalty cycles})"
+        },
+        {
+          "name": "CPU time",
+          "tex": "T_{CPU} = \\frac{IC \\times \\text{CPI}}{f_{clk}}"
+        },
+        {
+          "name": "Pipeline efficiency",
+          "tex": "\\eta = \\frac{S}{k}"
+        }
+      ],
+      "traps": [
+        "The pipelined clock is set by the slowest stage plus latch overhead, not by the average stage delay.",
+        "For n instructions the pipeline needs k + n - 1 cycles, not n cycles; the fill time matters for small n.",
+        "In memory-indirect addressing the effective address itself is read from memory, so there is an extra memory access.",
+        "Forwarding removes most RAW stalls, but a load followed immediately by a dependent instruction still needs one stall in the classic 5-stage pipeline.",
+        "Branch penalty applies only to the fraction of branches that actually cause a flush (e.g. taken branches under predict-not-taken)."
+      ],
+      "pyq": [],
+      "pyqTip": "Computer organization is new in the 2027 EC syllabus, so there is no EC PYQ chapter for it. Practise from the problems here and from the computer-organization questions in GATE CS papers (addressing modes, pipelining speedup/CPI, instruction formats); skip anything about cache coherence or OS topics.",
+      "read": "Patterson & Hennessy, Computer Organization and Design - chapters 'Instructions: Language of the Computer' and 'The Processor'; Hamacher, Vranesic & Zaky, Computer Organization - chapters on basic processing unit and pipelining.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "Register $R2 = 200$. Memory contents: $M[200] = 300$, $M[208] = 500$, $M[300] = 400$. Which instruction loads the value 400 into $R1$?",
+          "options": [
+            "(A) LOAD R1, #200 (immediate)",
+            "(B) LOAD R1, (R2) (register indirect)",
+            "(C) LOAD R1, @(R2) (memory indirect through R2)",
+            "(D) LOAD R1, 8(R2) (displacement)"
+          ],
+          "answer": "(C)",
+          "solution": "(A) Immediate loads the constant 200. (B) Register indirect: EA $= R2 = 200$, loads $M[200] = 300$. (C) Memory indirect: $M[R2] = M[200] = 300$ is the address of the operand, so it loads $M[300] = 400$. (D) Displacement: EA $= 200 + 8 = 208$, loads 500. Only (C) gives 400, and it needs two data memory accesses."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A non-pipelined processor executes each instruction in 980 ps. It is split into a 5-stage pipeline with stage delays 200, 150, 250, 200 and 180 ps; each pipeline register adds 20 ps. Ignoring hazards, the speedup of the pipelined processor over the non-pipelined one for 1000 instructions is ______ (up to two decimal places).",
+          "answer": "3.62 (range 3.60 to 3.63)",
+          "solution": "Pipeline clock $T_p = \\max(200,150,250,200,180) + 20 = 270$ ps. Non-pipelined time $= 1000 \\times 980 = 980000$ ps. Pipelined time $= (5 + 1000 - 1)\\times 270 = 1004 \\times 270 = 271080$ ps. Speedup $= 980000/271080 = 3.615$. Note it is well below 5 because the stages are unbalanced and the latch adds overhead."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A 5-stage pipelined processor runs at 2 GHz with full forwarding. In a program of $10^9$ instructions, 20% are loads, and 40% of loads are immediately followed by an instruction that uses the loaded value (costing 1 stall cycle each). 15% of instructions are branches; 60% of branches are taken, and with predict-not-taken each taken branch costs 2 stall cycles. Ignoring pipeline fill time and other stalls, the execution time of the program in seconds is ______.",
+          "answer": "0.63 (range 0.62 to 0.64)",
+          "solution": "Stall cycles per instruction from load-use: $0.20 \\times 0.40 \\times 1 = 0.08$. From taken branches: $0.15 \\times 0.60 \\times 2 = 0.18$. Effective CPI $= 1 + 0.08 + 0.18 = 1.26$. CPU time $= IC \\times \\text{CPI}/f = 10^9 \\times 1.26/(2\\times10^9) = 0.63$ s. Without hazards it would be 0.5 s, so hazards cost 26% extra time."
+        }
+      ]
+    }
+  ]
+}

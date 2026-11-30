@@ -1,0 +1,671 @@
+{
+  "id": "net",
+  "name": "Network Theory",
+  "section": "Section 2: Networks, Signals and Systems",
+  "approach": "Network Theory rewards fast, error-free equation writing. Master nodal and mesh analysis with dependent sources and the Thevenin test-source method first, because AC analysis, transients and two-ports all reuse them. First-order transients, two-port parameters and complex power are compact and score reliably once practised.",
+  "chapters": [
+    {
+      "id": "net1",
+      "title": "Circuit basics, node and mesh analysis",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Circuit Analysis: Node and mesh analysis; wye-delta transformation",
+      "subtopics": [
+        "Passive sign convention; power absorbed vs delivered",
+        "Independent and dependent sources (VCVS, VCCS, CCVS, CCCS)",
+        "KCL, KVL, series/parallel reduction, voltage and current division",
+        "Nodal analysis by inspection (conductance matrix) for circuits with current sources",
+        "Supernode: voltage source between two non-reference nodes",
+        "Mesh analysis by inspection; supermesh for a current source shared by two meshes",
+        "Dependent sources: express the controlling variable in terms of the unknowns",
+        "Choosing nodal vs mesh by counting equations",
+        "Source transformation and when it is not allowed",
+        "Wye-delta and delta-wye conversion",
+        "Equivalent resistance of bridges, ladders and symmetric networks",
+        "Rules for ideal sources (no unequal voltage sources in parallel, no unequal current sources in series)"
+      ],
+      "formulas": [
+        {
+          "name": "Voltage divider",
+          "tex": "V_k = V\\,\\frac{R_k}{R_1+R_2+\\cdots+R_n}"
+        },
+        {
+          "name": "Current divider (two branches)",
+          "tex": "I_1 = I\\,\\frac{R_2}{R_1+R_2}"
+        },
+        {
+          "name": "Nodal equations by inspection (only current sources)",
+          "tex": "\\mathbf{G}\\mathbf{v} = \\mathbf{i}_s,\\quad G_{kk} = \\sum G \\text{ at node } k,\\quad G_{kj} = -\\sum G \\text{ between } k,j"
+        },
+        {
+          "name": "Mesh equations by inspection (only voltage sources)",
+          "tex": "\\mathbf{R}\\mathbf{i} = \\mathbf{v}_s,\\quad R_{kk} = \\sum R \\text{ in mesh } k,\\quad R_{kj} = -\\sum R \\text{ shared}"
+        },
+        {
+          "name": "Number of independent equations (N nodes, B branches)",
+          "tex": "\\text{nodal: } N-1,\\qquad \\text{mesh: } B-N+1"
+        },
+        {
+          "name": "Delta to wye (R_a at node a)",
+          "tex": "R_a = \\frac{R_{ab}R_{ca}}{R_{ab}+R_{bc}+R_{ca}}"
+        },
+        {
+          "name": "Wye to delta",
+          "tex": "R_{ab} = \\frac{R_aR_b+R_bR_c+R_cR_a}{R_c}"
+        },
+        {
+          "name": "Equal resistors",
+          "tex": "R_Y = \\frac{R_\\Delta}{3}"
+        },
+        {
+          "name": "Balanced Wheatstone bridge (no current in bridge arm)",
+          "tex": "\\frac{R_1}{R_2} = \\frac{R_3}{R_4}"
+        },
+        {
+          "name": "Power absorbed (passive sign convention)",
+          "tex": "p = v\\,i"
+        }
+      ],
+      "traps": [
+        "A supernode needs two equations: the combined KCL and the constraint V_a - V_b = V_s; dropping the constraint leaves you one equation short.",
+        "If a dependent source is present, write its controlling variable in terms of node voltages or mesh currents before solving.",
+        "Never source-transform a resistor whose current or voltage controls a dependent source; the controlling variable disappears.",
+        "In delta-to-wye, the wye resistor at a node is the product of the two delta resistors touching that node divided by the sum of all three.",
+        "A dependent source can push a node voltage above the independent source voltage; do not reject such an answer as impossible."
+      ],
+      "pyq": [
+        {
+          "label": "Network Elements",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/network-theory/network-elements"
+        },
+        {
+          "label": "Network Theory Miscellaneous",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/network-theory/miscellaneous"
+        }
+      ],
+      "pyqTip": "Expect node voltages, branch currents or equivalent resistance, often with a dependent source or an unbalanced bridge. Skip network-graph questions (incidence matrix, tree, cut-set, tie-set) that appear in these lists; network graphs are off the 2027 syllabus.",
+      "read": "Alexander & Sadiku, Fundamentals of Electric Circuits: chapters 'Basic Laws' and 'Methods of Analysis'; Hayt, Kemmerly & Durbin, Engineering Circuit Analysis: chapters on nodal and mesh analysis.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "Node X is connected (i) to the positive terminal of an ideal 12 V source through a 2 $\\Omega$ resistor (the source's negative terminal is ground), (ii) to ground through a 3 $\\Omega$ resistor, and (iii) to an ideal current source that pushes 2 A from ground into node X. Find the voltage of node X (in V).",
+          "answer": "9.6 (range 9.55 to 9.65)",
+          "solution": "Write KCL at X with all currents leaving: $\\frac{V-12}{2} + \\frac{V}{3} - 2 = 0$. Multiply by 6: $3V - 36 + 2V - 12 = 0$, so $5V = 48$ and $V = 9.6$ V. Check: the 2 $\\Omega$ resistor carries $(12-9.6)/2 = 1.2$ A into X, the source adds 2 A, and the 3 $\\Omega$ resistor takes $9.6/3 = 3.2$ A out. KCL balances."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "Five resistors connect nodes A, B, C, D: $R_{AC} = 10\\,\\Omega$, $R_{AD} = 20\\,\\Omega$, $R_{CD} = 30\\,\\Omega$, $R_{CB} = 20\\,\\Omega$, $R_{DB} = 10\\,\\Omega$. The equivalent resistance between A and B is",
+          "options": [
+            "(A) 13.33 Ω",
+            "(B) 14.44 Ω",
+            "(C) 15.00 Ω",
+            "(D) 16.67 Ω"
+          ],
+          "answer": "(B)",
+          "solution": "The bridge is not balanced ($10\\times 10 \\ne 20\\times 20$), so the 30 $\\Omega$ arm carries current. Convert delta A-C-D (sum $= 60\\,\\Omega$) to a wye with star point N: $R_{NA} = \\frac{10\\cdot 20}{60} = 3.333\\,\\Omega$, $R_{NC} = \\frac{10\\cdot 30}{60} = 5\\,\\Omega$, $R_{ND} = \\frac{20\\cdot 30}{60} = 10\\,\\Omega$. Now N to B has two parallel paths: $5+20 = 25\\,\\Omega$ and $10+10 = 20\\,\\Omega$, giving $\\frac{25\\cdot 20}{45} = 11.111\\,\\Omega$. Total $R_{AB} = 3.333 + 11.111 = 14.44\\,\\Omega$ ($=130/9$)."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "Nodes 0 (ground), 1, 2, 3. An ideal 24 V source fixes $V_1 = 24$ V. Resistors: 4 $\\Omega$ between nodes 1 and 2; 8 $\\Omega$ between node 2 and ground; 6 $\\Omega$ between node 3 and ground; 2 $\\Omega$ between nodes 1 and 3. A current-controlled voltage source is connected between nodes 2 and 3 with $V_2 - V_3 = 4I_x$, where $I_x$ is the current in the 8 $\\Omega$ resistor flowing from node 2 to ground. Find the power (in W) delivered by the 24 V source.",
+          "answer": "127.06 (range 126.5 to 127.6)",
+          "solution": "Nodes 2 and 3 form a supernode. Constraint: $V_2 - V_3 = 4\\cdot\\frac{V_2}{8} = 0.5V_2$, so $V_3 = 0.5V_2$. KCL on the supernode: $\\frac{V_2-24}{4} + \\frac{V_2}{8} + \\frac{V_3}{6} + \\frac{V_3-24}{2} = 0$. Multiply by 24: $9V_2 + 16V_3 = 432$; with $V_3 = 0.5V_2$ this gives $17V_2 = 432$, so $V_2 = 25.41$ V and $V_3 = 12.71$ V. Note $V_2 > 24$ V, which is possible because the dependent source supplies energy. Source current $= \\frac{24 - 25.41}{4} + \\frac{24 - 12.71}{2} = -0.353 + 5.647 = 5.294$ A. Power delivered $= 24 \\times 5.294 = 127.06$ W ($=2160/17$)."
+        }
+      ]
+    },
+    {
+      "id": "net2",
+      "title": "Network theorems",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Circuit Analysis: superposition, Thevenin's theorem, Norton's theorem, reciprocity; maximum power transfer",
+      "subtopics": [
+        "Linearity and superposition; deactivating sources (V source short, I source open)",
+        "Dependent sources stay active in superposition and Thevenin calculations",
+        "Thevenin equivalent: open-circuit voltage and Thevenin resistance",
+        "Thevenin resistance with dependent sources: Voc/Isc or test-source method",
+        "Norton equivalent and Thevenin-Norton conversion",
+        "Maximum power transfer for a resistive load (DC)",
+        "Efficiency at maximum power transfer",
+        "Reciprocity theorem and its conditions",
+        "Tellegen's theorem and two-experiment problems on an unknown network",
+        "Substitution theorem",
+        "Millman's theorem for parallel voltage sources with series resistances",
+        "Compensation theorem (effect of a small change in one element)"
+      ],
+      "formulas": [
+        {
+          "name": "Thevenin-Norton relation",
+          "tex": "V_{th} = I_N R_{th}"
+        },
+        {
+          "name": "Thevenin resistance (works with dependent sources)",
+          "tex": "R_{th} = \\frac{V_{oc}}{I_{sc}} = \\frac{V_{test}}{I_{test}}"
+        },
+        {
+          "name": "Power to a resistive load",
+          "tex": "P_L = \\frac{V_{th}^2 R_L}{(R_{th}+R_L)^2}"
+        },
+        {
+          "name": "Maximum power transfer (DC)",
+          "tex": "R_L = R_{th},\\qquad P_{max} = \\frac{V_{th}^2}{4R_{th}}"
+        },
+        {
+          "name": "Efficiency at maximum power transfer (Thevenin source)",
+          "tex": "\\eta = 50\\%"
+        },
+        {
+          "name": "Millman's theorem",
+          "tex": "V = \\frac{\\sum_k V_k/R_k}{\\sum_k 1/R_k}"
+        },
+        {
+          "name": "Tellegen's theorem (same graph, any two networks)",
+          "tex": "\\sum_k v_k i_k = 0,\\qquad \\sum_k v_k \\hat{i}_k = 0"
+        },
+        {
+          "name": "Reciprocal two-port, two experiments (currents into ports)",
+          "tex": "V_1\\hat{I}_1 + V_2\\hat{I}_2 = \\hat{V}_1 I_1 + \\hat{V}_2 I_2"
+        },
+        {
+          "name": "Compensation source for a change ΔZ in an element carrying I",
+          "tex": "V_c = I\\,\\Delta Z"
+        }
+      ],
+      "traps": [
+        "Superposition works for voltages and currents, not for power: add the currents first, then compute power.",
+        "Never deactivate dependent sources when finding R_th or applying superposition.",
+        "If the circuit has only dependent sources, V_oc = I_sc = 0; use a test source to find R_th.",
+        "Maximum power transfer fixes R_th and varies R_L; if R_L is fixed and R_th can vary, the load power is maximum when R_th = 0.",
+        "Reciprocity swaps a voltage source with an ideal ammeter (short) or a current source with an ideal voltmeter (open); it does not hold in general with dependent sources."
+      ],
+      "pyq": [
+        {
+          "label": "Network Theorems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/network-theory/network-theorems"
+        }
+      ],
+      "pyqTip": "GATE asks Thevenin/Norton equivalents with dependent sources, maximum-power values, and reciprocity or Tellegen problems where an unknown network is described by two experiments. Practise the test-source method until it is mechanical.",
+      "read": "Alexander & Sadiku, Fundamentals of Electric Circuits: chapter 'Circuit Theorems'; Van Valkenburg, Network Analysis: chapter on network theorems.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "An ideal 24 V source in series with a 6 $\\Omega$ resistor feeds a 12 $\\Omega$ resistor connected from the junction J back to the source's negative terminal (node b). A 2 $\\Omega$ resistor connects J to terminal a. A variable resistor $R_L$ is connected between a and b. Find the maximum power (in W) that can be delivered to $R_L$.",
+          "answer": "10.67 (range 10.6 to 10.7)",
+          "solution": "Thevenin voltage at a-b (open): $V_{th} = 24\\cdot\\frac{12}{6+12} = 16$ V. Thevenin resistance (source shorted): $R_{th} = (6\\parallel 12) + 2 = 4 + 2 = 6\\,\\Omega$. Maximum power occurs at $R_L = 6\\,\\Omega$: $P_{max} = \\frac{16^2}{4\\cdot 6} = 10.67$ W."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "Node a is connected to ground through a 4 $\\Omega$ resistor and to the positive terminal of an ideal 10 V source (negative terminal grounded) through a 2 $\\Omega$ resistor. Let $i$ be the current in the 2 $\\Omega$ resistor from the source towards node a. A current-controlled current source injects $2i$ from ground into node a. The Thevenin resistance seen between a and ground is",
+          "options": [
+            "(A) 4/7 Ω",
+            "(B) 4/3 Ω",
+            "(C) 2/3 Ω",
+            "(D) 12/7 Ω"
+          ],
+          "answer": "(A)",
+          "solution": "Open circuit: $i = \\frac{10 - V_a}{2}$ and KCL at a gives $i + 2i = \\frac{V_a}{4}$, so $6(10 - V_a) = V_a$ and $V_{oc} = 60/7 = 8.571$ V. Short circuit ($V_a = 0$): $i = 5$ A and $I_{sc} = i + 2i = 15$ A. Hence $R_{th} = \\frac{60/7}{15} = \\frac{4}{7}\\,\\Omega$. Test-source check: kill the 10 V source, apply 1 V at a; then $i = -0.5$ A and $I_{test} = \\frac{1}{4} - i - 2i = 1.75$ A, giving $R_{th} = 1/1.75 = 4/7\\,\\Omega$. Option (B), $2\\parallel 4 = 4/3\\,\\Omega$, is the trap from ignoring the dependent source."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "N is a linear, passive, reciprocal resistive two-port. Experiment 1: an ideal 10 V source is connected at port 1 and port 2 is short-circuited; the source supplies 5 A and the short-circuit current at port 2 is 1 A. Experiment 2: an ideal 20 V source is connected at port 2 (same polarity sense as the port-1 source in experiment 1) and a 2 $\\Omega$ resistor is connected across port 1. Find the magnitude of the current (in A) in the 2 $\\Omega$ resistor.",
+          "answer": "1.0 (range 0.98 to 1.02)",
+          "solution": "Take currents into the ports. Experiment 1: $V_1 = 10$, $I_1 = 5$, $V_2 = 0$, $I_2 = -1$ (the short-circuit current leaves port 2). Experiment 2: $\\hat V_2 = 20$ and the resistor gives $\\hat V_1 = -2\\hat I_1$. Tellegen with reciprocity: $V_1\\hat I_1 + V_2\\hat I_2 = \\hat V_1 I_1 + \\hat V_2 I_2$, so $10\\hat I_1 = (-2\\hat I_1)(5) + 20(-1)$, giving $20\\hat I_1 = -20$ and $\\hat I_1 = -1$ A. The current in the resistor is 1 A. Cross-check with Norton at port 1: by reciprocity, 20 V at port 2 gives a short-circuit current of $2\\times 1 = 2$ A at port 1; the Norton resistance seen at port 1 (port 2 source killed, i.e. shorted) is $10/5 = 2\\,\\Omega$; current divider gives $2\\cdot\\frac{2}{2+2} = 1$ A."
+        }
+      ]
+    },
+    {
+      "id": "net3",
+      "title": "Sinusoidal steady state",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Sinusoidal steady state analysis: phasors, complex power, maximum power transfer",
+      "subtopics": [
+        "Phasors; peak versus RMS phasor conventions",
+        "Impedance and admittance of R, L, C; series and parallel combinations",
+        "Nodal, mesh, Thevenin and Norton analysis with phasors",
+        "Phasor diagrams; leading and lagging",
+        "Instantaneous, average, reactive, apparent and complex power",
+        "Power factor and power-factor correction with a shunt capacitor",
+        "Conservation of complex power",
+        "AC maximum power transfer: conjugate match and purely resistive load",
+        "Series resonance: resonant frequency, Q, bandwidth, voltage magnification",
+        "Parallel resonance: current magnification; practical tank circuit",
+        "Half-power frequencies and selectivity",
+        "Sources at different frequencies: superpose in time domain, add powers"
+      ],
+      "formulas": [
+        {
+          "name": "Impedances",
+          "tex": "Z_R = R,\\quad Z_L = j\\omega L,\\quad Z_C = \\frac{1}{j\\omega C}"
+        },
+        {
+          "name": "Complex power (RMS phasors)",
+          "tex": "S = V I^{*} = P + jQ,\\qquad |S| = V_{rms}I_{rms}"
+        },
+        {
+          "name": "Average power",
+          "tex": "P = V_{rms}I_{rms}\\cos(\\theta_v-\\theta_i) = \\tfrac12 V_m I_m\\cos(\\theta_v-\\theta_i)"
+        },
+        {
+          "name": "Shunt capacitor for power-factor correction",
+          "tex": "C = \\frac{P(\\tan\\theta_1-\\tan\\theta_2)}{\\omega V_{rms}^2}"
+        },
+        {
+          "name": "AC maximum power transfer (conjugate match)",
+          "tex": "Z_L = Z_{th}^{*},\\qquad P_{max} = \\frac{|V_{th,rms}|^2}{4R_{th}}"
+        },
+        {
+          "name": "Best purely resistive load",
+          "tex": "R_L = |Z_{th}|"
+        },
+        {
+          "name": "Series resonance",
+          "tex": "\\omega_0 = \\frac{1}{\\sqrt{LC}},\\qquad Q = \\frac{\\omega_0L}{R} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}"
+        },
+        {
+          "name": "Series RLC bandwidth",
+          "tex": "B = \\frac{R}{L}\\ \\text{rad/s} = \\frac{\\omega_0}{Q}"
+        },
+        {
+          "name": "Parallel RLC quality factor",
+          "tex": "Q = \\omega_0RC = R\\sqrt{\\frac{C}{L}}"
+        },
+        {
+          "name": "Half-power frequencies (series RLC)",
+          "tex": "\\omega_{1,2} = \\mp\\frac{R}{2L} + \\sqrt{\\left(\\frac{R}{2L}\\right)^2+\\frac{1}{LC}},\\qquad \\omega_0 = \\sqrt{\\omega_1\\omega_2}"
+        }
+      ],
+      "traps": [
+        "Mixing peak and RMS: with peak phasors P = (1/2)V_m I_m cos(θ); with RMS phasors there is no 1/2.",
+        "Complex power is V times the conjugate of I; V times I without the conjugate has no physical meaning.",
+        "With a purely resistive load, conjugate matching is impossible; use R_L = |Z_th|, and the power is less than |V_th|^2/(4R_th).",
+        "Series resonance gives minimum impedance, parallel resonance maximum impedance; their Q formulas are inverted forms of each other.",
+        "For sources at different frequencies, never add the phasors; find each response separately and add average powers."
+      ],
+      "pyq": [
+        {
+          "label": "Sinusoidal Steady State Response",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/network-theory/sinusoidal-steady-state-response"
+        },
+        {
+          "label": "Network Theorems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/network-theory/network-theorems"
+        }
+      ],
+      "pyqTip": "Typical questions: complex power and power factor, a phasor node voltage, maximum power with a conjugate or resistive load, and resonance Q or bandwidth. AC Thevenin and maximum-power questions also appear in the Network Theorems list.",
+      "read": "Alexander & Sadiku, Fundamentals of Electric Circuits: chapters 'Sinusoids and Phasors', 'Sinusoidal Steady-State Analysis', 'AC Power Analysis' and 'Frequency Response' (resonance).",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A series RLC circuit has $R = 10\\,\\Omega$, $L = 10$ mH and $C = 1\\,\\mu$F. Find its half-power bandwidth in Hz.",
+          "answer": "159.15 (range 158 to 160.5)",
+          "solution": "For a series RLC, $B = R/L$ rad/s $= 10/0.01 = 1000$ rad/s, i.e. $1000/(2\\pi) = 159.15$ Hz. As a check, $f_0 = \\frac{1}{2\\pi\\sqrt{LC}} = 1591.5$ Hz and $Q = \\frac{1}{R}\\sqrt{L/C} = 10$, so $f_0/Q = 159.15$ Hz."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A 230 V (RMS), 50 Hz supply feeds a load that draws 10 kW at 0.8 power factor lagging. Find the capacitance (in $\\mu$F) of the shunt capacitor needed to raise the power factor to 0.95 lagging.",
+          "answer": "253.5 (range 250 to 257)",
+          "solution": "Initial reactive power: $Q_1 = P\\tan(\\cos^{-1}0.8) = 10\\times 0.75 = 7.5$ kVAR. Required: $Q_2 = 10\\tan(\\cos^{-1}0.95) = 3.287$ kVAR. The capacitor must supply $Q_C = 4.213$ kVAR. Since $Q_C = \\omega C V^2$, $C = \\frac{4213}{2\\pi\\cdot 50\\cdot 230^2} = 253.5\\,\\mu$F. Real power is unchanged by the capacitor."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "An ideal source $20\\angle 0^\\circ$ V (RMS) in series with a 4 $\\Omega$ resistor feeds terminals a-b, across which a capacitor of reactance $-j4\\,\\Omega$ is connected. A load $Z_L$ is connected across a-b. Which of the following are correct?",
+          "options": [
+            "(A) The Thevenin impedance at a-b is 2 − j2 Ω",
+            "(B) The maximum power to a purely resistive load is about 20.7 W, with R_L ≈ 2.83 Ω",
+            "(C) A conjugate-matched load receives 25 W",
+            "(D) The conjugate-matched load is Z_L = 2 − j2 Ω"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "Thevenin at a-b: $V_{th} = 20\\cdot\\frac{-j4}{4-j4} = 10 - j10$ V, $|V_{th}| = 14.14$ V; $Z_{th} = \\frac{4(-j4)}{4-j4} = 2 - j2\\,\\Omega$, so (A) is true. Conjugate match: $Z_L = 2 + j2\\,\\Omega$ (so (D) is false) and $P = \\frac{|V_{th}|^2}{4R_{th}} = \\frac{200}{8} = 25$ W, so (C) is true. Purely resistive load: $R_L = |Z_{th}| = 2\\sqrt2 = 2.83\\,\\Omega$ and $P = \\frac{200\\times 2.828}{(2+2.828)^2 + 2^2} = 20.7$ W, so (B) is true. The resistive-load optimum is less than the conjugate-match value, as expected."
+        }
+      ]
+    },
+    {
+      "id": "net4",
+      "title": "Transients in RL, RC, RLC circuits",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Time and frequency domain analysis of linear circuits: RL, RC and RLC circuits",
+      "subtopics": [
+        "Continuity of capacitor voltage and inductor current",
+        "Initial conditions at t = 0+: capacitor as a voltage source, inductor as a current source",
+        "Final (DC steady-state) conditions: capacitor open, inductor short",
+        "First-order response by the initial-final-time-constant formula",
+        "Time constant using the Thevenin resistance seen by L or C after switching",
+        "Sequential switching and piecewise intervals",
+        "Initial derivatives dv/dt(0+) and di/dt(0+)",
+        "Series and parallel RLC: characteristic equation, α and ω0",
+        "Overdamped, critically damped and underdamped responses",
+        "Second-order step response: peak value and peak time",
+        "First-order response to pulse and ramp inputs",
+        "Energy stored in L and C; inductive kick on opening a switch"
+      ],
+      "formulas": [
+        {
+          "name": "First-order response",
+          "tex": "x(t) = x(\\infty) + \\left[x(0^+) - x(\\infty)\\right]e^{-t/\\tau}"
+        },
+        {
+          "name": "Time constants (R_th seen by the element)",
+          "tex": "\\tau = R_{th}C \\quad\\text{or}\\quad \\tau = \\frac{L}{R_{th}}"
+        },
+        {
+          "name": "Time to go between two values",
+          "tex": "t = \\tau\\ln\\frac{x(0^+)-x(\\infty)}{x(t)-x(\\infty)}"
+        },
+        {
+          "name": "Series RLC",
+          "tex": "\\alpha = \\frac{R}{2L},\\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}}"
+        },
+        {
+          "name": "Parallel RLC",
+          "tex": "\\alpha = \\frac{1}{2RC},\\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}}"
+        },
+        {
+          "name": "Characteristic roots",
+          "tex": "s_{1,2} = -\\alpha \\pm \\sqrt{\\alpha^2 - \\omega_0^2}"
+        },
+        {
+          "name": "Damping ratio (ζ > 1 over, = 1 critical, < 1 under)",
+          "tex": "\\zeta = \\frac{\\alpha}{\\omega_0}"
+        },
+        {
+          "name": "Damped natural frequency",
+          "tex": "\\omega_d = \\sqrt{\\omega_0^2-\\alpha^2}"
+        },
+        {
+          "name": "Critical resistance (series RLC)",
+          "tex": "R_{cr} = 2\\sqrt{L/C}"
+        },
+        {
+          "name": "Initial slopes",
+          "tex": "\\frac{dv_C}{dt}(0^+) = \\frac{i_C(0^+)}{C},\\qquad \\frac{di_L}{dt}(0^+) = \\frac{v_L(0^+)}{L}"
+        },
+        {
+          "name": "Stored energy",
+          "tex": "W_C = \\tfrac12 CV^2,\\qquad W_L = \\tfrac12 LI^2"
+        }
+      ],
+      "traps": [
+        "Only capacitor voltage and inductor current are continuous; resistor currents, capacitor currents and inductor voltages can jump at t = 0.",
+        "The time constant uses the resistance seen by L or C in the circuit after switching, not before.",
+        "Opening a switch can force the inductor current through a large resistor, producing a voltage much larger than the source.",
+        "For parallel RLC, α = 1/(2RC), not R/(2L); using the wrong one reverses the damping verdict.",
+        "In an underdamped step response the peak occurs at t = π/ω_d, not at 1/α."
+      ],
+      "pyq": [
+        {
+          "label": "Transient Response",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/network-theory/transient-response"
+        }
+      ],
+      "pyqTip": "GATE asks a capacitor voltage or inductor current at a given time after switching, time constants with dependent sources, and the damping type or peak values in RLC circuits. Many of these are faster in the s-domain (see net5).",
+      "read": "Alexander & Sadiku, Fundamentals of Electric Circuits: chapters 'First-Order Circuits' and 'Second-Order Circuits'; Hayt, Kemmerly & Durbin, Engineering Circuit Analysis: chapters on basic RL and RC circuits and the RLC circuit.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "An uncharged 1 $\\mu$F capacitor is connected at $t = 0$ to a 10 V DC source through a 1 k$\\Omega$ resistor. Find the capacitor voltage (in V) at $t = 2$ ms.",
+          "answer": "8.65 (range 8.60 to 8.70)",
+          "solution": "$\\tau = RC = 10^3\\times 10^{-6} = 1$ ms. With $v(0^+) = 0$ and $v(\\infty) = 10$ V, $v(t) = 10(1 - e^{-t/\\tau})$. At $t = 2$ ms: $v = 10(1 - e^{-2}) = 8.65$ V."
+        },
+        {
+          "level": 2,
+          "type": "MSQ",
+          "q": "For $t < 0$, an ideal 12 V source in series with a switch S and a 2 $\\Omega$ resistor feeds node a. Node a is connected to ground through an inductor $L = 0.5$ H and, separately, through a 4 $\\Omega$ resistor. The circuit is in steady state. At $t = 0$, S opens. Which statements are correct?",
+          "options": [
+            "(A) i_L(0+) = 6 A",
+            "(B) The magnitude of the voltage across the 4 Ω resistor at t = 0+ is 24 V",
+            "(C) The time constant for t > 0 is 0.125 s",
+            "(D) i_L(0.1 s) ≈ 3.0 A"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "Before switching, the inductor is a short, so it also shorts the 4 $\\Omega$ resistor; $i_L(0^-) = 12/2 = 6$ A, and by continuity $i_L(0^+) = 6$ A, so (A) is true. After S opens, the only path for the inductor current is the 4 $\\Omega$ resistor, so its voltage magnitude at $0^+$ is $6\\times 4 = 24$ V, twice the source voltage: (B) is true. $\\tau = L/R = 0.5/4 = 0.125$ s: (C) is true. $i_L(0.1) = 6e^{-0.1/0.125} = 6e^{-0.8} = 2.70$ A, so (D) is false."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A series circuit has $R = 2\\,\\Omega$, $L = 1$ H and $C = 0.25$ F. The capacitor is pre-charged to 4 V and the inductor current is zero. At $t = 0$ an ideal 10 V DC source is switched into the loop with polarity that charges the capacitor further in the same direction. Find the maximum capacitor voltage (in V) for $t > 0$.",
+          "answer": "10.98 (range 10.92 to 11.04)",
+          "solution": "$\\alpha = R/2L = 1$ s$^{-1}$, $\\omega_0 = 1/\\sqrt{LC} = 2$ rad/s, so the circuit is underdamped with $\\omega_d = \\sqrt{4-1} = \\sqrt3$ rad/s. Write $v_C(t) = 10 + e^{-t}(A\\cos\\sqrt3 t + B\\sin\\sqrt3 t)$. From $v_C(0) = 4$: $A = -6$. From $i(0) = C\\,dv_C/dt(0) = 0$: $-A + \\sqrt3 B = 0$, so $B = -6/\\sqrt3$. Hence $v_C = 10 - 6e^{-t}\\left(\\cos\\sqrt3 t + \\tfrac{1}{\\sqrt3}\\sin\\sqrt3 t\\right)$, whose derivative is proportional to $e^{-t}\\sin\\sqrt3 t$. The first maximum is at $t_p = \\pi/\\sqrt3 = 1.814$ s, where $v_C = 10 + 6e^{-\\pi/\\sqrt3} = 10 + 6(0.163) = 10.98$ V."
+        }
+      ]
+    },
+    {
+      "id": "net5",
+      "title": "Laplace-domain circuit analysis",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Time and frequency domain analysis of linear circuits: solution of network equations using Laplace transform",
+      "subtopics": [
+        "Laplace pairs needed for circuits: step, exponential, damped sinusoid, ramp",
+        "s-domain impedances R, sL, 1/(sC)",
+        "Inductor with initial current: series voltage source or parallel current source model",
+        "Capacitor with initial voltage: series voltage source or parallel current source model",
+        "Nodal and mesh equations in the s-domain",
+        "Network functions: driving-point impedance/admittance and transfer functions",
+        "Poles and zeros of network functions; natural frequencies",
+        "Impulse and step responses from H(s)",
+        "Partial fractions: distinct, repeated and complex poles",
+        "Initial and final value theorems and their validity conditions",
+        "Linking pole positions to over-, critically and under-damped responses",
+        "Zero-state plus zero-input decomposition of the total response"
+      ],
+      "formulas": [
+        {
+          "name": "Inductor with initial current (series model)",
+          "tex": "V_L(s) = sL\\,I_L(s) - L\\,i_L(0^-)"
+        },
+        {
+          "name": "Capacitor with initial voltage (series model)",
+          "tex": "V_C(s) = \\frac{I_C(s)}{sC} + \\frac{v_C(0^-)}{s}"
+        },
+        {
+          "name": "Transfer function (zero initial conditions)",
+          "tex": "H(s) = \\frac{Y(s)}{X(s)}"
+        },
+        {
+          "name": "Impulse and step responses",
+          "tex": "h(t) = \\mathcal{L}^{-1}\\{H(s)\\},\\qquad s(t) = \\mathcal{L}^{-1}\\left\\{\\frac{H(s)}{s}\\right\\}"
+        },
+        {
+          "name": "Initial value theorem",
+          "tex": "f(0^+) = \\lim_{s\\to\\infty} sF(s)"
+        },
+        {
+          "name": "Final value theorem (poles of sF(s) in open left half-plane)",
+          "tex": "f(\\infty) = \\lim_{s\\to 0} sF(s)"
+        },
+        {
+          "name": "Damped cosine pair",
+          "tex": "e^{-at}\\cos(\\omega t)\\,u(t) \\leftrightarrow \\frac{s+a}{(s+a)^2+\\omega^2}"
+        },
+        {
+          "name": "Damped sine pair",
+          "tex": "e^{-at}\\sin(\\omega t)\\,u(t) \\leftrightarrow \\frac{\\omega}{(s+a)^2+\\omega^2}"
+        },
+        {
+          "name": "Second-order denominator",
+          "tex": "s^2 + 2\\zeta\\omega_0 s + \\omega_0^2"
+        },
+        {
+          "name": "Residue at a simple pole",
+          "tex": "K_i = (s-p_i)F(s)\\big|_{s=p_i}"
+        }
+      ],
+      "traps": [
+        "The initial-condition source L i(0-) is oriented to keep the original inductor current flowing; reversing it flips the transient part of the answer.",
+        "The final value theorem fails if sF(s) has poles on the jω axis or in the right half-plane; check pole locations first.",
+        "H(s) is defined with zero initial conditions; the total response also needs the zero-input part from the initial-condition sources.",
+        "For a step input remember the extra 1/s: the step response is the inverse of H(s)/s, not of H(s).",
+        "Complex poles: complete the square before inverting; splitting into complex partial fractions by hand invites sign errors."
+      ],
+      "pyq": [
+        {
+          "label": "Transient Response",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/network-theory/transient-response"
+        },
+        {
+          "label": "Network Theory Miscellaneous",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/network-theory/miscellaneous"
+        }
+      ],
+      "pyqTip": "There is no separate ExamSide chapter for s-domain circuits; Laplace-based transient and network-function questions appear under Transient Response and Miscellaneous. The same skill is reused in Signals and Systems and Control.",
+      "read": "Alexander & Sadiku, Fundamentals of Electric Circuits: chapters 'Introduction to the Laplace Transform' and 'Applications of the Laplace Transform'; Van Valkenburg, Network Analysis: chapters on transformed networks and network functions.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "An inductor $L$ carries an initial current $i_L(0^-) = I_0$ flowing from terminal a to terminal b. With $I(s)$ the transformed current from a to b and $V_{ab}(s)$ the transformed voltage, the correct s-domain relation is",
+          "options": [
+            "(A) V_ab(s) = sL·I(s) − L·I₀",
+            "(B) V_ab(s) = sL·I(s) + L·I₀",
+            "(C) V_ab(s) = sL·I(s) − I₀/s",
+            "(D) V_ab(s) = sL·I(s) − L·I₀/s"
+          ],
+          "answer": "(A)",
+          "solution": "Start from $v_{ab} = L\\,\\frac{di}{dt}$ and use $\\mathcal{L}\\{di/dt\\} = sI(s) - i(0^-)$. This gives $V_{ab}(s) = sL\\,I(s) - L I_0$, i.e. an impedance $sL$ in series with a voltage source of value $LI_0$ (an impulse $LI_0\\delta(t)$ in time). The equivalent parallel model is $sL$ in parallel with a current source $I_0/s$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "An RC ladder: input $v_i$ drives a 1 $\\Omega$ series resistor to node 1; a 1 F capacitor goes from node 1 to ground; a 1 $\\Omega$ resistor connects node 1 to node 2; a 1 F capacitor goes from node 2 to ground. The output is $v_2$ (no load). Find the pole of $H(s) = V_2(s)/V_i(s)$ that is closest to the origin (in s$^{-1}$).",
+          "answer": "-0.382 (range -0.39 to -0.375)",
+          "solution": "At node 2: $(V_2 - V_1) + sV_2 = 0$, so $V_1 = (1+s)V_2$. At node 1: $(V_1 - V_i) + sV_1 + (V_1 - V_2) = 0$, so $(2+s)V_1 - V_2 = V_i$. Substituting: $[(2+s)(1+s) - 1]V_2 = V_i$, hence $H(s) = \\frac{1}{s^2+3s+1}$. Poles: $s = \\frac{-3\\pm\\sqrt5}{2} = -0.382$ and $-2.618$. The one closest to the origin is $-0.382$ s$^{-1}$. Both poles are real and negative, as for every passive RC network."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A series loop contains $R = 1\\,\\Omega$, $L = 1$ H and $C = 0.5$ F. Just before $t = 0$ the loop current is $i(0^-) = 1$ A and the capacitor voltage is 2 V, with its positive plate on the side where the loop current enters. At $t = 0$ an ideal 10 V DC source is switched into the loop, oriented to drive positive loop current. Using the Laplace transform, find $i(t)$ at $t = 1$ s (in A).",
+          "answer": "3.48 (range 3.44 to 3.52)",
+          "solution": "KVL in the s-domain with initial-condition sources: $\\frac{10}{s} = \\left(R + sL + \\frac{1}{sC}\\right)I(s) - L\\,i(0^-) + \\frac{v_C(0^-)}{s}$. So $I(s)\\left(s + 1 + \\frac{2}{s}\\right) = \\frac{8}{s} + 1$, giving $I(s) = \\frac{s+8}{s^2+s+2}$. Complete the square: $s^2+s+2 = (s+0.5)^2 + 1.75$, $\\omega_d = \\sqrt{7}/2 = 1.323$ rad/s. Write $s+8 = (s+0.5) + 7.5$, so $i(t) = e^{-t/2}\\left[\\cos(1.323t) + \\frac{7.5}{1.323}\\sin(1.323t)\\right] = e^{-t/2}[\\cos(1.323t) + 5.669\\sin(1.323t)]$. Check $i(0) = 1$ A. At $t = 1$: $0.6065\\,[0.2455 + 5.669\\times 0.9694] = 3.48$ A."
+        }
+      ]
+    },
+    {
+      "id": "net6",
+      "title": "Two-port networks",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Linear 2-port network parameters",
+      "subtopics": [
+        "Port conventions: both currents taken into the network",
+        "z (open-circuit impedance) parameters",
+        "y (short-circuit admittance) parameters",
+        "h (hybrid) parameters and their link to the BJT small-signal model",
+        "ABCD (transmission) parameters and the -I2 convention",
+        "Conversions between parameter sets",
+        "Reciprocity conditions for each set",
+        "Symmetry conditions for each set",
+        "Reading z of a T network and y of a π network directly",
+        "Interconnections: series (z add), parallel (y add), series-parallel (h add), cascade (ABCD multiply)",
+        "Terminated two-port: input impedance and voltage gain",
+        "When a parameter set does not exist (e.g. ideal transformer has no z or y)",
+        "Two-ports containing dependent sources (non-reciprocal)"
+      ],
+      "formulas": [
+        {
+          "name": "z parameters",
+          "tex": "V_1 = z_{11}I_1 + z_{12}I_2,\\qquad V_2 = z_{21}I_1 + z_{22}I_2"
+        },
+        {
+          "name": "y parameters",
+          "tex": "I_1 = y_{11}V_1 + y_{12}V_2,\\qquad I_2 = y_{21}V_1 + y_{22}V_2"
+        },
+        {
+          "name": "h parameters",
+          "tex": "V_1 = h_{11}I_1 + h_{12}V_2,\\qquad I_2 = h_{21}I_1 + h_{22}V_2"
+        },
+        {
+          "name": "ABCD parameters (current -I2 leaves port 2)",
+          "tex": "V_1 = AV_2 - BI_2,\\qquad I_1 = CV_2 - DI_2"
+        },
+        {
+          "name": "y from z",
+          "tex": "\\mathbf{y} = \\mathbf{z}^{-1}"
+        },
+        {
+          "name": "ABCD from z",
+          "tex": "A = \\frac{z_{11}}{z_{21}},\\ B = \\frac{\\Delta z}{z_{21}},\\ C = \\frac{1}{z_{21}},\\ D = \\frac{z_{22}}{z_{21}}"
+        },
+        {
+          "name": "h from z",
+          "tex": "h_{11} = \\frac{\\Delta z}{z_{22}},\\ h_{12} = \\frac{z_{12}}{z_{22}},\\ h_{21} = -\\frac{z_{21}}{z_{22}},\\ h_{22} = \\frac{1}{z_{22}}"
+        },
+        {
+          "name": "Reciprocity conditions",
+          "tex": "z_{12}=z_{21};\\ y_{12}=y_{21};\\ h_{12}=-h_{21};\\ AD-BC=1"
+        },
+        {
+          "name": "Symmetry conditions",
+          "tex": "z_{11}=z_{22};\\ y_{11}=y_{22};\\ \\Delta h = 1;\\ A=D"
+        },
+        {
+          "name": "Input impedance with load Z_L",
+          "tex": "Z_{in} = \\frac{AZ_L+B}{CZ_L+D} = z_{11} - \\frac{z_{12}z_{21}}{z_{22}+Z_L}"
+        },
+        {
+          "name": "Cascade connection",
+          "tex": "\\mathbf{T} = \\mathbf{T}_1\\mathbf{T}_2"
+        },
+        {
+          "name": "T network (series Z_a, Z_b, shunt Z_c)",
+          "tex": "z_{11} = Z_a+Z_c,\\ z_{22} = Z_b+Z_c,\\ z_{12}=z_{21}=Z_c"
+        }
+      ],
+      "traps": [
+        "ABCD uses -I2 (current leaving port 2); mixing it with the into-port convention flips the signs of B and D.",
+        "y11 is measured with port 2 shorted; z11 with port 2 open. Swapping the termination is the most common error.",
+        "h-parameter reciprocity is h12 = -h21, not h12 = h21.",
+        "Cascade multiplies ABCD matrices in signal-flow order (T1 then T2); matrix products do not commute for unequal sections.",
+        "Adding z (series) or y (parallel) matrices assumes the interconnection keeps port currents equal and opposite; GATE problems usually assume this holds."
+      ],
+      "pyq": [
+        {
+          "label": "Two Port Networks",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/network-theory/two-port-networks"
+        }
+      ],
+      "pyqTip": "A frequent topic: find z, y, h or ABCD of a given circuit (often with a dependent source), convert between sets, test reciprocity or symmetry, or compute input impedance and gain of a terminated or cascaded two-port.",
+      "read": "Alexander & Sadiku, Fundamentals of Electric Circuits: chapter 'Two-Port Networks'; Van Valkenburg, Network Analysis: chapter on two-port network parameters.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A T network has a 2 $\\Omega$ series arm at port 1, a 4 $\\Omega$ series arm at port 2, and a 6 $\\Omega$ shunt arm. Find $y_{11}$ (in S).",
+          "answer": "0.227 (range 0.225 to 0.230)",
+          "solution": "$y_{11} = I_1/V_1$ with port 2 short-circuited. Then the 4 $\\Omega$ and 6 $\\Omega$ arms are in parallel: $4\\parallel 6 = 2.4\\,\\Omega$, so the input resistance is $2 + 2.4 = 4.4\\,\\Omega$ and $y_{11} = 1/4.4 = 0.227$ S. Check via $\\mathbf{z} = \\begin{bmatrix}8&6\\\\6&10\\end{bmatrix}$: $y_{11} = z_{22}/\\Delta z = 10/44 = 0.227$ S."
+        },
+        {
+          "level": 2,
+          "type": "MSQ",
+          "q": "A two-port has $\\mathbf{z} = \\begin{bmatrix}5 & 3\\\\ 3 & 5\\end{bmatrix}\\,\\Omega$. Which statements are correct?",
+          "options": [
+            "(A) The network is reciprocal and symmetric",
+            "(B) A = D = 5/3",
+            "(C) h12 = −0.6",
+            "(D) B = 16/3 Ω"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "$z_{12} = z_{21}$ (reciprocal) and $z_{11} = z_{22}$ (symmetric), so (A) is true. $\\Delta z = 25 - 9 = 16$. $A = z_{11}/z_{21} = 5/3$ and $D = z_{22}/z_{21} = 5/3$, so (B) is true. $B = \\Delta z/z_{21} = 16/3\\,\\Omega$, so (D) is true; check $AD - BC = 25/9 - (16/3)(1/3) = 1$. $h_{12} = z_{12}/z_{22} = +0.6$ while $h_{21} = -0.6$, so (C) is false."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "Two identical two-ports, each with $\\begin{bmatrix}A & B\\\\ C & D\\end{bmatrix} = \\begin{bmatrix}2 & 3\\,\\Omega\\\\ 1\\,\\text{S} & 2\\end{bmatrix}$, are cascaded. The output is terminated in $Z_L = 5\\,\\Omega$ and the input is driven by a 10 V DC source with 1 $\\Omega$ internal resistance. Find the load voltage $V_2$ (in V).",
+          "answer": "0.676 (range 0.665 to 0.685)",
+          "solution": "Cascade: $\\mathbf{T} = \\begin{bmatrix}2&3\\\\1&2\\end{bmatrix}^2 = \\begin{bmatrix}7&12\\\\4&7\\end{bmatrix}$ (still $AD - BC = 1$). Input impedance: $Z_{in} = \\frac{7\\cdot 5 + 12}{4\\cdot 5 + 7} = \\frac{47}{27} = 1.741\\,\\Omega$. Input voltage: $V_1 = 10\\cdot\\frac{1.741}{1.741 + 1} = 6.351$ V. With $I_2 = -V_2/Z_L$, $V_1 = AV_2 + BV_2/Z_L = V_2(7 + 12/5)$, so $V_2 = V_1\\cdot\\frac{5}{47} = 0.676$ V."
+        }
+      ]
+    }
+  ]
+}

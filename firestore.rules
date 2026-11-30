@@ -1,0 +1,142 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Database: Cloud Firestore (Standard Edition, default database)
+// Application: GATE EC 2027 Planner
+//
+// Collection: users/{uid}/planner
+// Document ID: progress (singleton document; exact ID 'progress')
+// Access: Owner-only read, create, update, delete (request.auth.uid == uid)
+// Fields:
+//   - ticks: map (required, max 100 entries) - chapter study progress ticks
+//   - subtopics: map (required, max 100 entries) - subtopic completion state
+//   - driveFolders: map (optional, max 20 entries) - linked Google Drive folder IDs
+//   - updatedAt: number (required, >= 0 and <= 9007199254740991) - client epoch ms timestamp
+//
+// Collection: users/{uid}/chapters
+// Document ID: {chapterId} matching ^[a-z]{2,3}[0-9]{1,2}$ (e.g., em1, net6, dc10, emt9)
+// Access: Owner-only read, create, update, delete (request.auth.uid == uid)
+// Fields:
+//   - slots: map (required, max 6 entries; keys subset of
+//       ['notes', 'revision', 'practice', 'pyq', 'full', 'short', 'formula'])
+//       - chapter note/PDF slot metadata
+//   - note: string (required, size <= 5000) - personal chapter notes
+//   - updatedAt: number (required, >= 0 and <= 9007199254740991) - client epoch ms timestamp
+//
+// All other collections, documents, and subcollections (including users/{uid})
+// are denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated caller owns the user-scoped path
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Validate that the incoming document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that the incoming document contains all required fields
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that a value is a map within a maximum entry count
+    function isBoundedMap(val, maxSize) {
+      return val is map && val.size() <= maxSize;
+    }
+
+    // Validate that a value is a map with only allowed keys and within a maximum entry count
+    function isValidKeyedMap(val, allowedKeys, maxSize) {
+      return val is map &&
+        val.size() <= maxSize &&
+        val.keys().hasOnly(allowedKeys);
+    }
+
+    // Validate a non-negative finite JavaScript epoch timestamp (int or float >= 0)
+    function isValidEpochMs(val) {
+      return val is number && val >= 0 && val <= 9007199254740991;
+    }
+
+    // Validate chapter document ID format (e.g., em1, net6, dc10, emt9)
+    function isValidChapterId(chapterId) {
+      return chapterId is string && chapterId.matches('^[a-z]{2,3}[0-9]{1,2}$');
+    }
+
+    // ===============================================================
+    // Domain Validators (called in both create and update rules)
+    // ===============================================================
+
+    // Validate users/{uid}/planner/progress document schema and bounds
+    function isValidProgress(data) {
+      return hasOnlyAllowedFields(['ticks', 'subtopics', 'driveFolders', 'updatedAt']) &&
+        hasRequiredFields(['ticks', 'subtopics', 'updatedAt']) &&
+        isBoundedMap(data.ticks, 100) &&
+        isBoundedMap(data.subtopics, 100) &&
+        (!('driveFolders' in data) || isBoundedMap(data.driveFolders, 20)) &&
+        isValidEpochMs(data.updatedAt);
+    }
+
+    // Validate users/{uid}/chapters/{chapterId} document schema and bounds
+    function isValidChapter(data) {
+      return hasOnlyAllowedFields(['slots', 'note', 'updatedAt']) &&
+        hasRequiredFields(['slots', 'note', 'updatedAt']) &&
+        isValidKeyedMap(
+          data.slots,
+          ['notes', 'revision', 'practice', 'pyq', 'full', 'short', 'formula'],
+          6
+        ) &&
+        data.note is string && data.note.size() <= 5000 &&
+        isValidEpochMs(data.updatedAt);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{uid} {
+      // Singleton planner progress document
+      match /planner/progress {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidProgress(request.resource.data);
+        allow update: if isOwner(uid) && isValidProgress(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      // Per-chapter notes and slot metadata documents
+      match /chapters/{chapterId} {
+        // Keep read free of chapterId regex so owner collection list/onSnapshot queries succeed
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) &&
+          isValidChapterId(chapterId) &&
+          isValidChapter(request.resource.data);
+        allow update: if isOwner(uid) &&
+          isValidChapterId(chapterId) &&
+          isValidChapter(request.resource.data);
+        allow delete: if isOwner(uid) && isValidChapterId(chapterId);
+      }
+    }
+
+    // Default deny for all other collections and documents
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

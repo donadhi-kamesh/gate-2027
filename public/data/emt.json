@@ -1,0 +1,1004 @@
+{
+  "id": "emt",
+  "name": "Electromagnetics",
+  "section": "Section 8: Electromagnetics",
+  "approach": "Refresh vector calculus and static fields quickly, then learn Maxwell's equations and boundary conditions well, because plane waves, transmission lines and waveguides all build on them. Transmission lines (Γ, VSWR, input impedance, matching) and waveguide cutoff/mode questions are the most dependable marks. Plane-wave parameters, polarization and antenna formulas are short and score easily once memorized; optical fibers need only a few formulas.",
+  "chapters": [
+    {
+      "id": "emt1",
+      "title": "Electrostatics and magnetostatics refresher",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Maxwell's Equations: Differential and integral forms and their interpretation (static fields are the foundation; they are not listed separately)",
+      "subtopics": [
+        "Cartesian, cylindrical and spherical coordinates; dl, dS, dv in each",
+        "Gradient, divergence, curl and the divergence and Stokes theorems",
+        "Coulomb's law and field of point, line, sheet and volume charges",
+        "Gauss's law in integral and point form; choosing a Gaussian surface",
+        "Electric potential, E = −∇V, and energy in electrostatic fields",
+        "Conductors and dielectrics: polarization, D = εE, relaxation time",
+        "Capacitance of parallel-plate, coaxial and spherical capacitors",
+        "Poisson's and Laplace's equations (1-D problems)",
+        "Biot–Savart law: finite wire, circular loop, square loop",
+        "Ampère's circuital law: infinite wire, coaxial cable, solenoid, sheet current",
+        "Magnetic flux density, flux, vector potential idea",
+        "Inductance and magnetic energy basics"
+      ],
+      "formulas": [
+        {
+          "name": "Point charge field",
+          "tex": "\\mathbf E=\\frac{Q}{4\\pi\\varepsilon r^2}\\,\\mathbf a_r"
+        },
+        {
+          "name": "Gauss's law",
+          "tex": "\\oint_S\\mathbf D\\cdot d\\mathbf S=Q_{enc},\\qquad\\nabla\\cdot\\mathbf D=\\rho_v"
+        },
+        {
+          "name": "Potential and field",
+          "tex": "\\mathbf E=-\\nabla V,\\qquad V=\\frac{Q}{4\\pi\\varepsilon r}"
+        },
+        {
+          "name": "Infinite line and sheet charge",
+          "tex": "E_{line}=\\frac{\\rho_L}{2\\pi\\varepsilon\\rho},\\qquad E_{sheet}=\\frac{\\rho_s}{2\\varepsilon}"
+        },
+        {
+          "name": "Uniformly charged sphere (radius a)",
+          "tex": "E=\\frac{Qr}{4\\pi\\varepsilon a^3}\\ (r<a),\\qquad E=\\frac{Q}{4\\pi\\varepsilon r^2}\\ (r\\ge a)"
+        },
+        {
+          "name": "Capacitances",
+          "tex": "C_{pp}=\\frac{\\varepsilon A}{d},\\qquad C'_{coax}=\\frac{2\\pi\\varepsilon}{\\ln(b/a)},\\qquad C_{sphere}=4\\pi\\varepsilon a"
+        },
+        {
+          "name": "Electrostatic energy",
+          "tex": "W_E=\\tfrac12CV^2=\\tfrac12\\int_v\\varepsilon E^2\\,dv"
+        },
+        {
+          "name": "Biot–Savart law",
+          "tex": "d\\mathbf H=\\frac{I\\,d\\mathbf l\\times\\mathbf a_R}{4\\pi R^2}"
+        },
+        {
+          "name": "Finite wire (angles measured at the field point)",
+          "tex": "H=\\frac{I}{4\\pi\\rho}\\left(\\cos\\alpha_2-\\cos\\alpha_1\\right)"
+        },
+        {
+          "name": "Infinite wire and loop centre",
+          "tex": "H_{wire}=\\frac{I}{2\\pi\\rho},\\qquad H_{loop}=\\frac{I}{2a}"
+        },
+        {
+          "name": "Ampère's circuital law",
+          "tex": "\\oint_L\\mathbf H\\cdot d\\mathbf l=I_{enc},\\qquad\\nabla\\times\\mathbf H=\\mathbf J"
+        },
+        {
+          "name": "Long solenoid",
+          "tex": "B=\\mu nI"
+        }
+      ],
+      "traps": [
+        "Inside a uniformly charged sphere E grows linearly with r; outside it falls as 1/r² — don't use the point-charge formula inside.",
+        "Gauss's law gives E only when symmetry makes D constant over the chosen surface.",
+        "The coax capacitance uses ln(b/a), not b/a or (b − a).",
+        "In Biot–Savart, the cross product sets the direction — use the right-hand rule, then add vector contributions, not magnitudes.",
+        "Ampère's law with a non-symmetric current (e.g. a short wire) does not give H directly; use Biot–Savart."
+      ],
+      "pyq": [
+        {
+          "label": "Maxwell Equations",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/maxwell-equations"
+        },
+        {
+          "label": "Miscellaneous",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/miscellaneous"
+        }
+      ],
+      "pyqTip": "GATE rarely asks pure statics now, but Gauss's law, potential and Biot–Savart steps appear inside Maxwell-equation and capacitance questions. Use the static-field questions in these lists as warm-up.",
+      "read": "Sadiku — Elements of Electromagnetics, chapters on vector calculus, electrostatic fields and magnetostatic fields; Hayt & Buck — Engineering Electromagnetics for extra worked examples",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A sphere of radius $a$ carries total charge $Q$ distributed uniformly through its volume. The ratio $|\\mathbf E(r = a/2)| / |\\mathbf E(r = 2a)|$ is",
+          "options": [
+            "(A) 1/2",
+            "(B) 1",
+            "(C) 2",
+            "(D) 4"
+          ],
+          "answer": "(C)",
+          "solution": "Inside: $E = \\frac{Qr}{4\\pi\\varepsilon a^3}$, so at $r = a/2$, $E = \\frac{Q}{8\\pi\\varepsilon a^2}$. Outside: $E = \\frac{Q}{4\\pi\\varepsilon r^2}$, so at $r = 2a$, $E = \\frac{Q}{16\\pi\\varepsilon a^2}$. The ratio is $\\frac{1/8}{1/16} = 2$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A coaxial cable has inner conductor radius 1 mm, outer conductor inner radius 4 mm, and is filled with a dielectric of $\\varepsilon_r = 2.25$. Its capacitance per unit length (in pF/m) is ______. ($\\varepsilon_0 = 8.854\\times10^{-12}$ F/m)",
+          "answer": "90.3 (range 89.5 to 91.0)",
+          "solution": "By Gauss's law, $E = \\frac{\\rho_L}{2\\pi\\varepsilon\\rho}$ between the conductors, so $V = \\frac{\\rho_L}{2\\pi\\varepsilon}\\ln\\frac{b}{a}$ and $C' = \\frac{2\\pi\\varepsilon}{\\ln(b/a)}$. Here $C' = \\frac{2\\pi\\times2.25\\times8.854\\times10^{-12}}{\\ln4} = \\frac{1.2517\\times10^{-10}}{1.3863} = 90.3$ pF/m."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A wire of fixed length is bent first into a square loop and then into a circular loop, and the same current flows in each case. The ratio of the magnetic flux density at the centre of the square loop to that at the centre of the circular loop is ______.",
+          "answer": "1.146 (range 1.14 to 1.15)",
+          "solution": "Let the wire length be $4L$. Square of side $L$: each side is at distance $L/2$ from the centre and subtends $\\pm45^\\circ$, so each side gives $H = \\frac{I}{4\\pi(L/2)}(2\\sin45^\\circ) = \\frac{\\sqrt2I}{2\\pi L}$; four sides give $B_{sq} = \\frac{2\\sqrt2\\mu_0I}{\\pi L}$. Circle: $2\\pi R = 4L$, so $R = 2L/\\pi$ and $B_c = \\frac{\\mu_0I}{2R} = \\frac{\\pi\\mu_0I}{4L}$. Ratio $= \\frac{2\\sqrt2/\\pi}{\\pi/4} = \\frac{8\\sqrt2}{\\pi^2} = 1.146$. (Check: $L = 10$ cm, $I = 5$ A gives 56.6 µT and 49.3 µT.)"
+        }
+      ]
+    },
+    {
+      "id": "emt2",
+      "title": "Maxwell's equations and boundary conditions",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Maxwell's Equations: Differential and integral forms and their interpretation, boundary conditions, wave equation, Poynting vector.",
+      "subtopics": [
+        "All four Maxwell equations in differential and integral form",
+        "Physical meaning of each equation (Gauss, no monopoles, Faraday, Ampère–Maxwell)",
+        "Faraday's law: motional and transformer emf",
+        "Displacement current and the conduction-to-displacement current ratio",
+        "Continuity equation and charge relaxation",
+        "Time-harmonic (phasor) form of Maxwell's equations",
+        "Boundary conditions: dielectric–dielectric and dielectric–perfect conductor",
+        "Refraction of field lines at a dielectric boundary",
+        "Deriving the wave equation from Maxwell's equations",
+        "Poynting vector, Poynting theorem and time-average power",
+        "Checking whether a given field pair satisfies Maxwell's equations"
+      ],
+      "formulas": [
+        {
+          "name": "Gauss's law (electric)",
+          "tex": "\\nabla\\cdot\\mathbf D=\\rho_v\\quad\\Leftrightarrow\\quad\\oint\\mathbf D\\cdot d\\mathbf S=Q_{enc}"
+        },
+        {
+          "name": "No magnetic monopoles",
+          "tex": "\\nabla\\cdot\\mathbf B=0\\quad\\Leftrightarrow\\quad\\oint\\mathbf B\\cdot d\\mathbf S=0"
+        },
+        {
+          "name": "Faraday's law",
+          "tex": "\\nabla\\times\\mathbf E=-\\frac{\\partial\\mathbf B}{\\partial t}\\quad\\Leftrightarrow\\quad\\oint\\mathbf E\\cdot d\\mathbf l=-\\frac{d}{dt}\\int\\mathbf B\\cdot d\\mathbf S"
+        },
+        {
+          "name": "Ampère–Maxwell law",
+          "tex": "\\nabla\\times\\mathbf H=\\mathbf J+\\frac{\\partial\\mathbf D}{\\partial t}"
+        },
+        {
+          "name": "Displacement current density (phasor)",
+          "tex": "\\mathbf J_d=j\\omega\\varepsilon\\mathbf E,\\qquad\\frac{|J_c|}{|J_d|}=\\frac{\\sigma}{\\omega\\varepsilon}"
+        },
+        {
+          "name": "Continuity equation",
+          "tex": "\\nabla\\cdot\\mathbf J=-\\frac{\\partial\\rho_v}{\\partial t}"
+        },
+        {
+          "name": "Boundary conditions (a_n from region 2 to region 1)",
+          "tex": "E_{t1}=E_{t2},\\quad D_{n1}-D_{n2}=\\rho_s,\\quad\\mathbf a_n\\times(\\mathbf H_1-\\mathbf H_2)=\\mathbf K,\\quad B_{n1}=B_{n2}"
+        },
+        {
+          "name": "Refraction of E at charge-free dielectric boundary",
+          "tex": "\\frac{\\tan\\theta_1}{\\tan\\theta_2}=\\frac{\\varepsilon_{r1}}{\\varepsilon_{r2}}"
+        },
+        {
+          "name": "Wave equation (source-free, phasor)",
+          "tex": "\\nabla^2\\mathbf E-\\gamma^2\\mathbf E=0,\\qquad\\gamma^2=j\\omega\\mu(\\sigma+j\\omega\\varepsilon)"
+        },
+        {
+          "name": "Poynting vector and time average",
+          "tex": "\\mathbf S=\\mathbf E\\times\\mathbf H,\\qquad\\mathbf S_{avg}=\\tfrac12\\mathrm{Re}\\{\\mathbf E\\times\\mathbf H^*\\}"
+        },
+        {
+          "name": "Relaxation time",
+          "tex": "\\tau_r=\\frac{\\varepsilon}{\\sigma}"
+        }
+      ],
+      "traps": [
+        "Tangential E and normal B are always continuous; tangential D and normal E are not (they scale with ε).",
+        "Displacement current exists even with no charges moving; it is what makes a capacitor 'conduct' AC.",
+        "Inside a perfect conductor E = 0, so at its surface only normal E and tangential H can be non-zero.",
+        "The time-average Poynting vector needs the 1/2 factor and the complex conjugate when using phasors.",
+        "In the angle formula tan θ1/tan θ2 = ε1/ε2, θ is measured from the normal, not from the surface."
+      ],
+      "pyq": [
+        {
+          "label": "Maxwell Equations",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/maxwell-equations"
+        }
+      ],
+      "pyqTip": "Expect boundary-condition numericals (find E or D in the second medium), conduction vs displacement current, checking which equation a given statement represents, and Poynting-vector power. Learn the integral and point forms side by side.",
+      "read": "Sadiku — Elements of Electromagnetics, chapter 'Maxwell's Equations'; Hayt & Buck — Engineering Electromagnetics, chapter on time-varying fields and Maxwell's equations",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "Which Maxwell equation expresses the fact that isolated magnetic charges (monopoles) do not exist?",
+          "options": [
+            "(A) $\\nabla\\cdot\\mathbf D = \\rho_v$",
+            "(B) $\\nabla\\cdot\\mathbf B = 0$",
+            "(C) $\\nabla\\times\\mathbf E = -\\partial\\mathbf B/\\partial t$",
+            "(D) $\\nabla\\times\\mathbf H = \\mathbf J + \\partial\\mathbf D/\\partial t$"
+          ],
+          "answer": "(B)",
+          "solution": "$\\nabla\\cdot\\mathbf B = 0$ says the net magnetic flux out of any closed surface is zero, so field lines of B always close on themselves and there is no magnetic 'charge'. (A) is Gauss's law for electric charge, (C) is Faraday's law, (D) is the Ampère–Maxwell law."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "Sea water has $\\sigma = 4$ S/m and $\\varepsilon_r = 81$. The frequency (in MHz) at which the magnitudes of conduction and displacement current densities are equal is ______. ($\\varepsilon_0 = 8.854\\times10^{-12}$ F/m)",
+          "answer": "888 (range 880 to 895)",
+          "solution": "$|J_c|/|J_d| = \\sigma/(\\omega\\varepsilon)$. Setting it to 1: $f = \\frac{\\sigma}{2\\pi\\varepsilon_0\\varepsilon_r} = \\frac{4}{2\\pi\\times81\\times8.854\\times10^{-12}} = 8.88\\times10^8$ Hz $\\approx 888$ MHz. Below this frequency sea water behaves mostly like a conductor."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "The plane $z = 0$ separates region 1 ($z < 0$, $\\varepsilon_{r1} = 2$) from region 2 ($z > 0$, $\\varepsilon_{r2} = 5$). There is no surface charge. Just inside region 1 at the interface, $\\mathbf E_1 = 3\\mathbf a_x + 4\\mathbf a_y + 10\\mathbf a_z$ V/m. Which of the following is/are correct for $\\mathbf E_2$ just inside region 2?",
+          "options": [
+            "(A) $E_{2z} = 4$ V/m",
+            "(B) $|\\mathbf E_2| \\approx 6.40$ V/m",
+            "(C) The tangential component of $\\mathbf D$ is continuous across the interface",
+            "(D) $\\mathbf E_2$ makes an angle of about $51.3^\\circ$ with the $z$-axis"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "Tangential E is continuous: $E_{2x} = 3$, $E_{2y} = 4$. Normal D is continuous: $\\varepsilon_1E_{1z} = \\varepsilon_2E_{2z}$, so $E_{2z} = \\frac{2}{5}\\times10 = 4$ V/m — (A) true. $|\\mathbf E_2| = \\sqrt{9 + 16 + 16} = \\sqrt{41} = 6.40$ V/m — (B) true. Tangential D is not continuous: $D_{t2}/D_{t1} = \\varepsilon_2/\\varepsilon_1 = 2.5$ — (C) false. Angle from the normal: $\\tan\\theta_2 = 5/4$, $\\theta_2 = 51.3^\\circ$ — (D) true. Check: $\\tan\\theta_1 = 5/10 = 0.5$ and $0.5/1.25 = 0.4 = \\varepsilon_1/\\varepsilon_2$."
+        }
+      ]
+    },
+    {
+      "id": "emt3",
+      "title": "Uniform plane waves",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Plane Waves and Properties: polarization, phase and group velocity, propagation through various media, skin depth.",
+      "subtopics": [
+        "Reading a plane-wave expression: direction, ω, β, amplitude",
+        "Propagation constant γ = α + jβ in a general medium",
+        "Lossless dielectric: β, phase velocity, wavelength, intrinsic impedance",
+        "Loss tangent and classifying a medium (low-loss, good conductor, in between)",
+        "Exact α and β for a general lossy medium",
+        "Good conductor: α = β, skin depth, surface resistance",
+        "Relation between E and H: H = (1/η) a_k × E",
+        "Power density and its decay with distance (dB and nepers)",
+        "Linear, circular and elliptical polarization; handedness (IEEE)",
+        "Phase velocity, group velocity and dispersion",
+        "Free-space numbers: η0 ≈ 377 Ω (120π), c = 3×10⁸ m/s"
+      ],
+      "formulas": [
+        {
+          "name": "Propagation constant",
+          "tex": "\\gamma=\\alpha+j\\beta=\\sqrt{j\\omega\\mu(\\sigma+j\\omega\\varepsilon)}"
+        },
+        {
+          "name": "General lossy medium",
+          "tex": "\\alpha,\\beta=\\omega\\sqrt{\\frac{\\mu\\varepsilon}{2}}\\sqrt{\\sqrt{1+\\left(\\frac{\\sigma}{\\omega\\varepsilon}\\right)^2}\\mp1}\\quad(-\\text{ for }\\alpha,\\ +\\text{ for }\\beta)"
+        },
+        {
+          "name": "Lossless medium",
+          "tex": "\\beta=\\omega\\sqrt{\\mu\\varepsilon},\\quad v_p=\\frac{1}{\\sqrt{\\mu\\varepsilon}}=\\frac{c}{\\sqrt{\\mu_r\\varepsilon_r}},\\quad\\eta=\\sqrt{\\frac{\\mu}{\\varepsilon}}=\\frac{120\\pi\\sqrt{\\mu_r}}{\\sqrt{\\varepsilon_r}}"
+        },
+        {
+          "name": "Intrinsic impedance (general)",
+          "tex": "\\eta=\\sqrt{\\frac{j\\omega\\mu}{\\sigma+j\\omega\\varepsilon}}"
+        },
+        {
+          "name": "Loss tangent",
+          "tex": "\\tan\\theta=\\frac{\\sigma}{\\omega\\varepsilon}\\quad(\\gg1:\\text{ good conductor},\\ \\ll1:\\text{ low-loss})"
+        },
+        {
+          "name": "Good conductor: skin depth",
+          "tex": "\\alpha=\\beta=\\sqrt{\\pi f\\mu\\sigma},\\qquad\\delta=\\frac1\\alpha=\\frac{1}{\\sqrt{\\pi f\\mu\\sigma}}"
+        },
+        {
+          "name": "Good conductor: impedance and surface resistance",
+          "tex": "\\eta=\\frac{1+j}{\\sigma\\delta},\\qquad R_s=\\frac{1}{\\sigma\\delta}"
+        },
+        {
+          "name": "Time-average power density",
+          "tex": "\\mathcal P_{avg}=\\frac{E_0^2}{2|\\eta|}e^{-2\\alpha z}\\cos\\theta_\\eta"
+        },
+        {
+          "name": "Attenuation in dB",
+          "tex": "1\\ \\text{Np}=8.686\\ \\text{dB}"
+        },
+        {
+          "name": "Phase and group velocity",
+          "tex": "v_p=\\frac\\omega\\beta,\\qquad v_g=\\frac{d\\omega}{d\\beta}"
+        },
+        {
+          "name": "H from E",
+          "tex": "\\mathbf H=\\frac{1}{\\eta}\\,\\mathbf a_k\\times\\mathbf E"
+        }
+      ],
+      "traps": [
+        "Use the good-conductor formulas only when σ/(ωε) ≫ 1; for a loss tangent near 1 use the exact α formula.",
+        "Power decays as e^{−2αz}, field as e^{−αz}; a 1/e drop in field is a 1/e² drop in power.",
+        "Handedness depends on convention; GATE follows IEEE (thumb along propagation, fingers along rotation of E in time).",
+        "Two perpendicular components with equal amplitude but 0° or 180° phase difference give linear, not circular, polarization.",
+        "Phase velocity can exceed c in a dispersive medium; group velocity (energy speed) cannot."
+      ],
+      "pyq": [
+        {
+          "label": "Uniform Plane Waves",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/uniform-plane-waves"
+        }
+      ],
+      "pyqTip": "Frequent asks: identify polarization and its handedness, skin depth in a conductor, wave parameters (β, λ, η, v) from a field expression, and attenuation in a lossy medium.",
+      "read": "Sadiku — Elements of Electromagnetics, chapter 'Electromagnetic Wave Propagation'; Hayt & Buck — Engineering Electromagnetics, chapter on the uniform plane wave",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A wave in free space travelling in $+z$ is $\\mathbf E = 5\\cos(\\omega t - \\beta z)\\,\\mathbf a_x - 5\\sin(\\omega t - \\beta z)\\,\\mathbf a_y$ V/m. Using the IEEE convention, its polarization is",
+          "options": [
+            "(A) Right-hand circular",
+            "(B) Left-hand circular",
+            "(C) Linear at $-45^\\circ$ to the x-axis",
+            "(D) Right-hand elliptical"
+          ],
+          "answer": "(B)",
+          "solution": "At $z = 0$: at $\\omega t = 0$, $\\mathbf E = 5\\mathbf a_x$; at $\\omega t = \\pi/2$, $\\mathbf E = -5\\mathbf a_y$. Equal amplitudes with a $90^\\circ$ phase shift give circular polarization. The tip rotates from $+x$ to $-y$. With the right thumb along $+z$, the fingers curl from $+x$ to $+y$; the rotation here is opposite, so it is left-hand circular polarization."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "Copper has $\\sigma = 5.8\\times10^7$ S/m and $\\mu = \\mu_0$. Its skin depth (in µm) at 10 MHz is ______.",
+          "answer": "20.9 (range 20.5 to 21.3)",
+          "solution": "$\\delta = \\frac{1}{\\sqrt{\\pi f\\mu\\sigma}} = \\frac{1}{\\sqrt{\\pi\\times10^7\\times4\\pi\\times10^{-7}\\times5.8\\times10^7}} = \\frac{1}{\\sqrt{2.29\\times10^9}} = 2.09\\times10^{-5}$ m $= 20.9$ µm. The loss tangent is about $10^{11}$, so the good-conductor formula is valid."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A 1 GHz uniform plane wave travels in a non-magnetic medium with $\\varepsilon_r = 2.5$ and $\\sigma = 0.1$ S/m. The distance (in cm) over which the electric field amplitude falls by 30 dB is ______. ($\\varepsilon_0 = 8.854\\times10^{-12}$ F/m, $c = 3\\times10^8$ m/s)",
+          "answer": "30.6 (range 30.0 to 31.2)",
+          "solution": "Loss tangent $\\frac{\\sigma}{\\omega\\varepsilon} = \\frac{0.1}{2\\pi\\times10^9\\times2.5\\times8.854\\times10^{-12}} = 0.719$ — neither low-loss nor a good conductor, so use the exact formula. $\\omega\\sqrt{\\mu\\varepsilon} = \\frac{2\\pi\\times10^9\\sqrt{2.5}}{3\\times10^8} = 33.1$ rad/m. $\\alpha = \\frac{33.1}{\\sqrt2}\\sqrt{\\sqrt{1 + 0.719^2} - 1} = 23.4\\times\\sqrt{0.2317} = 11.28$ Np/m. 30 dB is $30/8.686 = 3.454$ Np. Distance $= 3.454/11.28 = 0.306$ m $= 30.6$ cm. Using the good-conductor formula $\\sqrt{\\pi f\\mu\\sigma} = 19.9$ Np/m would give a wrong 17.4 cm."
+        }
+      ]
+    },
+    {
+      "id": "emt4",
+      "title": "Reflection and refraction",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Plane Waves and Properties: Reflection and refraction.",
+      "subtopics": [
+        "Normal incidence: reflection and transmission coefficients",
+        "Standing waves and SWR in front of a boundary",
+        "Normal incidence on a perfect conductor (Γ = −1)",
+        "Power reflected and transmitted; energy conservation",
+        "Plane of incidence; perpendicular (TE) and parallel (TM) polarization",
+        "Snell's law of refraction",
+        "Fresnel coefficients for oblique incidence",
+        "Brewster angle (parallel polarization only, non-magnetic media)",
+        "Critical angle and total internal reflection",
+        "Quarter-wave anti-reflection coating idea"
+      ],
+      "formulas": [
+        {
+          "name": "Normal incidence coefficients",
+          "tex": "\\Gamma=\\frac{\\eta_2-\\eta_1}{\\eta_2+\\eta_1},\\qquad\\tau=1+\\Gamma=\\frac{2\\eta_2}{\\eta_2+\\eta_1}"
+        },
+        {
+          "name": "Power fractions (lossless media)",
+          "tex": "\\frac{P_r}{P_i}=|\\Gamma|^2,\\qquad\\frac{P_t}{P_i}=1-|\\Gamma|^2"
+        },
+        {
+          "name": "Standing wave ratio",
+          "tex": "s=\\frac{1+|\\Gamma|}{1-|\\Gamma|}"
+        },
+        {
+          "name": "Snell's law",
+          "tex": "n_1\\sin\\theta_i=n_2\\sin\\theta_t,\\quad n=\\sqrt{\\mu_r\\varepsilon_r}"
+        },
+        {
+          "name": "Perpendicular (TE) polarization",
+          "tex": "\\Gamma_\\perp=\\frac{\\eta_2\\cos\\theta_i-\\eta_1\\cos\\theta_t}{\\eta_2\\cos\\theta_i+\\eta_1\\cos\\theta_t}"
+        },
+        {
+          "name": "Parallel (TM) polarization (Sadiku/Hayt sign convention)",
+          "tex": "\\Gamma_\\parallel=\\frac{\\eta_2\\cos\\theta_t-\\eta_1\\cos\\theta_i}{\\eta_2\\cos\\theta_t+\\eta_1\\cos\\theta_i}"
+        },
+        {
+          "name": "Brewster angle (non-magnetic, parallel pol.)",
+          "tex": "\\tan\\theta_B=\\sqrt{\\frac{\\varepsilon_2}{\\varepsilon_1}}=\\frac{n_2}{n_1}"
+        },
+        {
+          "name": "Critical angle (n1 > n2)",
+          "tex": "\\sin\\theta_c=\\frac{n_2}{n_1}"
+        },
+        {
+          "name": "Quarter-wave matching layer",
+          "tex": "\\eta_{layer}=\\sqrt{\\eta_1\\eta_3},\\quad t=\\frac{\\lambda_{layer}}{4}"
+        }
+      ],
+      "traps": [
+        "Non-magnetic media have no Brewster angle for perpendicular polarization.",
+        "Total internal reflection needs the wave to go from the denser (higher n) medium to the rarer one.",
+        "Γ uses intrinsic impedances, which fall as √ε_r rises — so going from air into a dielectric gives a negative Γ.",
+        "Transmitted power is not |τ|²; for lossless media use 1 − |Γ|² (or |τ|²·η1/η2).",
+        "Angles in Snell's law and Fresnel formulas are measured from the normal."
+      ],
+      "pyq": [
+        {
+          "label": "Uniform Plane Waves",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/uniform-plane-waves"
+        }
+      ],
+      "pyqTip": "Reflection/transmission questions sit inside the plane-wave list: normal-incidence Γ and power split, Brewster and critical angles, and polarization of reflected waves. Oblique-incidence Fresnel numericals are less common but show up as 2-mark questions.",
+      "read": "Sadiku — Elements of Electromagnetics, chapter 'Electromagnetic Wave Propagation' (reflection sections); Hayt & Buck — Engineering Electromagnetics, chapter on plane-wave reflection and dispersion",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A plane wave in air is normally incident on a lossless non-magnetic dielectric with $\\varepsilon_r = 4$. The percentage of the incident power transmitted into the dielectric is ______.",
+          "answer": "88.9 (range 88.5 to 89.3)",
+          "solution": "$\\eta_2 = \\eta_0/\\sqrt4 = \\eta_0/2$. $\\Gamma = \\frac{\\eta_0/2 - \\eta_0}{\\eta_0/2 + \\eta_0} = -\\frac13$. Reflected power fraction $= 1/9 = 11.1\\%$, so transmitted $= 88.9\\%$."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "For glass with refractive index 1.5 (non-magnetic) and air, the Brewster angle for light incident from air, and the critical angle for light going from glass to air, are respectively",
+          "options": [
+            "(A) $56.3^\\circ$ and $41.8^\\circ$",
+            "(B) $33.7^\\circ$ and $41.8^\\circ$",
+            "(C) $56.3^\\circ$ and $48.2^\\circ$",
+            "(D) $41.8^\\circ$ and $56.3^\\circ$"
+          ],
+          "answer": "(A)",
+          "solution": "Brewster from air: $\\tan\\theta_B = n_2/n_1 = 1.5$, so $\\theta_B = 56.3^\\circ$. Critical angle from glass: $\\sin\\theta_c = 1/1.5$, so $\\theta_c = 41.8^\\circ$. (B) gives the Brewster angle from the glass side ($\\tan^{-1}(1/1.5) = 33.7^\\circ$)."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A perpendicularly polarized (TE) plane wave in air is incident at $45^\\circ$ on a lossless non-magnetic dielectric with $\\varepsilon_r = 4$. The percentage of incident power that is reflected is ______.",
+          "answer": "20.4 (range 20.0 to 20.8)",
+          "solution": "Snell: $\\sin\\theta_t = \\sin45^\\circ/2 = 0.3536$, $\\cos\\theta_t = 0.9354$. With $\\eta_2 = \\eta_1/2$: $\\Gamma_\\perp = \\frac{0.5\\cos45^\\circ - \\cos\\theta_t}{0.5\\cos45^\\circ + \\cos\\theta_t} = \\frac{0.3536 - 0.9354}{0.3536 + 0.9354} = -0.4514$. Reflected power $= |\\Gamma_\\perp|^2 = 0.2038 = 20.4\\%$. For comparison, a parallel-polarized wave at the same angle reflects only about 4.2%, because $45^\\circ$ is close to the Brewster angle ($63.4^\\circ$)."
+        }
+      ]
+    },
+    {
+      "id": "emt5",
+      "title": "Transmission lines",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Transmission Lines: Equations, characteristic impedance, impedance matching, impedance transformation.",
+      "subtopics": [
+        "Distributed R, L, G, C model and telegrapher's equations",
+        "Characteristic impedance and propagation constant (general, lossless, distortionless)",
+        "Phase velocity and wavelength on a line",
+        "Reflection coefficient at the load and along the line",
+        "VSWR, positions of voltage maxima and minima",
+        "Input impedance of a terminated line",
+        "Special cases: short, open, matched, λ/4 and λ/2 lines",
+        "Finding Z0 from open- and short-circuit measurements",
+        "Quarter-wave transformer matching",
+        "Single shunt-stub matching (distance and stub length)",
+        "Return loss and mismatch loss",
+        "Power delivered to the load on a mismatched line"
+      ],
+      "formulas": [
+        {
+          "name": "Characteristic impedance",
+          "tex": "Z_0=\\sqrt{\\frac{R+j\\omega L}{G+j\\omega C}}\\;\\xrightarrow{\\text{lossless}}\\;\\sqrt{\\frac{L}{C}}"
+        },
+        {
+          "name": "Propagation constant",
+          "tex": "\\gamma=\\sqrt{(R+j\\omega L)(G+j\\omega C)},\\quad\\text{lossless: }\\beta=\\omega\\sqrt{LC},\\ v_p=\\frac{1}{\\sqrt{LC}}"
+        },
+        {
+          "name": "Distortionless line",
+          "tex": "\\frac{R}{L}=\\frac{G}{C}\\;\\Rightarrow\\;\\alpha=\\sqrt{RG},\\ Z_0=\\sqrt{L/C}"
+        },
+        {
+          "name": "Load reflection coefficient",
+          "tex": "\\Gamma_L=\\frac{Z_L-Z_0}{Z_L+Z_0},\\qquad\\Gamma(d)=\\Gamma_Le^{-j2\\beta d}"
+        },
+        {
+          "name": "VSWR",
+          "tex": "\\text{VSWR}=\\frac{1+|\\Gamma|}{1-|\\Gamma|}"
+        },
+        {
+          "name": "Input impedance (lossless)",
+          "tex": "Z_{in}=Z_0\\,\\frac{Z_L+jZ_0\\tan\\beta l}{Z_0+jZ_L\\tan\\beta l}"
+        },
+        {
+          "name": "Quarter-wave and half-wave lines",
+          "tex": "Z_{in}\\big|_{\\lambda/4}=\\frac{Z_0^2}{Z_L},\\qquad Z_{in}\\big|_{\\lambda/2}=Z_L"
+        },
+        {
+          "name": "Quarter-wave transformer impedance",
+          "tex": "Z_T=\\sqrt{Z_0R_L}"
+        },
+        {
+          "name": "Shorted and open stubs",
+          "tex": "Z_{sc}=jZ_0\\tan\\beta l,\\qquad Z_{oc}=-jZ_0\\cot\\beta l,\\qquad Z_0=\\sqrt{Z_{oc}Z_{sc}}"
+        },
+        {
+          "name": "Return loss and mismatch loss",
+          "tex": "RL=-20\\log_{10}|\\Gamma|,\\qquad ML=-10\\log_{10}(1-|\\Gamma|^2)"
+        },
+        {
+          "name": "Load power (lossless line, matched source)",
+          "tex": "P_L=P_{inc}\\left(1-|\\Gamma_L|^2\\right)"
+        }
+      ],
+      "traps": [
+        "tan βl repeats every λ/2, so line lengths should first be reduced modulo λ/2.",
+        "A quarter-wave transformer matches only a real load; first move to a voltage max/min if the load is complex.",
+        "Voltage minimum lies λ/4 from a maximum; for a resistive load R_L < Z0 the load itself is a voltage minimum.",
+        "VSWR uses |Γ|, so ±Γ give the same VSWR — you need phase information to locate the load.",
+        "For shunt stubs work with admittances; mixing impedance and admittance is the most common slip."
+      ],
+      "pyq": [
+        {
+          "label": "Transmission Lines",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/transmission-lines"
+        }
+      ],
+      "pyqTip": "One of the most reliable scoring areas: Γ/VSWR, input impedance of λ/8, λ/4 and λ/2 lines, quarter-wave matching and stub matching appear often. Practise with and without the Smith chart.",
+      "read": "Sadiku — Elements of Electromagnetics, chapter 'Transmission Lines'; Pozar — Microwave Engineering, chapters 'Transmission Line Theory' and 'Impedance Matching and Tuning'",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A lossless 50 Ω line is terminated in $Z_L = 25 - j25$ Ω. The VSWR on the line is ______.",
+          "answer": "2.62 (range 2.60 to 2.64)",
+          "solution": "$\\Gamma_L = \\frac{25 - j25 - 50}{25 - j25 + 50} = \\frac{-25 - j25}{75 - j25}$. $|\\Gamma_L| = \\frac{35.36}{79.06} = 0.447$. VSWR $= \\frac{1 + 0.447}{1 - 0.447} = 2.62$."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A lossless 50 Ω line of length $\\lambda/8$ is terminated in a 100 Ω resistor. The input impedance is",
+          "options": [
+            "(A) $40 - j30$ Ω",
+            "(B) $40 + j30$ Ω",
+            "(C) $25$ Ω",
+            "(D) $100 + j50$ Ω"
+          ],
+          "answer": "(A)",
+          "solution": "For $l = \\lambda/8$, $\\beta l = \\pi/4$ and $\\tan\\beta l = 1$. $Z_{in} = 50\\frac{100 + j50}{50 + j100}$. Multiply by the conjugate: $\\frac{(100 + j50)(50 - j100)}{50^2 + 100^2} = \\frac{10000 - j7500}{12500} = 0.8 - j0.6$. So $Z_{in} = 40 - j30$ Ω. Note $|Z_{in}| = 50$ Ω: a λ/8 line maps any resistive load onto the circle $|Z_{in}| = Z_0$."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A 25 Ω resistive load is to be matched to a lossless 50 Ω line with a single short-circuited shunt stub (also 50 Ω). The stub is placed at the position nearest the load where the real part of the normalized line admittance equals 1. The required stub length, in wavelengths, is ______.",
+          "answer": "0.348 (range 0.340 to 0.355)",
+          "solution": "Normalized load admittance $y_L = 50/25 = 2$. At distance $d$ toward the generator, $y(d) = \\frac{y_L + jt}{1 + jy_Lt}$ with $t = \\tan\\beta d$. Setting $\\mathrm{Re}\\{y\\} = 1$ gives $t^2 = 0.5$; the nearest point uses $t = +0.7071$, so $\\beta d = 35.26^\\circ$ and $d = 0.098\\lambda$. There $y = \\frac{2 + j0.7071}{1 + j1.4142} = 1 - j0.7071$. The stub must add $+j0.7071$: a shorted stub has $y_s = -j\\cot\\beta l$, so $\\cot\\beta l = -0.7071$, giving $\\beta l = 180^\\circ - 54.74^\\circ = 125.26^\\circ$ and $l = 0.348\\lambda$. (The other solution, $d = 0.402\\lambda$, would need $l = 0.152\\lambda$.)"
+        }
+      ]
+    },
+    {
+      "id": "emt6",
+      "title": "Smith chart and S-parameters",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Transmission Lines: S-parameters, Smith chart.",
+      "subtopics": [
+        "Mapping z = r + jx to the Γ-plane; constant-r and constant-x circles",
+        "Key points: centre (match), left end (short), right end (open)",
+        "Upper half inductive, lower half capacitive",
+        "Moving along the line: rotation, λ/2 per full turn, clockwise toward generator",
+        "Reading VSWR from the chart (r value where the circle crosses the right real axis)",
+        "Impedance–admittance conversion by 180° rotation",
+        "Stub matching on the Smith chart (r = 1 / g = 1 circle)",
+        "Definition of S-parameters with incident and reflected waves",
+        "Reciprocal and lossless conditions on [S]",
+        "Insertion loss, return loss and input reflection with a mismatched load",
+        "S-parameters of simple networks (matched line section, attenuator)"
+      ],
+      "formulas": [
+        {
+          "name": "Impedance and reflection coefficient",
+          "tex": "\\Gamma=\\frac{z-1}{z+1},\\qquad z=\\frac{Z}{Z_0}=\\frac{1+\\Gamma}{1-\\Gamma}"
+        },
+        {
+          "name": "Rotation along the line",
+          "tex": "\\Gamma(d)=\\Gamma_Le^{-j2\\beta d}\\quad(\\text{one full turn}=\\lambda/2)"
+        },
+        {
+          "name": "VSWR from the chart",
+          "tex": "\\text{VSWR}=r_{max}=\\frac{1+|\\Gamma|}{1-|\\Gamma|}"
+        },
+        {
+          "name": "Admittance point",
+          "tex": "y=\\frac1z\\;\\Leftrightarrow\\;\\Gamma_y=-\\Gamma_z\\ (180^\\circ\\text{ rotation})"
+        },
+        {
+          "name": "S-parameter definition",
+          "tex": "\\begin{bmatrix}b_1\\\\b_2\\end{bmatrix}=\\begin{bmatrix}S_{11}&S_{12}\\\\S_{21}&S_{22}\\end{bmatrix}\\begin{bmatrix}a_1\\\\a_2\\end{bmatrix}"
+        },
+        {
+          "name": "Reciprocal network",
+          "tex": "S_{12}=S_{21}\\ (\\,[S]=[S]^T)"
+        },
+        {
+          "name": "Lossless network",
+          "tex": "[S]^H[S]=I\\;\\Rightarrow\\;|S_{11}|^2+|S_{21}|^2=1"
+        },
+        {
+          "name": "Insertion loss and return loss",
+          "tex": "IL=-20\\log_{10}|S_{21}|,\\qquad RL=-20\\log_{10}|S_{11}|"
+        },
+        {
+          "name": "Input reflection with load Γ_L",
+          "tex": "\\Gamma_{in}=S_{11}+\\frac{S_{12}S_{21}\\Gamma_L}{1-S_{22}\\Gamma_L}"
+        }
+      ],
+      "traps": [
+        "One full turn of the Smith chart is λ/2, not λ.",
+        "Toward the generator is clockwise; toward the load is anticlockwise.",
+        "Reciprocity (S12 = S21) and losslessness (unitary S) are separate properties — a reciprocal network can be lossy.",
+        "S11 equals Γ_in only when port 2 is terminated in a matched load.",
+        "Return loss is a positive dB number; a larger return loss means a better match."
+      ],
+      "pyq": [
+        {
+          "label": "Transmission Lines",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/transmission-lines"
+        },
+        {
+          "label": "Miscellaneous",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/miscellaneous"
+        }
+      ],
+      "pyqTip": "Smith-chart questions in GATE are usually conceptual (what a point or rotation means, reading VSWR) and can be solved with the Γ formulas. S-parameter questions test reciprocal/lossless conditions and insertion/return loss.",
+      "read": "Pozar — Microwave Engineering, chapters 'Transmission Line Theory' (Smith chart) and 'Microwave Network Analysis' (S-parameters); Sadiku — Elements of Electromagnetics, Smith chart section of 'Transmission Lines'",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "On a Smith chart, moving a distance $\\lambda/4$ along a lossless line toward the generator corresponds to a rotation of",
+          "options": [
+            "(A) $90^\\circ$ clockwise",
+            "(B) $180^\\circ$ clockwise",
+            "(C) $180^\\circ$ anticlockwise",
+            "(D) $360^\\circ$ clockwise"
+          ],
+          "answer": "(B)",
+          "solution": "$\\Gamma(d) = \\Gamma_Le^{-j2\\beta d}$. For $d = \\lambda/4$, $2\\beta d = 2\\times\\frac{2\\pi}{\\lambda}\\times\\frac{\\lambda}{4} = \\pi$, i.e. $180^\\circ$. Moving toward the generator is clockwise. This is why a λ/4 line inverts the normalized impedance."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A load has normalized impedance $z_L = 1 + j1$. The return loss at the load (in dB) is ______.",
+          "answer": "6.99 (range 6.9 to 7.1)",
+          "solution": "$\\Gamma = \\frac{z - 1}{z + 1} = \\frac{j1}{2 + j1} = \\frac{j(2 - j)}{5} = 0.2 + j0.4$. $|\\Gamma| = \\sqrt{0.04 + 0.16} = 0.447$. Return loss $= -20\\log_{10}0.447 = 6.99$ dB. The point lies on the $r = 1$ circle, so a series capacitor of normalized reactance $-j1$ would match it."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "A two-port has $S_{11} = 0.2$, $S_{22} = 0.3$ and $S_{12} = S_{21} = 0.9\\angle{-30^\\circ}$ (reference impedance $Z_0$). Which of the following is/are correct?",
+          "options": [
+            "(A) The network is reciprocal",
+            "(B) The network is lossless",
+            "(C) The insertion loss is about 0.92 dB",
+            "(D) If port 2 is terminated in a load with $\\Gamma_L = 0.5$, then $|\\Gamma_{in}| \\approx 0.60$"
+          ],
+          "answer": "(A), (C), (D)",
+          "solution": "$S_{12} = S_{21}$, so it is reciprocal: (A) true. Lossless would need $|S_{11}|^2 + |S_{21}|^2 = 1$, but $0.04 + 0.81 = 0.85$; 15% of the power is lost: (B) false. $IL = -20\\log_{10}0.9 = 0.92$ dB: (C) true. With $\\Gamma_L = 0.5$: $S_{12}S_{21} = 0.81\\angle{-60^\\circ}$, so $\\Gamma_{in} = 0.2 + \\frac{0.81\\angle{-60^\\circ}\\times0.5}{1 - 0.15} = 0.2 + 0.476\\angle{-60^\\circ} = 0.438 - j0.413$, and $|\\Gamma_{in}| = 0.60$: (D) true."
+        }
+      ]
+    },
+    {
+      "id": "emt7",
+      "title": "Waveguides",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Rectangular and circular waveguides.",
+      "subtopics": [
+        "Why a hollow guide has a cutoff frequency (no TEM mode)",
+        "TE_mn and TM_mn modes; allowed indices for each",
+        "Cutoff frequency of rectangular guide modes",
+        "Dominant TE10 mode, its field pattern and cutoff wavelength 2a",
+        "Listing propagating modes at a given frequency (count TE and TM separately)",
+        "Single-mode bandwidth",
+        "Propagation constant, guide wavelength, phase and group velocity",
+        "Wave impedance of TE and TM modes",
+        "Evanescent (below-cutoff) attenuation",
+        "Dielectric-filled guides",
+        "Circular waveguide: TE11 dominant (p'11 = 1.841), TM01 (p01 = 2.405)",
+        "Power flow in TE10 (qualitative)"
+      ],
+      "formulas": [
+        {
+          "name": "Rectangular guide cutoff (air-filled)",
+          "tex": "f_{c,mn}=\\frac{c}{2}\\sqrt{\\left(\\frac{m}{a}\\right)^2+\\left(\\frac{n}{b}\\right)^2}"
+        },
+        {
+          "name": "Dominant TE10 (a > b)",
+          "tex": "f_{c,10}=\\frac{c}{2a},\\qquad\\lambda_{c,10}=2a"
+        },
+        {
+          "name": "Phase constant",
+          "tex": "\\beta=\\beta_0\\sqrt{1-\\left(\\frac{f_c}{f}\\right)^2},\\quad\\beta_0=\\frac{2\\pi f}{c}"
+        },
+        {
+          "name": "Guide wavelength",
+          "tex": "\\lambda_g=\\frac{\\lambda_0}{\\sqrt{1-(f_c/f)^2}}"
+        },
+        {
+          "name": "Phase and group velocity",
+          "tex": "v_p=\\frac{c}{\\sqrt{1-(f_c/f)^2}},\\quad v_g=c\\sqrt{1-(f_c/f)^2},\\quad v_pv_g=c^2"
+        },
+        {
+          "name": "Wave impedances",
+          "tex": "Z_{TE}=\\frac{\\eta}{\\sqrt{1-(f_c/f)^2}},\\qquad Z_{TM}=\\eta\\sqrt{1-(f_c/f)^2}"
+        },
+        {
+          "name": "Wavelength relation",
+          "tex": "\\frac{1}{\\lambda_0^2}=\\frac{1}{\\lambda_g^2}+\\frac{1}{\\lambda_c^2}"
+        },
+        {
+          "name": "Circular guide TE11 (dominant)",
+          "tex": "f_c=\\frac{1.841\\,c}{2\\pi a}"
+        },
+        {
+          "name": "Circular guide TM01",
+          "tex": "f_c=\\frac{2.405\\,c}{2\\pi a}"
+        },
+        {
+          "name": "Dielectric-filled guide",
+          "tex": "f_c\\to\\frac{f_c}{\\sqrt{\\mu_r\\varepsilon_r}}"
+        }
+      ],
+      "traps": [
+        "TM modes need both m ≥ 1 and n ≥ 1, so TM10 and TM01 do not exist in a rectangular guide; TE11 and TM11 are degenerate and both count.",
+        "Phase velocity in a guide exceeds c; group velocity is less than c — don't swap them.",
+        "In a circular guide the dominant mode is TE11 (1.841), not TM01 (2.405).",
+        "Filling with a dielectric lowers all cutoff frequencies by √ε_r.",
+        "Below cutoff the mode is evanescent: it decays and carries no real power, it does not propagate slowly."
+      ],
+      "pyq": [
+        {
+          "label": "Waveguides",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/waveguides"
+        }
+      ],
+      "pyqTip": "Expect cutoff-frequency and mode-counting questions, guide wavelength and velocities, and occasionally the dominant mode of a circular guide. Count degenerate TE/TM pairs carefully.",
+      "read": "Pozar — Microwave Engineering, chapter 'Transmission Lines and Waveguides'; Sadiku — Elements of Electromagnetics, chapter 'Waveguides'",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "An air-filled rectangular waveguide has inner dimensions 2.286 cm × 1.016 cm. The cutoff frequency (in GHz) of its dominant mode is ______. ($c = 3\\times10^8$ m/s)",
+          "answer": "6.56 (range 6.50 to 6.60)",
+          "solution": "The dominant mode is TE10 with $f_c = \\frac{c}{2a} = \\frac{3\\times10^8}{2\\times0.02286} = 6.56$ GHz. The next mode (TE20) is at 13.1 GHz, so single-mode operation is possible between about 6.6 and 13.1 GHz."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "An air-filled rectangular waveguide has $a = 5$ cm and $b = 2.5$ cm. At 7 GHz, the number of propagating modes (counting TE and TM separately) is",
+          "options": [
+            "(A) 3",
+            "(B) 4",
+            "(C) 5",
+            "(D) 6"
+          ],
+          "answer": "(C)",
+          "solution": "With $c/2 = 1.5\\times10^8$: TE10 at 3 GHz, TE20 at 6 GHz, TE01 at 6 GHz, TE11 and TM11 at $1.5\\times10^8\\sqrt{20^2 + 40^2} = 6.71$ GHz. Next are TE21/TM21 at 8.49 GHz and TE30 at 9 GHz, which are cut off. So 5 modes propagate: TE10, TE20, TE01, TE11, TM11. Forgetting TM11 gives 4."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "An air-filled circular waveguide of inner radius 2 cm is operated at 6 GHz. Take $p'_{11} = 1.841$, $p_{01} = 2.405$, $c = 3\\times10^8$ m/s. Which of the following is/are correct?",
+          "options": [
+            "(A) The cutoff frequency of the dominant TE11 mode is about 4.40 GHz",
+            "(B) The guide wavelength of the TE11 mode is about 7.34 cm",
+            "(C) The TM01 mode also propagates at 6 GHz",
+            "(D) The group velocity of the TE11 mode is about $4.41\\times10^8$ m/s"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "TE11 cutoff: $f_c = \\frac{1.841\\times3\\times10^8}{2\\pi\\times0.02} = 4.40$ GHz — (A) true. $\\lambda_0 = 5$ cm and $\\sqrt{1 - (4.395/6)^2} = 0.681$, so $\\lambda_g = 5/0.681 = 7.34$ cm — (B) true. TM01 cutoff: $\\frac{2.405\\times3\\times10^8}{2\\pi\\times0.02} = 5.74$ GHz, which is below 6 GHz, so TM01 also propagates — (C) true (the guide is not single-mode here). Group velocity $= c\\times0.681 = 2.04\\times10^8$ m/s; $4.41\\times10^8$ m/s is the phase velocity — (D) false."
+        }
+      ]
+    },
+    {
+      "id": "emt8",
+      "title": "Optical fibers",
+      "priority": "low",
+      "new2027": false,
+      "syllabus": "Light propagation in optical fibers.",
+      "subtopics": [
+        "Structure: core, cladding, n1 > n2",
+        "Total internal reflection as the guiding mechanism",
+        "Critical angle at the core–cladding boundary",
+        "Numerical aperture and acceptance angle",
+        "Relative refractive index difference Δ",
+        "Normalized frequency (V-number)",
+        "Single-mode condition V < 2.405 and cutoff wavelength",
+        "Approximate number of modes: step-index vs graded-index",
+        "Step-index vs graded-index profiles",
+        "Intermodal dispersion and why graded-index reduces it",
+        "Attenuation windows (850, 1310, 1550 nm) qualitatively"
+      ],
+      "formulas": [
+        {
+          "name": "Numerical aperture",
+          "tex": "NA=\\sqrt{n_1^2-n_2^2}=n_0\\sin\\theta_a"
+        },
+        {
+          "name": "Relative index difference",
+          "tex": "\\Delta=\\frac{n_1-n_2}{n_1}\\approx\\frac{n_1^2-n_2^2}{2n_1^2},\\qquad NA\\approx n_1\\sqrt{2\\Delta}"
+        },
+        {
+          "name": "Critical angle at core–cladding",
+          "tex": "\\sin\\theta_c=\\frac{n_2}{n_1}"
+        },
+        {
+          "name": "V-number (a = core radius)",
+          "tex": "V=\\frac{2\\pi a}{\\lambda}\\,NA"
+        },
+        {
+          "name": "Single-mode condition and cutoff wavelength",
+          "tex": "V<2.405\\;\\Rightarrow\\;\\lambda_c=\\frac{2\\pi a\\,NA}{2.405}"
+        },
+        {
+          "name": "Number of modes (large V)",
+          "tex": "M_{step}\\approx\\frac{V^2}{2},\\qquad M_{graded,\\,parabolic}\\approx\\frac{V^2}{4}"
+        },
+        {
+          "name": "Step-index intermodal delay spread per length",
+          "tex": "\\frac{\\Delta\\tau}{L}\\approx\\frac{n_1\\Delta}{c}"
+        },
+        {
+          "name": "Attenuation in dB",
+          "tex": "\\alpha_{dB}=\\frac{10}{L}\\log_{10}\\frac{P_{in}}{P_{out}}"
+        }
+      ],
+      "traps": [
+        "NA uses n1² − n2² under a square root, not n1 − n2.",
+        "V uses the core radius a, not the diameter.",
+        "The fiber is single-mode for wavelengths longer than the cutoff wavelength (smaller V), not shorter.",
+        "Acceptance angle is measured in the outside medium (usually air, n0 = 1), not inside the core."
+      ],
+      "pyq": [
+        {
+          "label": "Miscellaneous",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/miscellaneous"
+        }
+      ],
+      "pyqTip": "Fiber questions are uncommon in GATE EC and may be scattered in the miscellaneous list; if you find none there, rely on the practice here. Focus on NA, V-number, single-mode cutoff and mode count — they are one-line formulas.",
+      "read": "Keiser — Optical Fiber Communications, chapter on optical fibers (structures and wave guiding); Senior — Optical Fiber Communications for extra examples",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A step-index fiber has core index 1.48 and cladding index 1.46. Its numerical aperture is closest to",
+          "options": [
+            "(A) 0.242",
+            "(B) 0.059",
+            "(C) 0.171",
+            "(D) 0.0135"
+          ],
+          "answer": "(A)",
+          "solution": "$NA = \\sqrt{n_1^2 - n_2^2} = \\sqrt{2.1904 - 2.1316} = \\sqrt{0.0588} = 0.242$. Option (B), 0.059, forgets the square root; (D) is $\\Delta$. The acceptance angle in air is $\\sin^{-1}0.242 = 14.0^\\circ$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A step-index multimode fiber has core radius 25 µm and NA = 0.2, operated at 1.3 µm. The approximate number of guided modes is ______.",
+          "answer": "292 (range 285 to 300)",
+          "solution": "$V = \\frac{2\\pi a}{\\lambda}NA = \\frac{2\\pi\\times25}{1.3}\\times0.2 = 24.17$. For step index, $M \\approx V^2/2 = 584.0/2 = 292$."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A step-index fiber has core diameter 8 µm, core index 1.465 and relative index difference $\\Delta = (n_1 - n_2)/n_1 = 0.3\\%$. The cutoff wavelength (in µm) above which it operates as a single-mode fiber is ______.",
+          "answer": "1.185 (range 1.17 to 1.20)",
+          "solution": "$n_2 = 1.465(1 - 0.003) = 1.4606$. $NA = \\sqrt{1.465^2 - 1.4606^2} = 0.1134$ (the approximation $n_1\\sqrt{2\\Delta} = 0.1135$ agrees). Single-mode needs $V < 2.405$, so $\\lambda_c = \\frac{2\\pi a\\,NA}{2.405} = \\frac{2\\pi\\times4\\times0.1134}{2.405} = 1.185$ µm. It is therefore single-mode at 1.31 and 1.55 µm but multimode at 0.85 µm. Using the diameter (8 µm) instead of the radius would wrongly double the answer."
+        }
+      ]
+    },
+    {
+      "id": "emt9",
+      "title": "Antennas and arrays",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Dipole and monopole antennas, linear antenna arrays.",
+      "subtopics": [
+        "Near field and far field; far-field distance 2D²/λ",
+        "Hertzian (short) dipole: fields, radiation resistance, directivity 1.5",
+        "Half-wave dipole: 73 Ω, directivity 1.64 (2.15 dBi)",
+        "Quarter-wave monopole over ground: image theory, 36.5 Ω, directivity 3.28",
+        "Radiation intensity, directivity, gain and radiation efficiency",
+        "Beamwidth (HPBW, FNBW) from a pattern",
+        "Effective aperture and its relation to gain",
+        "Friis transmission equation and link budget in dB",
+        "Array factor of a uniform linear array; pattern multiplication",
+        "Broadside and endfire conditions; beam steering by progressive phase",
+        "Nulls and grating lobes of a uniform array",
+        "Directivity of a broadside array (≈ 2Nd/λ for long arrays)"
+      ],
+      "formulas": [
+        {
+          "name": "Hertzian dipole radiation resistance",
+          "tex": "R_{rad}=80\\pi^2\\left(\\frac{dl}{\\lambda}\\right)^2,\\qquad D=1.5"
+        },
+        {
+          "name": "Half-wave dipole and quarter-wave monopole",
+          "tex": "R_{\\lambda/2}\\approx73\\ \\Omega,\\ D=1.64;\\qquad R_{\\lambda/4\\,mono}\\approx36.5\\ \\Omega,\\ D=3.28"
+        },
+        {
+          "name": "Directivity and gain",
+          "tex": "D=\\frac{4\\pi U_{max}}{P_{rad}},\\qquad G=e_rD"
+        },
+        {
+          "name": "Effective aperture",
+          "tex": "A_e=\\frac{\\lambda^2}{4\\pi}G"
+        },
+        {
+          "name": "Friis transmission equation",
+          "tex": "P_r=P_tG_tG_r\\left(\\frac{\\lambda}{4\\pi R}\\right)^2"
+        },
+        {
+          "name": "Far-field distance",
+          "tex": "r>\\frac{2D^2}{\\lambda}"
+        },
+        {
+          "name": "Uniform linear array factor",
+          "tex": "AF=\\sum_{n=0}^{N-1}e^{jn\\psi},\\quad\\psi=kd\\cos\\theta+\\alpha,\\quad|AF|=\\left|\\frac{\\sin(N\\psi/2)}{\\sin(\\psi/2)}\\right|"
+        },
+        {
+          "name": "Main beam direction",
+          "tex": "kd\\cos\\theta_0+\\alpha=0\\;\\Rightarrow\\;\\text{broadside: }\\alpha=0,\\ \\text{endfire: }\\alpha=\\mp kd"
+        },
+        {
+          "name": "Nulls of uniform array",
+          "tex": "\\psi=\\pm\\frac{2\\pi m}{N},\\quad m=1,2,\\dots"
+        },
+        {
+          "name": "Short dipole far field",
+          "tex": "E_\\theta=\\frac{j\\eta kI\\,dl\\sin\\theta}{4\\pi r}e^{-jkr}"
+        },
+        {
+          "name": "Total pattern (pattern multiplication)",
+          "tex": "E_{total}=E_{element}\\times AF"
+        }
+      ],
+      "traps": [
+        "A monopole over ground has half the radiation resistance but twice the directivity of the corresponding dipole.",
+        "In Friis, gains are linear ratios; convert dBi to linear (or do the whole budget in dB).",
+        "θ in the array factor is measured from the array axis, so broadside means θ = 90°, not 0°.",
+        "With spacing d = λ/2, an endfire array also has a maximum in the backward direction (grating lobe).",
+        "Directivity is about pattern shape; gain also includes efficiency, so G ≤ D."
+      ],
+      "pyq": [
+        {
+          "label": "Antennas",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/electromagnetics/antennas"
+        }
+      ],
+      "pyqTip": "Expect radiation resistance of short dipoles, directivity/gain/aperture relations, Friis link budgets, and array-factor questions on beam direction, nulls and progressive phase. Questions on antenna types not named in the 2027 syllabus (horn, helix, Yagi, loop) are low priority.",
+      "read": "Balanis — Antenna Theory: Analysis and Design, chapters on fundamental parameters, linear wire antennas and arrays; Sadiku — Elements of Electromagnetics, chapter 'Antennas'",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A thin quarter-wave monopole stands vertically on an infinite perfectly conducting ground plane. Its radiation resistance and directivity are approximately",
+          "options": [
+            "(A) 73 Ω and 1.64",
+            "(B) 36.5 Ω and 3.28",
+            "(C) 36.5 Ω and 1.64",
+            "(D) 146 Ω and 3.28"
+          ],
+          "answer": "(B)",
+          "solution": "By image theory the monopole plus its image forms a half-wave dipole, but it radiates only into the upper half-space. The same field exists over half the sphere, so the radiated power (and $R_{rad}$) is halved: $73/2 = 36.5$ Ω. The same peak intensity over half the space doubles the directivity: $2\\times1.64 = 3.28$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A 3 GHz link uses a 10 W transmitter and two antennas of gain 20 dBi each, separated by 10 km in free space with matched, aligned antennas. The received power (in dBm) is ______.",
+          "answer": "-42.0 (range -42.3 to -41.7)",
+          "solution": "$\\lambda = 0.1$ m. Free-space factor $(\\lambda/4\\pi R)^2 = (0.1/(4\\pi\\times10^4))^2 = 6.33\\times10^{-13}$, i.e. $-122.0$ dB. In dB: $P_r = 40$ dBm $+ 20 + 20 - 122.0 = -42.0$ dBm ($6.33\\times10^{-8}$ W). Each antenna has effective aperture $A_e = G\\lambda^2/4\\pi = 0.080$ m²."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "A uniform linear array has 4 isotropic elements along the $z$-axis with spacing $d = \\lambda/2$ and progressive phase $\\alpha$, so $\\psi = kd\\cos\\theta + \\alpha$ ($\\theta$ measured from the array axis). Which of the following is/are correct?",
+          "options": [
+            "(A) For broadside operation ($\\alpha = 0$), the nulls nearest the main beam are at $\\theta = 60^\\circ$ and $120^\\circ$",
+            "(B) With $\\alpha = -\\pi$, the array has maxima at both $\\theta = 0^\\circ$ and $\\theta = 180^\\circ$",
+            "(C) To steer the main beam to $\\theta = 60^\\circ$, $\\alpha$ must be $-\\pi/4$",
+            "(D) The directivity of the broadside array ($\\alpha = 0$) is 4"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "With $kd = \\pi$. (A) Broadside, $\\alpha = 0$: first nulls at $\\psi = \\pm2\\pi/4 = \\pm\\pi/2$, so $\\cos\\theta = \\pm0.5$, $\\theta = 60^\\circ$ and $120^\\circ$ — true. (B) $\\alpha = -\\pi$: at $\\theta = 0$, $\\psi = 0$; at $\\theta = 180^\\circ$, $\\psi = -2\\pi$, which is also a maximum of $|AF|$ — true (grating lobe). (C) To steer to $60^\\circ$ we need $\\pi\\cos60^\\circ + \\alpha = 0$, so $\\alpha = -\\pi/2$, not $-\\pi/4$ — false. (D) For a broadside array with $d = \\lambda/2$, numerical integration of $|AF|^2$ gives $D = N = 4$ (6.0 dBi) — true."
+        }
+      ]
+    }
+  ]
+}

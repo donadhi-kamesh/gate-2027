@@ -1,0 +1,1036 @@
+{
+  "id": "ss",
+  "name": "Signals and Systems",
+  "section": "Section 2: Networks, Signals and Systems",
+  "approach": "Signals and Systems links directly to Control and Communications, so time spent here pays off three times. Build convolution and the Fourier, Laplace and z-transform pairs and properties first; most questions are one property applied cleanly. Sampling, DFT and the newly explicit FIR/IIR filter design topics are compact and score well once the formulas are memorised.",
+  "chapters": [
+    {
+      "id": "ss1",
+      "title": "Signal basics and operations",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Continuous-time Signals; Discrete-time Signals (foundation assumed by all Section 2 topics)",
+      "subtopics": [
+        "Classification: continuous/discrete, deterministic/random, periodic/aperiodic",
+        "Energy and power signals; computing E and P",
+        "Even and odd decomposition",
+        "Periodicity of sums of CT sinusoids (rational ratio of periods)",
+        "Periodicity of DT sinusoids (ω0/2π must be rational)",
+        "Unit impulse, step, ramp, signum, rect and sinc, and how they relate",
+        "Sifting and scaling properties of the impulse",
+        "Time shift, reversal and scaling; order of operations",
+        "DT time scaling: decimation and interpolation",
+        "DT frequency is periodic with period 2π",
+        "Signals that are neither energy nor power signals"
+      ],
+      "formulas": [
+        {
+          "name": "Energy",
+          "tex": "E = \\int_{-\\infty}^{\\infty}|x(t)|^2dt,\\qquad E = \\sum_{n}|x[n]|^2"
+        },
+        {
+          "name": "Average power",
+          "tex": "P = \\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{-T}^{T}|x(t)|^2dt"
+        },
+        {
+          "name": "Power of a sinusoid",
+          "tex": "A\\cos(\\omega t+\\phi)\\ \\Rightarrow\\ P = \\frac{A^2}{2}"
+        },
+        {
+          "name": "Even and odd parts",
+          "tex": "x_e(t) = \\frac{x(t)+x(-t)}{2},\\qquad x_o(t) = \\frac{x(t)-x(-t)}{2}"
+        },
+        {
+          "name": "Energy split",
+          "tex": "E_x = E_{x_e} + E_{x_o}"
+        },
+        {
+          "name": "Energy after amplitude, scale and shift",
+          "tex": "E\\{A\\,x(at-b)\\} = \\frac{A^2}{|a|}E_x"
+        },
+        {
+          "name": "Sifting property",
+          "tex": "\\int_{-\\infty}^{\\infty}x(t)\\delta(t-t_0)\\,dt = x(t_0)"
+        },
+        {
+          "name": "Impulse scaling",
+          "tex": "\\delta(at) = \\frac{1}{|a|}\\delta(t)"
+        },
+        {
+          "name": "DT sinusoid periodicity",
+          "tex": "\\cos(\\omega_0 n)\\ \\text{periodic} \\iff \\frac{\\omega_0}{2\\pi} = \\frac{k}{N}\\ \\text{rational};\\ N = \\text{smallest such}"
+        },
+        {
+          "name": "Step-impulse relations",
+          "tex": "\\frac{du(t)}{dt} = \\delta(t),\\qquad u[n]-u[n-1] = \\delta[n]"
+        }
+      ],
+      "traps": [
+        "x(at - b) = x(a(t - b/a)): the net shift is b/a, not b.",
+        "cos(ω0 n) is periodic only if ω0/2π is rational; cos(n) is not periodic at all.",
+        "A sum of CT periodic signals is periodic only if the ratio of periods is rational, and the period is the LCM, not the product.",
+        "δ(2t) has area 1/2, so the integral of x(t)δ(2t - 4) is x(2)/2.",
+        "Periodic signals are power signals with infinite energy; bounded finite-duration signals are energy signals with zero power."
+      ],
+      "pyq": [
+        {
+          "label": "Signals and Systems Miscellaneous",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/miscellaneous"
+        },
+        {
+          "label": "Continuous Time Linear Invariant System",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/continuous-time-linear-invariant-system"
+        }
+      ],
+      "pyqTip": "Usually 1-mark questions on periodicity, energy/power, impulse properties or time scaling; they sit inside the Miscellaneous and CT LTI system lists. Quick to score once the rules are memorised.",
+      "read": "Oppenheim, Willsky & Nawab, Signals and Systems: ch. 1 'Signals and Systems'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "Find the energy of $x(t) = 3e^{-2t}u(t)$.",
+          "answer": "2.25 (range 2.24 to 2.26)",
+          "solution": "$E = \\int_0^\\infty 9e^{-4t}dt = \\frac{9}{4} = 2.25$. The signal decays, so it is an energy signal with zero average power."
+        },
+        {
+          "level": 2,
+          "type": "MSQ",
+          "q": "Which of the following signals are periodic with the stated property?",
+          "options": [
+            "(A) cos(3πt/2) + sin(5πt/3) is periodic with fundamental period 12 s",
+            "(B) cos(2t) + sin(πt) is periodic",
+            "(C) cos(3πn/7) is periodic with fundamental period N = 14",
+            "(D) cos(n/7) is periodic"
+          ],
+          "answer": "(A), (C)",
+          "solution": "(A) $\\omega$ values $3\\pi/2$ and $5\\pi/3$ are $9\\cdot\\frac{\\pi}{6}$ and $10\\cdot\\frac{\\pi}{6}$, so the fundamental frequency is $\\pi/6$ and $T = 2\\pi/(\\pi/6) = 12$ s: true. (B) Periods $\\pi$ and 2 have an irrational ratio, so the sum is not periodic: false. (C) $\\frac{3\\pi/7}{2\\pi} = \\frac{3}{14}$, rational in lowest terms, so $N = 14$: true. (D) $\\frac{1/7}{2\\pi}$ is irrational, so $\\cos(n/7)$ is not periodic: false."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "Let $x(t) = e^{-t}u(t)$ and let $x_o(t)$ be its odd part. Find the energy of $y(t) = 2\\,x_o(3t-2)$.",
+          "answer": "0.333 (range 0.33 to 0.337)",
+          "solution": "$x_o(t) = \\frac12[e^{-t}u(t) - e^{t}u(-t)]$, which is $\\pm\\frac12 e^{-|t|}$. Its energy is $2\\int_0^\\infty \\frac14 e^{-2t}dt = \\frac14$. (Check: $E_x = \\frac12$ splits equally between even and odd parts.) Amplitude 2 multiplies energy by 4, time compression by 3 divides it by 3, and the shift changes nothing: $E_y = \\frac{4\\times 0.25}{3} = \\frac13 = 0.333$."
+        }
+      ]
+    },
+    {
+      "id": "ss2",
+      "title": "LTI systems and convolution",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "LTI systems: definition and properties, causality, stability, impulse response, convolution",
+      "subtopics": [
+        "Linearity: additivity and homogeneity; zero-input-zero-output check",
+        "Time invariance: shift the input, compare with the shifted output",
+        "Causality, memory, invertibility and BIBO stability",
+        "Impulse response completely describes an LTI system",
+        "LTI causality and stability tests on h(t) and h[n]",
+        "CT convolution by flip-and-slide; region-by-region limits",
+        "DT convolution by table or sliding; output length N + M - 1",
+        "Convolution properties: commutative, associative, distributive, shift",
+        "Convolution with impulses, steps and shifted impulses",
+        "Step response as running integral or sum of h",
+        "Cascade and parallel interconnections",
+        "Eigenfunction property of complex exponentials",
+        "Systems from linear constant-coefficient differential and difference equations"
+      ],
+      "formulas": [
+        {
+          "name": "CT convolution",
+          "tex": "y(t) = \\int_{-\\infty}^{\\infty}x(\\tau)h(t-\\tau)\\,d\\tau"
+        },
+        {
+          "name": "DT convolution",
+          "tex": "y[n] = \\sum_{k=-\\infty}^{\\infty}x[k]h[n-k]"
+        },
+        {
+          "name": "BIBO stability of LTI system",
+          "tex": "\\int_{-\\infty}^{\\infty}|h(t)|dt < \\infty,\\qquad \\sum_n|h[n]| < \\infty"
+        },
+        {
+          "name": "Causality of LTI system",
+          "tex": "h(t) = 0\\ \\text{for}\\ t<0,\\qquad h[n] = 0\\ \\text{for}\\ n<0"
+        },
+        {
+          "name": "Step response",
+          "tex": "s(t) = \\int_{-\\infty}^{t}h(\\tau)\\,d\\tau,\\qquad s[n] = \\sum_{k=-\\infty}^{n}h[k]"
+        },
+        {
+          "name": "Shift property",
+          "tex": "x(t-t_1) * h(t-t_2) = y(t-t_1-t_2)"
+        },
+        {
+          "name": "Support and length",
+          "tex": "[a_1,b_1]*[a_2,b_2] \\to [a_1+a_2,\\,b_1+b_2];\\quad \\text{DT length } N+M-1"
+        },
+        {
+          "name": "Area property",
+          "tex": "\\int y\\,dt = \\left(\\int x\\,dt\\right)\\left(\\int h\\,dt\\right)"
+        },
+        {
+          "name": "Interconnections",
+          "tex": "\\text{cascade: } h_1 * h_2,\\qquad \\text{parallel: } h_1 + h_2"
+        },
+        {
+          "name": "Eigenfunction",
+          "tex": "e^{st} \\to H(s)e^{st},\\qquad z^n \\to H(z)z^n"
+        }
+      ],
+      "traps": [
+        "y = 2x + 3 is not linear (non-zero output for zero input); it is only incrementally linear.",
+        "To test time invariance, shift only the input: y(t) = x(t)cos t and y(t) = x(2t) are both time-variant.",
+        "Forgetting to flip h, or using the same integration limits in every region, is the usual convolution error.",
+        "A bounded h (such as u(t)) does not make a system stable; h must be absolutely integrable or summable.",
+        "y[n] = x[-n] and y(t) = x(t+1) are non-causal even though they look simple."
+      ],
+      "pyq": [
+        {
+          "label": "Continuous Time Linear Invariant System",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/continuous-time-linear-invariant-system"
+        },
+        {
+          "label": "Discrete Time Linear Time Invariant Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/discrete-time-linear-time-invariant-systems"
+        }
+      ],
+      "pyqTip": "Expect property identification (linear, time-invariant, causal, stable, memoryless) as MCQ/MSQ, and convolution values at a given time or index. Sketch the flip-and-slide picture before writing integrals.",
+      "read": "Oppenheim, Willsky & Nawab, Signals and Systems: ch. 1 (system properties) and ch. 2 'Linear Time-Invariant Systems'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "The system $y(t) = x(t)\\cos t$ is",
+          "options": [
+            "(A) Linear and time-invariant",
+            "(B) Linear, time-variant, causal and BIBO stable",
+            "(C) Non-linear and time-variant",
+            "(D) Linear, time-variant and non-causal"
+          ],
+          "answer": "(B)",
+          "solution": "Linearity: $a x_1 + b x_2$ gives $a y_1 + b y_2$, so it is linear. Time invariance: input $x(t-t_0)$ gives $x(t-t_0)\\cos t$, but $y(t-t_0) = x(t-t_0)\\cos(t-t_0)$; these differ, so it is time-variant. The output depends only on the present input (memoryless, hence causal), and $|y| \\le |x|$, so it is BIBO stable."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "$x(t) = u(t) - u(t-2)$ is applied to an LTI system with $h(t) = e^{-t}u(t)$. Find $y(3)$.",
+          "answer": "0.318 (range 0.31 to 0.325)",
+          "solution": "$y(t) = \\int x(\\tau)h(t-\\tau)d\\tau$. For $t \\ge 2$, the whole pulse lies under the window: $y(t) = \\int_0^2 e^{-(t-\\tau)}d\\tau = e^{-t}(e^2 - 1)$. At $t = 3$: $y(3) = e^{-1} - e^{-3} = 0.3679 - 0.0498 = 0.318$."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "Two DT LTI systems are cascaded: $h_1[n] = \\delta[n+1] - 0.5\\,\\delta[n]$ and $h_2[n] = (0.8)^n u[n]$. The input is $x[n] = u[n]$. Which statements are correct?",
+          "options": [
+            "(A) The overall system is causal",
+            "(B) The overall system is BIBO stable",
+            "(C) y[0] = 0.3",
+            "(D) y[n] → 2.5 as n → ∞"
+          ],
+          "answer": "(B), (D)",
+          "solution": "Overall $h[n] = h_1 * h_2 = (0.8)^{n+1}u[n+1] - 0.5(0.8)^n u[n]$. So $h[-1] = 1$ and, for $n \\ge 0$, $h[n] = (0.8 - 0.5)(0.8)^n = 0.3(0.8)^n$. Since $h[-1] \\ne 0$, the system is non-causal: (A) false. $\\sum|h| = 1 + \\frac{0.3}{1-0.8} = 2.5 < \\infty$: (B) true. With a step input, $y[n] = \\sum_{k\\le n}h[k]$, so $y[0] = h[-1] + h[0] = 1 + 0.3 = 1.3$, not 0.3: (C) false (the trap is forgetting the non-causal term). As $n\\to\\infty$, $y \\to \\sum h = 2.5 = H_1(1)H_2(1) = 0.5\\times 5$: (D) true."
+        }
+      ]
+    },
+    {
+      "id": "ss3",
+      "title": "Continuous-time Fourier series",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Continuous-time Signals: Fourier series",
+      "subtopics": [
+        "Dirichlet conditions",
+        "Trigonometric Fourier series: a0, ak, bk",
+        "Exponential Fourier series and its link to the trigonometric form",
+        "Symmetry shortcuts: even (cosines only), odd (sines only), half-wave (odd harmonics only)",
+        "Coefficients of square, sawtooth, triangle, impulse train and rectified sine",
+        "Properties: linearity, time shift, time reversal, differentiation, conjugate symmetry",
+        "Parseval's relation for average power",
+        "Gibbs phenomenon (about 9% overshoot at a jump)",
+        "Coefficient decay: jump gives 1/k, kink gives 1/k^2",
+        "Periodic input to an LTI system: multiply each c_k by H(jkω0)",
+        "Power in selected harmonics; filtering harmonics",
+        "Total harmonic distortion (basic definition)"
+      ],
+      "formulas": [
+        {
+          "name": "Synthesis",
+          "tex": "x(t) = \\sum_{k=-\\infty}^{\\infty}c_k e^{jk\\omega_0 t},\\qquad \\omega_0 = \\frac{2\\pi}{T}"
+        },
+        {
+          "name": "Analysis",
+          "tex": "c_k = \\frac{1}{T}\\int_{T}x(t)e^{-jk\\omega_0 t}dt"
+        },
+        {
+          "name": "Trigonometric form from c_k",
+          "tex": "a_0 = c_0,\\quad a_k = 2\\,\\mathrm{Re}\\{c_k\\},\\quad b_k = -2\\,\\mathrm{Im}\\{c_k\\}"
+        },
+        {
+          "name": "Parseval (average power)",
+          "tex": "P = \\frac{1}{T}\\int_T |x(t)|^2dt = \\sum_k |c_k|^2"
+        },
+        {
+          "name": "Time shift",
+          "tex": "x(t-t_0) \\leftrightarrow c_k e^{-jk\\omega_0 t_0}"
+        },
+        {
+          "name": "Differentiation",
+          "tex": "\\frac{dx}{dt} \\leftrightarrow jk\\omega_0 c_k"
+        },
+        {
+          "name": "Real signal",
+          "tex": "c_{-k} = c_k^{*}"
+        },
+        {
+          "name": "Square wave 0 to A, 50% duty, centred at t = 0",
+          "tex": "c_0 = \\frac{A}{2},\\qquad c_k = \\frac{A\\sin(k\\pi/2)}{k\\pi}"
+        },
+        {
+          "name": "Impulse train of period T",
+          "tex": "c_k = \\frac{1}{T}"
+        },
+        {
+          "name": "Output of LTI system",
+          "tex": "y(t) = \\sum_k c_k H(jk\\omega_0)e^{jk\\omega_0 t}"
+        }
+      ],
+      "traps": [
+        "c_k (exponential) and a_k (trigonometric) differ by a factor of 2 for k ≠ 0 (harmonic amplitude = 2|c_k|); substituting one for the other puts amplitudes off by 2 and harmonic powers off by 4.",
+        "Check symmetry after removing the DC term: a 0-to-1 square wave is not odd, but its AC part has half-wave symmetry.",
+        "Parseval for Fourier series gives average power, summed over both positive and negative k.",
+        "A time shift changes only the phase of c_k, never |c_k|."
+      ],
+      "pyq": [
+        {
+          "label": "Representation of Continuous Time Signal Fourier Series",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/representation-of-continuous-time-signal-fourier-series"
+        }
+      ],
+      "pyqTip": "Typical questions: a particular coefficient, which harmonics exist from symmetry, average power by Parseval, or the output of a filter for a periodic input.",
+      "read": "Oppenheim, Willsky & Nawab, Signals and Systems: ch. 3 'Fourier Series Representation of Periodic Signals'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "Find the average power of $x(t) = 2 + 3\\cos(2\\pi t) + 4\\sin(6\\pi t)$.",
+          "answer": "16.5 (range 16.45 to 16.55)",
+          "solution": "The terms are at different frequencies, so their powers add: DC gives $2^2 = 4$, each sinusoid gives amplitude$^2/2$: $9/2 = 4.5$ and $16/2 = 8$. Total $P = 16.5$."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "$x(t)$ is periodic with period 2 and $x(t) = t$ for $-1 < t < 1$. Its exponential Fourier series coefficients for $k \\ne 0$ are",
+          "options": [
+            "(A) j(−1)^k / (kπ)",
+            "(B) (−1)^k / (kπ)",
+            "(C) −j / (kπ)",
+            "(D) j(−1)^k / (2kπ)"
+          ],
+          "answer": "(A)",
+          "solution": "$\\omega_0 = \\pi$. $c_k = \\frac12\\int_{-1}^{1} t\\,e^{-jk\\pi t}dt$. Only the odd part of $e^{-jk\\pi t}$, namely $-j\\sin(k\\pi t)$, survives: $c_k = -\\frac{j}{2}\\int_{-1}^1 t\\sin(k\\pi t)dt = -j\\int_0^1 t\\sin(k\\pi t)dt$. Integrating by parts, $\\int_0^1 t\\sin(k\\pi t)dt = -\\frac{\\cos k\\pi}{k\\pi} = \\frac{(-1)^{k+1}}{k\\pi}$. Hence $c_k = \\frac{j(-1)^k}{k\\pi}$. The signal is real and odd, so $c_k$ is purely imaginary and odd in $k$, consistent with (A)."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A square wave with period 1 ms equals 1 for $0 \\le t < 0.5$ ms and 0 for $0.5 \\le t < 1$ ms. It passes through an ideal low-pass filter with unit gain and cutoff 3.5 kHz. Find the average power of the output.",
+          "answer": "0.475 (range 0.47 to 0.48)",
+          "solution": "Fundamental 1 kHz; the filter passes DC, 1 kHz, 2 kHz and 3 kHz. For this wave $c_0 = 0.5$ and $|c_k| = \\left|\\frac{\\sin(k\\pi/2)}{k\\pi}\\right|$, so $|c_1| = 1/\\pi$, $c_2 = 0$, $|c_3| = 1/(3\\pi)$. Output power $= c_0^2 + 2(|c_1|^2 + |c_3|^2) = 0.25 + \\frac{2}{\\pi^2}\\left(1 + \\frac19\\right) = 0.25 + 0.2252 = 0.475$. The input power is 0.5, so the filter keeps 95% of it."
+        }
+      ]
+    },
+    {
+      "id": "ss4",
+      "title": "Continuous-time Fourier transform",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Continuous-time Signals: Fourier transform; LTI systems: frequency response, group delay, phase delay",
+      "subtopics": [
+        "Fourier transform and inverse (ω and f conventions)",
+        "Standard pairs: rect-sinc, e^{-at}u(t), e^{-a|t|}, Gaussian, δ, 1, cos, sgn, u(t)",
+        "Properties: shift, scaling, duality, modulation, differentiation, integration, convolution, multiplication",
+        "Conjugate symmetry; real-even signals have real-even transforms",
+        "X(0) = area of x(t), x(0) = (1/2π) area of X",
+        "Parseval's energy theorem and energy in a frequency band",
+        "Fourier transform of periodic signals (impulses at harmonics)",
+        "Frequency response H(jω): magnitude and phase",
+        "Distortionless transmission: constant magnitude, linear phase",
+        "Group delay and phase delay: definitions and computation from H(jω)",
+        "All-pass systems: unit magnitude but non-zero, frequency-dependent group delay",
+        "Ideal filters are non-causal; bandwidth definitions"
+      ],
+      "formulas": [
+        {
+          "name": "Fourier transform pair",
+          "tex": "X(j\\omega) = \\int_{-\\infty}^{\\infty}x(t)e^{-j\\omega t}dt,\\qquad x(t) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}X(j\\omega)e^{j\\omega t}d\\omega"
+        },
+        {
+          "name": "Exponential pairs",
+          "tex": "e^{-at}u(t) \\leftrightarrow \\frac{1}{a+j\\omega},\\qquad e^{-a|t|} \\leftrightarrow \\frac{2a}{a^2+\\omega^2}"
+        },
+        {
+          "name": "Rectangular pulse of width τ",
+          "tex": "\\mathrm{rect}(t/\\tau) \\leftrightarrow \\frac{2\\sin(\\omega\\tau/2)}{\\omega}"
+        },
+        {
+          "name": "Ideal low-pass pair",
+          "tex": "\\frac{\\sin Wt}{\\pi t} \\leftrightarrow \\begin{cases}1, & |\\omega|<W\\\\ 0, & |\\omega|>W\\end{cases}"
+        },
+        {
+          "name": "Time shift and modulation",
+          "tex": "x(t-t_0) \\leftrightarrow e^{-j\\omega t_0}X(j\\omega),\\qquad x(t)e^{j\\omega_0 t} \\leftrightarrow X(j(\\omega-\\omega_0))"
+        },
+        {
+          "name": "Time scaling",
+          "tex": "x(at) \\leftrightarrow \\frac{1}{|a|}X\\!\\left(\\frac{j\\omega}{a}\\right)"
+        },
+        {
+          "name": "Duality (ω convention)",
+          "tex": "X(jt) \\leftrightarrow 2\\pi\\,x(-\\omega)"
+        },
+        {
+          "name": "Parseval (ω convention)",
+          "tex": "\\int_{-\\infty}^{\\infty}|x(t)|^2dt = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}|X(j\\omega)|^2d\\omega"
+        },
+        {
+          "name": "Integration",
+          "tex": "\\int_{-\\infty}^{t}x(\\tau)d\\tau \\leftrightarrow \\frac{X(j\\omega)}{j\\omega} + \\pi X(0)\\delta(\\omega)"
+        },
+        {
+          "name": "Group delay (φ = unwrapped phase of H)",
+          "tex": "\\tau_g(\\omega) = -\\frac{d\\phi(\\omega)}{d\\omega}"
+        },
+        {
+          "name": "Phase delay",
+          "tex": "\\tau_p(\\omega) = -\\frac{\\phi(\\omega)}{\\omega}"
+        },
+        {
+          "name": "Distortionless system",
+          "tex": "H(j\\omega) = Ke^{-j\\omega t_d}\\ \\Rightarrow\\ \\tau_g = \\tau_p = t_d"
+        }
+      ],
+      "traps": [
+        "In the f (Hz) convention Parseval has no 1/2π and duality has no 2π; do not mix conventions inside one problem.",
+        "Group delay is the negative derivative of phase; phase delay is negative phase divided by ω. They are equal only for linear phase through the origin.",
+        "Use the continuous (unwrapped) phase when computing delays; 2π jumps from a principal-value plot are not real delay.",
+        "An all-pass filter keeps |X| unchanged but still changes the waveform shape when its group delay varies with frequency.",
+        "x(at) compresses time and expands frequency with a 1/|a| amplitude factor; forgetting the factor is common."
+      ],
+      "pyq": [
+        {
+          "label": "Fourier Transform",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/fourier-transform"
+        },
+        {
+          "label": "Transmission of Signal Through Continuous Time LTI Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/transmission-of-signal-through-continuous-time-lti-systems"
+        }
+      ],
+      "pyqTip": "Expect property-based questions (duality, scaling, Parseval, X(0) as area) and LTI output for a given input. Group delay and phase delay are named explicitly in the 2027 syllabus, so be ready to compute both from any H(jω), including all-pass and pure-delay factors.",
+      "read": "Oppenheim, Willsky & Nawab, Signals and Systems: ch. 4 'The Continuous-Time Fourier Transform' and ch. 6 'Time and Frequency Characterization of Signals and Systems' (group delay).",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "For $x(t) = e^{-3|t|}$, find $X(j\\omega)$ at $\\omega = 3$ rad/s.",
+          "answer": "0.333 (range 0.33 to 0.337)",
+          "solution": "$e^{-a|t|} \\leftrightarrow \\frac{2a}{a^2+\\omega^2}$ with $a = 3$: $X(j\\omega) = \\frac{6}{9+\\omega^2}$. At $\\omega = 3$: $X = 6/18 = 0.333$. Note $X(0) = 2/3$ equals the area under $x(t)$."
+        },
+        {
+          "level": 2,
+          "type": "MSQ",
+          "q": "An LTI system has $H(j\\omega) = \\frac{1 - j\\omega}{1 + j\\omega}\\,e^{-j2\\omega}$. Which statements are correct?",
+          "options": [
+            "(A) |H(jω)| = 1 for all ω",
+            "(B) The group delay at ω = 1 rad/s is 3 s",
+            "(C) The phase delay at ω = 1 rad/s is 3 s",
+            "(D) The group delay at ω = 0 is 4 s"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "$|1 - j\\omega| = |1 + j\\omega|$ and $|e^{-j2\\omega}| = 1$, so $|H| = 1$ for all $\\omega$: (A) true. Phase: $\\phi(\\omega) = -2\\tan^{-1}\\omega - 2\\omega$. Group delay $\\tau_g = -\\frac{d\\phi}{d\\omega} = \\frac{2}{1+\\omega^2} + 2$, so $\\tau_g(1) = 3$ s (B true) and $\\tau_g(0) = 4$ s (D true). Phase delay $\\tau_p(1) = -\\phi(1)/1 = 2\\cdot\\frac{\\pi}{4} + 2 = 3.571$ s, not 3 s: (C) false."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "$x(t) = e^{-2t}u(t)$ is applied to an ideal low-pass filter with unit gain and cutoff $\\omega_c$ rad/s. Find the smallest $\\omega_c$ for which the output energy is 90% of the input energy.",
+          "answer": "12.63 (range 12.5 to 12.75)",
+          "solution": "$|X(j\\omega)|^2 = \\frac{1}{4+\\omega^2}$ and the input energy is $\\int_0^\\infty e^{-4t}dt = 0.25$. Output energy by Parseval: $\\frac{1}{2\\pi}\\int_{-\\omega_c}^{\\omega_c}\\frac{d\\omega}{4+\\omega^2} = \\frac{1}{2\\pi}\\cdot\\frac{1}{2}\\left[\\tan^{-1}\\frac{\\omega}{2}\\right]_{-\\omega_c}^{\\omega_c} = \\frac{1}{2\\pi}\\tan^{-1}\\frac{\\omega_c}{2}$. Ratio to 0.25: $\\frac{2}{\\pi}\\tan^{-1}\\frac{\\omega_c}{2} = 0.9$, so $\\tan^{-1}\\frac{\\omega_c}{2} = 0.45\\pi$ and $\\omega_c = 2\\tan(81^\\circ) = 12.63$ rad/s."
+        }
+      ]
+    },
+    {
+      "id": "ss5",
+      "title": "Laplace transform and system analysis",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "LTI systems: causality, stability, poles and zeroes (Laplace transform analysis)",
+      "subtopics": [
+        "Bilateral and unilateral Laplace transforms",
+        "ROC: vertical strips, no poles inside",
+        "ROC of right-sided, left-sided, two-sided and finite-duration signals",
+        "Same X(s) with different ROCs gives different signals",
+        "Causality: ROC to the right of the rightmost pole (rational H)",
+        "Stability: ROC contains the jω axis",
+        "Causal and stable: all poles in the open left half-plane",
+        "Inverse transform by partial fractions: distinct, repeated, complex poles",
+        "Properties: time shift, s-shift, scaling, differentiation, integration, convolution",
+        "Initial and final value theorems with conditions",
+        "Solving differential equations with initial conditions (unilateral transform)",
+        "Geometric view of frequency response from poles and zeros; minimum-phase systems",
+        "X(jω) = X(s) on the jω axis when the ROC contains it"
+      ],
+      "formulas": [
+        {
+          "name": "Bilateral Laplace transform",
+          "tex": "X(s) = \\int_{-\\infty}^{\\infty}x(t)e^{-st}dt"
+        },
+        {
+          "name": "Right-sided exponential",
+          "tex": "e^{-at}u(t) \\leftrightarrow \\frac{1}{s+a},\\quad \\mathrm{Re}(s) > -a"
+        },
+        {
+          "name": "Left-sided exponential",
+          "tex": "-e^{-at}u(-t) \\leftrightarrow \\frac{1}{s+a},\\quad \\mathrm{Re}(s) < -a"
+        },
+        {
+          "name": "Repeated pole pair",
+          "tex": "t^n e^{-at}u(t) \\leftrightarrow \\frac{n!}{(s+a)^{n+1}}"
+        },
+        {
+          "name": "Differentiation (unilateral)",
+          "tex": "x' \\leftrightarrow sX(s) - x(0^-),\\qquad x'' \\leftrightarrow s^2X(s) - sx(0^-) - x'(0^-)"
+        },
+        {
+          "name": "Time shift and s-shift",
+          "tex": "x(t-t_0) \\leftrightarrow e^{-st_0}X(s),\\qquad e^{s_0t}x(t) \\leftrightarrow X(s-s_0)"
+        },
+        {
+          "name": "Initial value theorem",
+          "tex": "x(0^+) = \\lim_{s\\to\\infty}sX(s)"
+        },
+        {
+          "name": "Final value theorem (poles of sX(s) in open LHP)",
+          "tex": "x(\\infty) = \\lim_{s\\to 0}sX(s)"
+        },
+        {
+          "name": "Causality and stability (rational H)",
+          "tex": "\\text{causal: ROC } \\mathrm{Re}(s) > \\sigma_{max};\\quad \\text{stable: } j\\omega\\text{-axis} \\subset \\text{ROC}"
+        },
+        {
+          "name": "Double-pole coefficients",
+          "tex": "F = \\frac{A_2}{(s-p)^2} + \\frac{A_1}{s-p} + \\cdots,\\quad A_2 = (s-p)^2F\\big|_p,\\ A_1 = \\frac{d}{ds}\\left[(s-p)^2F\\right]_p"
+        }
+      ],
+      "traps": [
+        "A rational X(s) without its ROC does not define a unique signal.",
+        "The final value theorem gives a wrong number if sX(s) has poles on the jω axis or in the right half-plane.",
+        "A system with a right-half-plane pole can still be stable if it is non-causal (ROC to the left of that pole and containing the jω axis).",
+        "With the unilateral transform, initial conditions enter at 0-; do not drop the -s y(0-) - y'(0-) terms.",
+        "For a repeated pole, the lower-order coefficient needs a derivative; substituting directly gives the wrong value."
+      ],
+      "pyq": [
+        {
+          "label": "Continuous Time Signal Laplace Transform",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/continuous-time-signal-laplace-transform"
+        },
+        {
+          "label": "Transmission of Signal Through Continuous Time LTI Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/transmission-of-signal-through-continuous-time-lti-systems"
+        }
+      ],
+      "pyqTip": "Common: decide ROC, causality and stability from a pole-zero pattern; find h(t) or a response by partial fractions; apply initial or final value theorems.",
+      "read": "Oppenheim, Willsky & Nawab, Signals and Systems: ch. 9 'The Laplace Transform'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A causal LTI system has $H(s) = \\frac{10}{s^2 + 3s + 5}$. Find the final value of its unit step response.",
+          "answer": "2 (range 1.99 to 2.01)",
+          "solution": "Both poles of $s^2+3s+5$ have real part $-1.5$, so the FVT applies to $Y(s) = H(s)/s$. $y(\\infty) = \\lim_{s\\to 0} s\\cdot\\frac{H(s)}{s} = H(0) = 10/5 = 2$."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "An LTI system has $H(s) = \\frac{s+3}{(s+1)(s-2)}$ and is known to be BIBO stable. Then",
+          "options": [
+            "(A) ROC is Re(s) > 2 and the system is causal",
+            "(B) ROC is −1 < Re(s) < 2 and h(t) is two-sided (non-causal)",
+            "(C) ROC is Re(s) < −1 and the system is anti-causal",
+            "(D) No ROC makes this system stable"
+          ],
+          "answer": "(B)",
+          "solution": "Possible ROCs are $\\mathrm{Re}(s) < -1$, $-1 < \\mathrm{Re}(s) < 2$ and $\\mathrm{Re}(s) > 2$. Stability requires the ROC to include the $j\\omega$ axis ($\\mathrm{Re}(s) = 0$), which only the strip $-1 < \\mathrm{Re}(s) < 2$ does. A strip ROC means a two-sided impulse response: the pole at $-1$ gives a right-sided term and the pole at $2$ a left-sided term, so the system is non-causal."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A system obeys $y'' + 3y' + 2y = x(t)$ with $x(t) = u(t)$, $y(0^-) = 1$ and $y'(0^-) = 0$. Find $y(1)$.",
+          "answer": "0.800 (range 0.795 to 0.805)",
+          "solution": "Unilateral Laplace: $s^2Y - s\\,y(0^-) - y'(0^-) + 3[sY - y(0^-)] + 2Y = \\frac1s$, so $(s^2+3s+2)Y = \\frac1s + s + 3$ and $Y(s) = \\frac{1 + s^2 + 3s}{s(s+1)(s+2)}$. Residues of $\\frac{s^2+3s+1}{s(s+1)(s+2)}$: at $s=0$, $\\frac{1}{2}$; at $s=-1$, $\\frac{1-3+1}{(-1)(1)} = 1$; at $s=-2$, $\\frac{4-6+1}{(-2)(-1)} = -\\frac12$. So $Y = \\frac{1/2}{s} + \\frac{1}{s+1} - \\frac{1/2}{s+2}$. So $y(t) = \\frac12 + e^{-t} - \\frac12 e^{-2t}$. Check $y(0) = 1$, $y'(0) = 0$. At $t = 1$: $0.5 + 0.3679 - 0.0677 = 0.800$."
+        }
+      ]
+    },
+    {
+      "id": "ss6",
+      "title": "Sampling and reconstruction",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Continuous-time Signals: Nyquist sampling theorem, sampling and reconstruction",
+      "subtopics": [
+        "Impulse-train sampling and spectral replicas at multiples of fs",
+        "Nyquist rate (2 fmax) and Nyquist interval",
+        "Bandwidth of sums, products and powers of signals",
+        "Aliasing: apparent frequency of a sampled tone",
+        "Anti-aliasing filter before the sampler",
+        "Ideal reconstruction: low-pass cutoff between fm and fs - fm; sinc interpolation",
+        "Bandpass (under)sampling: allowed ranges of fs",
+        "Natural (gated) sampling vs flat-top sampling",
+        "Zero-order hold: sinc droop (aperture effect) and its equalization",
+        "Sampling a sinusoid at exactly twice its frequency",
+        "Oversampling and guard band"
+      ],
+      "formulas": [
+        {
+          "name": "Sampled spectrum",
+          "tex": "X_s(f) = f_s\\sum_{k=-\\infty}^{\\infty}X(f - kf_s)"
+        },
+        {
+          "name": "Nyquist criterion",
+          "tex": "f_s \\ge 2f_{max}"
+        },
+        {
+          "name": "Alias of a tone f0",
+          "tex": "f_a = |f_0 - kf_s|,\\ k \\text{ chosen so that } 0 \\le f_a \\le f_s/2"
+        },
+        {
+          "name": "Bandwidth of products and powers",
+          "tex": "\\mathrm{BW}(x_1x_2) = W_1 + W_2,\\qquad \\mathrm{BW}(x^n) = nW"
+        },
+        {
+          "name": "Reconstruction filter cutoff",
+          "tex": "f_m \\le f_c \\le f_s - f_m"
+        },
+        {
+          "name": "Bandpass sampling (band f_L to f_H, B = f_H - f_L)",
+          "tex": "\\frac{2f_H}{k} \\le f_s \\le \\frac{2f_L}{k-1},\\quad k = 1,2,\\ldots,\\left\\lfloor \\frac{f_H}{B}\\right\\rfloor"
+        },
+        {
+          "name": "Minimum bandpass rate when f_H/B is an integer",
+          "tex": "f_s = 2B"
+        },
+        {
+          "name": "Zero-order hold response",
+          "tex": "H_0(f) = T_s\\,\\mathrm{sinc}(fT_s)\\,e^{-j\\pi fT_s},\\quad \\mathrm{sinc}(x) = \\frac{\\sin\\pi x}{\\pi x}"
+        },
+        {
+          "name": "Ideal sinc interpolation",
+          "tex": "x(t) = \\sum_n x(nT_s)\\,\\mathrm{sinc}\\!\\left(\\frac{t - nT_s}{T_s}\\right)"
+        }
+      ],
+      "traps": [
+        "The Nyquist rate of x^2(t) or x(t)y(t) uses the doubled or summed bandwidth, not the original one.",
+        "Sampling a pure tone at exactly 2f can give all-zero samples; pure tones need fs strictly greater than 2f.",
+        "An aliased component lands inside the baseband, so the reconstruction filter cannot remove it.",
+        "For bandpass signals, fs ≥ 2B is not enough: only specific ranges work, so check the inequality for each k.",
+        "Flat-top sampling multiplies the spectrum by a sinc (aperture effect) even when there is no aliasing."
+      ],
+      "pyq": [
+        {
+          "label": "Sampling",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/sampling"
+        }
+      ],
+      "pyqTip": "Typical: Nyquist rate of a product or squared signal, the frequency heard after sampling and reconstruction, and allowed bandpass sampling rates.",
+      "read": "Oppenheim, Willsky & Nawab, Signals and Systems: ch. 7 'Sampling'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "Find the Nyquist rate (in Hz) of $x(t) = 3\\cos(200\\pi t) + \\sin(500\\pi t)\\cos(100\\pi t)$.",
+          "answer": "600 (range 599 to 601)",
+          "solution": "$\\sin(500\\pi t)\\cos(100\\pi t) = \\frac12[\\sin(600\\pi t) + \\sin(400\\pi t)]$, i.e. 300 Hz and 200 Hz components. Together with the 100 Hz term, the highest frequency is 300 Hz, so the Nyquist rate is $2\\times 300 = 600$ Hz."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "$x(t) = \\cos(2\\pi\\cdot 7000\\,t) + \\cos(2\\pi\\cdot 12000\\,t)$ is sampled at 10 kHz (no anti-aliasing filter) and reconstructed with an ideal low-pass filter of cutoff 5 kHz. The output contains",
+          "options": [
+            "(A) 7 kHz and 12 kHz",
+            "(B) 3 kHz and 2 kHz",
+            "(C) 3 kHz only",
+            "(D) 2 kHz only"
+          ],
+          "answer": "(B)",
+          "solution": "Each tone appears at $|f_0 - kf_s|$ folded into $[0, 5]$ kHz. 7 kHz: $|7 - 10| = 3$ kHz. 12 kHz: $|12 - 10| = 2$ kHz. Both aliases lie below the 5 kHz cutoff, so the output is a 3 kHz tone plus a 2 kHz tone."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "A real bandpass signal occupies 20 kHz to 25 kHz. It is sampled ideally and must be recoverable without aliasing (spectral replicas must not overlap). Which sampling rates work?",
+          "options": [
+            "(A) 10 kHz",
+            "(B) 12 kHz",
+            "(C) 13 kHz",
+            "(D) 22 kHz"
+          ],
+          "answer": "(A), (C)",
+          "solution": "$B = 5$ kHz and $f_H/B = 5$, so $k = 1,\\dots,5$ in $\\frac{2f_H}{k} \\le f_s \\le \\frac{2f_L}{k-1}$. $k=5$: $10 \\le f_s \\le 10$, so exactly 10 kHz. $k=4$: $12.5 \\le f_s \\le 13.33$ kHz. $k=3$: $16.67 \\le f_s \\le 20$ kHz. $k=2$: $25 \\le f_s \\le 40$ kHz. $k=1$: $f_s \\ge 50$ kHz. So 10 kHz (A) and 13 kHz (C) work; 12 kHz (B) and 22 kHz (D) fall in gaps where replicas overlap, even though both exceed $2B$."
+        }
+      ]
+    },
+    {
+      "id": "ss7",
+      "title": "Z-transform and discrete-time systems",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Discrete-time Signals: z-transform",
+      "subtopics": [
+        "Definition and ROC (rings, no poles inside)",
+        "Standard pairs: δ[n], a^n u[n], -a^n u[-n-1], n a^n u[n], cosine and sine",
+        "ROC of right-sided, left-sided, two-sided and finite-length sequences",
+        "Properties: linearity, shift, multiplication by a^n, multiplication by n, convolution, time reversal",
+        "Inverse z-transform: partial fractions in z^-1, long division",
+        "Initial and final value theorems",
+        "Transfer function from a difference equation",
+        "Causality: ROC outside the outermost pole (including ∞)",
+        "Stability: ROC includes the unit circle; causal and stable means all poles inside it",
+        "Unilateral z-transform for difference equations with initial conditions",
+        "Pole-zero plot to frequency response; inverse systems and minimum phase",
+        "Two-sided impulse responses of stable non-causal systems"
+      ],
+      "formulas": [
+        {
+          "name": "Z-transform",
+          "tex": "X(z) = \\sum_{n=-\\infty}^{\\infty}x[n]z^{-n}"
+        },
+        {
+          "name": "Right-sided exponential",
+          "tex": "a^n u[n] \\leftrightarrow \\frac{1}{1-az^{-1}},\\quad |z| > |a|"
+        },
+        {
+          "name": "Left-sided exponential",
+          "tex": "-a^n u[-n-1] \\leftrightarrow \\frac{1}{1-az^{-1}},\\quad |z| < |a|"
+        },
+        {
+          "name": "Multiplication by n",
+          "tex": "n a^n u[n] \\leftrightarrow \\frac{az^{-1}}{(1-az^{-1})^2},\\quad |z|>|a|"
+        },
+        {
+          "name": "Time shift (bilateral)",
+          "tex": "x[n-k] \\leftrightarrow z^{-k}X(z)"
+        },
+        {
+          "name": "Time shift (unilateral)",
+          "tex": "x[n-1] \\leftrightarrow z^{-1}X(z) + x[-1]"
+        },
+        {
+          "name": "Scaling in z",
+          "tex": "a^n x[n] \\leftrightarrow X(z/a)"
+        },
+        {
+          "name": "Initial value theorem (causal x)",
+          "tex": "x[0] = \\lim_{z\\to\\infty}X(z)"
+        },
+        {
+          "name": "Final value theorem (valid only if all poles of (1−z⁻¹)X(z) lie inside the unit circle)",
+          "tex": "x[\\infty] = \\lim_{z\\to 1}(1 - z^{-1})X(z)"
+        },
+        {
+          "name": "Transfer function of difference equation",
+          "tex": "y[n] + \\sum_{k=1}^{N}a_k y[n-k] = \\sum_{k=0}^{M}b_k x[n-k] \\Rightarrow H(z) = \\frac{\\sum b_k z^{-k}}{1 + \\sum a_k z^{-k}}"
+        },
+        {
+          "name": "Stability",
+          "tex": "\\text{unit circle } |z| = 1 \\subset \\text{ROC}"
+        }
+      ],
+      "traps": [
+        "a^n u[n] and -a^n u[-n-1] have the same X(z); only the ROC distinguishes them.",
+        "Do partial fractions in powers of z^-1 (or on X(z)/z); splitting X(z) in z directly can lose a δ[n] term.",
+        "y[n] - 0.5y[n-1] = x[n] has its pole at +0.5; sign slips here change stability conclusions.",
+        "A causal system with a pole on the unit circle is not BIBO stable.",
+        "A causal and stable inverse exists only if all zeros of H(z) are inside the unit circle (minimum phase)."
+      ],
+      "pyq": [
+        {
+          "label": "Discrete Time Signal Z Transform",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/discrete-time-signal-z-transform"
+        },
+        {
+          "label": "Transmission of Signal Through Discrete Time LTI Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/transmission-of-signal-through-discrete-time-lti-systems"
+        },
+        {
+          "label": "Discrete Time Linear Time Invariant Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/discrete-time-linear-time-invariant-systems"
+        }
+      ],
+      "pyqTip": "Expect ROC, causality and stability reasoning, inverse transforms of two-sided sequences, and responses of difference equations.",
+      "read": "Oppenheim, Willsky & Nawab, Signals and Systems: ch. 10 'The z-Transform'; Proakis & Manolakis, Digital Signal Processing: chapter on the z-transform and its application to LTI systems.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "The z-transform of $x[n] = (0.5)^n u[n] - 2^n u[-n-1]$ is",
+          "options": [
+            "(A) 1/(1 − 0.5z⁻¹) + 1/(1 − 2z⁻¹), ROC 0.5 < |z| < 2",
+            "(B) 1/(1 − 0.5z⁻¹) − 1/(1 − 2z⁻¹), ROC 0.5 < |z| < 2",
+            "(C) 1/(1 − 0.5z⁻¹) + 1/(1 − 2z⁻¹), ROC |z| > 2",
+            "(D) The z-transform does not exist"
+          ],
+          "answer": "(A)",
+          "solution": "$(0.5)^n u[n] \\leftrightarrow \\frac{1}{1-0.5z^{-1}}$ for $|z| > 0.5$. $-2^n u[-n-1] \\leftrightarrow \\frac{1}{1-2z^{-1}}$ for $|z| < 2$ (the minus sign is part of the standard left-sided pair). The ROC is the overlap $0.5 < |z| < 2$, which is non-empty, so the transform exists."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A causal system obeys $y[n] = 0.75\\,y[n-1] - 0.125\\,y[n-2] + x[n]$. Find its impulse response value $h[3]$.",
+          "answer": "0.234 (range 0.232 to 0.236)",
+          "solution": "$H(z) = \\frac{1}{1 - 0.75z^{-1} + 0.125z^{-2}} = \\frac{1}{(1-0.5z^{-1})(1-0.25z^{-1})} = \\frac{2}{1-0.5z^{-1}} - \\frac{1}{1-0.25z^{-1}}$. So $h[n] = [2(0.5)^n - (0.25)^n]u[n]$ and $h[3] = 0.25 - 0.015625 = 0.234$. Recursion check: $h[0]=1$, $h[1]=0.75$, $h[2]=0.4375$, $h[3]=0.75(0.4375)-0.125(0.75)=0.234$."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A stable LTI system has $H(z) = \\frac{1 - 2z^{-1}}{(1 - 0.5z^{-1})(1 + 1.5z^{-1})}$. Find $h[-1]$.",
+          "answer": "1.167 (range 1.15 to 1.18)",
+          "solution": "Poles at 0.5 and $-1.5$. Stability requires the unit circle in the ROC, so ROC is $0.5 < |z| < 1.5$: the pole at 0.5 gives a right-sided term and the pole at $-1.5$ a left-sided term. Partial fractions: $H = \\frac{A}{1-0.5z^{-1}} + \\frac{B}{1+1.5z^{-1}}$ with $A = \\frac{1-2(2)}{1+1.5(2)} = -0.75$ (at $z^{-1} = 2$) and $B = \\frac{1-2(-2/3)}{1-0.5(-2/3)} = 1.75$ (at $z^{-1} = -2/3$). So $h[n] = -0.75(0.5)^n u[n] - 1.75(-1.5)^n u[-n-1]$. At $n = -1$: $h[-1] = -1.75\\cdot(-1.5)^{-1} = 1.75\\cdot\\frac23 = 1.167$."
+        }
+      ]
+    },
+    {
+      "id": "ss8",
+      "title": "DTFT and DFT",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Discrete-time Signals: DTFT, DFT",
+      "subtopics": [
+        "DTFT definition; periodicity 2π; existence for absolutely summable sequences",
+        "DTFT pairs: δ[n], a^n u[n], rectangular pulse (Dirichlet kernel), ideal low-pass",
+        "DTFT properties: shift, modulation, conjugate symmetry, convolution, Parseval",
+        "Frequency response of a difference equation: H(z) on the unit circle",
+        "DFT as N samples of the DTFT; bin spacing 2π/N",
+        "IDFT and the twiddle factor W_N",
+        "DFT properties: circular shift, circular reversal, conjugate symmetry X[N-k] = X*[k]",
+        "Circular convolution and when it equals linear convolution",
+        "Parseval for the DFT; X[0] = sum of x[n]",
+        "Zero padding: denser spectral samples, not better resolution",
+        "Radix-2 FFT: decimation in time and in frequency, butterflies, bit reversal",
+        "Operation counts: direct N^2 versus (N/2)log2 N",
+        "Overlap-add and overlap-save (basic idea)"
+      ],
+      "formulas": [
+        {
+          "name": "DTFT pair",
+          "tex": "X(e^{j\\omega}) = \\sum_n x[n]e^{-j\\omega n},\\qquad x[n] = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}X(e^{j\\omega})e^{j\\omega n}d\\omega"
+        },
+        {
+          "name": "Exponential DTFT",
+          "tex": "a^n u[n] \\leftrightarrow \\frac{1}{1-ae^{-j\\omega}},\\quad |a|<1"
+        },
+        {
+          "name": "DFT",
+          "tex": "X[k] = \\sum_{n=0}^{N-1}x[n]W_N^{kn},\\qquad W_N = e^{-j2\\pi/N}"
+        },
+        {
+          "name": "IDFT",
+          "tex": "x[n] = \\frac{1}{N}\\sum_{k=0}^{N-1}X[k]W_N^{-kn}"
+        },
+        {
+          "name": "Real sequence symmetry",
+          "tex": "X[N-k] = X^{*}[k]"
+        },
+        {
+          "name": "Circular shift",
+          "tex": "x[(n-m)_N] \\leftrightarrow W_N^{km}X[k]"
+        },
+        {
+          "name": "Circular convolution",
+          "tex": "x_1[n] \\circledast_N x_2[n] = \\sum_{m=0}^{N-1}x_1[m]\\,x_2[(n-m)_N] \\leftrightarrow X_1[k]X_2[k]"
+        },
+        {
+          "name": "Linear via circular convolution (lengths L and M)",
+          "tex": "N \\ge L + M - 1"
+        },
+        {
+          "name": "Parseval (DFT)",
+          "tex": "\\sum_{n=0}^{N-1}|x[n]|^2 = \\frac{1}{N}\\sum_{k=0}^{N-1}|X[k]|^2"
+        },
+        {
+          "name": "Parseval (DTFT)",
+          "tex": "\\sum_n|x[n]|^2 = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}|X(e^{j\\omega})|^2d\\omega"
+        },
+        {
+          "name": "Radix-2 FFT counts",
+          "tex": "\\frac{N}{2}\\log_2N\\ \\text{complex multiplications},\\quad N\\log_2N\\ \\text{complex additions}"
+        },
+        {
+          "name": "Bin frequency",
+          "tex": "\\omega_k = \\frac{2\\pi k}{N},\\qquad f_k = \\frac{k f_s}{N}"
+        }
+      ],
+      "traps": [
+        "Circular convolution equals linear convolution only if N ≥ L + M - 1; otherwise the tail wraps around.",
+        "Zero padding interpolates the spectrum; it does not improve resolution of two close frequencies.",
+        "Parseval has a 1/N factor for the DFT and a 1/2π factor for the DTFT.",
+        "Indices are modulo N: for N = 8, x[(-3)_8] = x[5], not x[-3].",
+        "DFT bins above N/2 represent negative frequencies."
+      ],
+      "pyq": [
+        {
+          "label": "Discrete Fourier Transform and Fast Fourier Transform",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/discrete-fourier-transform-and-fast-fourier-transform"
+        },
+        {
+          "label": "Discrete Time Signal Fourier Series and Fourier Transform",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/discrete-time-signal-fourier-series-fourier-transform"
+        }
+      ],
+      "pyqTip": "Expect DFT values of short sequences, circular convolution, symmetry and Parseval shortcuts, and FFT operation counts. The discrete-time Fourier series is not named in the 2027 syllabus, so treat DTFS-only questions in the second list as low priority.",
+      "read": "Oppenheim, Willsky & Nawab, Signals and Systems: ch. 5 'The Discrete-Time Fourier Transform'; Proakis & Manolakis, Digital Signal Processing: chapters on the DFT and on FFT algorithms.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "Find $X[2]$, the $k = 2$ value of the 4-point DFT of $x[n] = \\{1, 2, 3, 4\\}$ ($n = 0$ to 3).",
+          "answer": "-2 (range -2.01 to -1.99)",
+          "solution": "$W_4^{2n} = e^{-j\\pi n} = (-1)^n$, so $X[2] = 1 - 2 + 3 - 4 = -2$. (For reference $X = \\{10, -2+2j, -2, -2-2j\\}$.)"
+        },
+        {
+          "level": 2,
+          "type": "MSQ",
+          "q": "Which statements about the DFT and FFT are correct?",
+          "options": [
+            "(A) If x[n] is real with N = 8 and X[3] = 2 + j, then X[5] = 2 − j",
+            "(B) A radix-2 FFT with N = 1024 needs 5120 complex multiplications",
+            "(C) Σ|x[n]|² = (1/N) Σ|X[k]|²",
+            "(D) To obtain the linear convolution of sequences of lengths 50 and 30 via DFTs, the DFT length must be at least 80"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "(A) For real $x$, $X[N-k] = X^*[k]$, so $X[5] = X^*[3] = 2 - j$: true. (B) $\\frac{N}{2}\\log_2N = 512\\times 10 = 5120$: true. (C) is Parseval for the DFT: true. (D) The linear convolution has length $50 + 30 - 1 = 79$, so $N \\ge 79$ is enough; 80 is not the minimum: false."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "$x[n] = \\{1, 2, 0, -1, 3, 1, 0, 2\\}$ for $n = 0,\\dots,7$, and $X[k]$ is its 8-point DFT. Let $y[n]$ be the 8-point IDFT of $Y[k] = X[k]^2$. Find $y[3]$.",
+          "answer": "10 (range 9.99 to 10.01)",
+          "solution": "$X[k]^2$ corresponds to 8-point circular self-convolution: $y[3] = \\sum_{m=0}^{7}x[m]\\,x[(3-m)_8]$. Pairs $(m, (3-m)_8)$: $(0,3)$: $1\\cdot(-1) = -1$; $(1,2)$: 0; $(2,1)$: 0; $(3,0)$: $-1$; $(4,7)$: $3\\cdot 2 = 6$; $(5,6)$: 0; $(6,5)$: 0; $(7,4)$: 6. Sum $= 10$. The linear convolution at $n=3$ is only $-2$; the extra 12 comes from wrap-around (aliasing of the length-15 linear result into 8 points)."
+        }
+      ]
+    },
+    {
+      "id": "ss9",
+      "title": "FIR and IIR filter design",
+      "priority": "medium",
+      "new2027": true,
+      "syllabus": "Discrete-time Signals: FIR and IIR filter design",
+      "subtopics": [
+        "FIR vs IIR: stability, linear phase and order needed for given specifications",
+        "Linear-phase condition h[n] = ±h[N-1-n]",
+        "Linear-phase types I-IV: length parity, symmetry, forced zeros at z = ±1, allowed filter kinds",
+        "Group delay of a linear-phase FIR filter: (N-1)/2 samples",
+        "Window method: shifted ideal impulse response times a window",
+        "Window trade-offs (rectangular, Hann, Hamming, Blackman): main-lobe width vs stopband attenuation",
+        "Gibbs ripple with the rectangular window",
+        "Frequency-sampling design (awareness)",
+        "Analog prototypes: Butterworth (maximally flat) and Chebyshev (equiripple) basics",
+        "Impulse invariance: pole mapping z = e^{sT}, aliasing, unsuitable for high-pass",
+        "Bilinear transform: mapping, frequency warping, prewarping of critical frequencies",
+        "Structures: direct form I and II, cascade, parallel, transposed; linear-phase FIR structure",
+        "Butterworth order from passband and stopband specifications"
+      ],
+      "formulas": [
+        {
+          "name": "Linear-phase FIR condition (length N)",
+          "tex": "h[n] = \\pm h[N-1-n]"
+        },
+        {
+          "name": "Group delay of linear-phase FIR",
+          "tex": "\\tau_g = \\frac{N-1}{2}\\ \\text{samples}"
+        },
+        {
+          "name": "Linear-phase types",
+          "tex": "\\begin{aligned}&\\text{I: sym, } N \\text{ odd (any)};\\ \\text{II: sym, } N \\text{ even } (H(e^{j\\pi})=0)\\\\ &\\text{III: antisym, } N \\text{ odd } (H=0 \\text{ at } \\omega=0,\\pi);\\ \\text{IV: antisym, } N \\text{ even } (H(e^{j0})=0)\\end{aligned}"
+        },
+        {
+          "name": "Windowed ideal low-pass",
+          "tex": "h[n] = \\frac{\\sin(\\omega_c(n-\\alpha))}{\\pi(n-\\alpha)}\\,w[n],\\qquad \\alpha = \\frac{N-1}{2}"
+        },
+        {
+          "name": "Impulse invariance (h[n] = T h_a(nT))",
+          "tex": "\\frac{1}{s+a} \\;\\to\\; \\frac{T}{1-e^{-aT}z^{-1}}"
+        },
+        {
+          "name": "Bilinear transform",
+          "tex": "s = \\frac{2}{T}\\,\\frac{1-z^{-1}}{1+z^{-1}}"
+        },
+        {
+          "name": "Frequency warping and prewarping",
+          "tex": "\\Omega = \\frac{2}{T}\\tan\\frac{\\omega}{2},\\qquad \\omega = 2\\tan^{-1}\\frac{\\Omega T}{2}"
+        },
+        {
+          "name": "Butterworth magnitude",
+          "tex": "|H(j\\Omega)|^2 = \\frac{1}{1 + (\\Omega/\\Omega_c)^{2N}}"
+        },
+        {
+          "name": "Second-order Butterworth low-pass",
+          "tex": "H(s) = \\frac{\\Omega_c^2}{s^2 + \\sqrt2\\,\\Omega_c s + \\Omega_c^2}"
+        },
+        {
+          "name": "Butterworth order (attenuations in dB)",
+          "tex": "N \\ge \\frac{\\log_{10}\\left[(10^{0.1A_s}-1)/(10^{0.1A_p}-1)\\right]}{2\\log_{10}(\\Omega_s/\\Omega_p)}"
+        },
+        {
+          "name": "Canonic direct form II delays",
+          "tex": "\\text{number of delays} = \\max(M, N)"
+        }
+      ],
+      "traps": [
+        "With the bilinear transform, prewarp the critical frequency using tan(ω/2); designing at Ω = ω/T misses the digital cutoff.",
+        "Impulse invariance aliases the analog response, so it is unsuitable for high-pass and band-stop filters; the bilinear transform has no aliasing but warps frequency.",
+        "A symmetric even-length (Type II) FIR always has H = 0 at ω = π, so it cannot be high-pass; antisymmetric types are zero at ω = 0.",
+        "Linear-phase FIR delay is (N-1)/2 where N is the number of taps (length), not the filter order.",
+        "With consistent prewarping, the value of T cancels out of the final bilinear-transform design."
+      ],
+      "pyq": [
+        {
+          "label": "Transmission of Signal Through Discrete Time LTI Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/transmission-of-signal-through-discrete-time-lti-systems"
+        },
+        {
+          "label": "Discrete Time Signal Z Transform",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/signals-and-systems/discrete-time-signal-z-transform"
+        }
+      ],
+      "pyqTip": "FIR and IIR filter design is newly explicit in the 2027 syllabus, so older papers offer few direct questions; the linked lists build the groundwork (pole-zero placement, frequency response, linear phase). Expect direct questions on linear-phase types, bilinear prewarping and impulse invariance, and practise from the problems here.",
+      "read": "Oppenheim & Schafer, Discrete-Time Signal Processing: chapters 'Filter Design Techniques' and 'Structures for Discrete-Time Systems'; Proakis & Manolakis, Digital Signal Processing: chapter 'Design of Digital Filters'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "An FIR filter has $h[n] = \\{1, 3, 3, 1\\}$ for $n = 0$ to 3. Which statement is correct?",
+          "options": [
+            "(A) Type I, group delay 2 samples",
+            "(B) Type II, group delay 1.5 samples, and H(e^{jπ}) = 0",
+            "(C) Type III, with zeros at ω = 0 and ω = π",
+            "(D) Type IV, with H(e^{j0}) = 0"
+          ],
+          "answer": "(B)",
+          "solution": "The response is symmetric, $h[n] = h[3-n]$, with even length $N = 4$, so it is Type II. Group delay $= (N-1)/2 = 1.5$ samples. At $\\omega = \\pi$, $H = 1 - 3 + 3 - 1 = 0$, as required for Type II (it cannot be a high-pass filter). $H(e^{j0}) = 8 \\ne 0$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "$H_a(s) = \\frac{1}{(s+1)(s+2)}$ is converted to a digital filter by impulse invariance with $h[n] = T\\,h_a(nT)$ and $T = 0.5$ s. Find the DC gain $H(z)|_{z=1}$ of the digital filter.",
+          "answer": "0.480 (range 0.476 to 0.484)",
+          "solution": "$h_a(t) = (e^{-t} - e^{-2t})u(t)$, so $H(z) = T\\left[\\frac{1}{1-e^{-T}z^{-1}} - \\frac{1}{1-e^{-2T}z^{-1}}\\right]$ with poles at $e^{-0.5} = 0.6065$ and $e^{-1} = 0.3679$. At $z = 1$: $0.5\\left[\\frac{1}{0.3935} - \\frac{1}{0.6321}\\right] = 0.5(2.5415 - 1.5820) = 0.480$. The analog DC gain is $H_a(0) = 0.5$; the small difference is caused by aliasing of the analog response, a known limitation of impulse invariance."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A second-order Butterworth digital low-pass filter with 3 dB cutoff $\\omega_c = 0.3\\pi$ rad/sample is designed by the bilinear transform with prewarping. Find the magnitude (radius) of its poles in the z-plane.",
+          "answer": "0.522 (range 0.51 to 0.53)",
+          "solution": "Take $T = 2$ (it cancels): $\\Omega_c = \\tan(0.15\\pi) = 0.5095$ and $s = \\frac{1-z^{-1}}{1+z^{-1}}$. Substituting into $s^2 + \\sqrt2\\Omega_c s + \\Omega_c^2$ and multiplying by $(1+z^{-1})^2$ gives the denominator $(1+\\sqrt2\\Omega_c+\\Omega_c^2) + (2\\Omega_c^2 - 2)z^{-1} + (1-\\sqrt2\\Omega_c+\\Omega_c^2)z^{-2} = 1.9802 - 1.4808z^{-1} + 0.5390z^{-2}$. Normalised: $1 - 0.7478z^{-1} + 0.2722z^{-2}$. The poles are complex conjugates, so $|p|^2 = a_2 = 0.2722$ and $|p| = 0.522$. Check: $|H(e^{j0.3\\pi})| = 0.707$, confirming the prewarped cutoff."
+        }
+      ]
+    }
+  ]
+}

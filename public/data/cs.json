@@ -1,0 +1,726 @@
+{
+  "id": "cs",
+  "name": "Control Systems",
+  "section": "Section 6: Control Systems",
+  "approach": "Begin with transfer functions, block diagrams and Mason's gain formula, then time response and steady-state error, which are the most frequently asked and easiest to score. Next do Routh, root locus and frequency response (Bode, Nyquist, margins) as one connected block on stability, then compensators/PID, and finish with state-variable analysis, which needs comfortable 2x2 matrix algebra. Most questions are formula-based numericals, so keep a formula sheet and practise speed.",
+  "chapters": [
+    {
+      "id": "cs1",
+      "title": "Transfer functions, block diagrams and signal flow graphs",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Basic control system components; Feedback principle; Transfer function; Block diagram representation; Signal flow graph.",
+      "subtopics": [
+        "Open-loop vs closed-loop systems; what feedback buys (reduced sensitivity, disturbance rejection) and costs (gain, possible instability)",
+        "Basic components at awareness level: potentiometer error detector, tachometer, servomotors, synchros",
+        "Transfer function: ratio of Laplace transforms with zero initial conditions; poles, zeros, order, type",
+        "Transfer functions of simple electrical and mechanical systems",
+        "Block diagram reduction rules: series, parallel, feedback, moving summing points and take-off points",
+        "Closed-loop transfer function for negative and positive feedback",
+        "Systems with multiple inputs (reference plus disturbance) via superposition",
+        "Signal flow graph terms: node, branch, forward path, loop, non-touching loops",
+        "Mason's gain formula and computing Delta and Delta_k",
+        "Converting block diagrams to SFGs and back",
+        "Sensitivity of closed-loop TF to plant and feedback parameters",
+        "Effect of feedback on disturbance and noise"
+      ],
+      "formulas": [
+        {
+          "name": "Closed-loop TF (negative feedback)",
+          "tex": "T(s) = \\frac{G(s)}{1+G(s)H(s)}"
+        },
+        {
+          "name": "Closed-loop TF (positive feedback)",
+          "tex": "T(s) = \\frac{G(s)}{1-G(s)H(s)}"
+        },
+        {
+          "name": "Mason's gain formula",
+          "tex": "T = \\frac{1}{\\Delta}\\sum_k P_k\\Delta_k"
+        },
+        {
+          "name": "Graph determinant",
+          "tex": "\\Delta = 1 - \\sum L_i + \\sum L_iL_j - \\sum L_iL_jL_k + \\cdots"
+        },
+        {
+          "name": "Delta_k",
+          "tex": "\\Delta_k = \\Delta \\text{ with all loops touching path } k \\text{ removed}"
+        },
+        {
+          "name": "Sensitivity of T to G",
+          "tex": "S_G^T = \\frac{\\partial T/T}{\\partial G/G} = \\frac{1}{1+GH}"
+        },
+        {
+          "name": "Sensitivity of T to H",
+          "tex": "S_H^T = \\frac{-GH}{1+GH}"
+        },
+        {
+          "name": "Output with disturbance D entering at plant input",
+          "tex": "C = \\frac{G_1G_2}{1+G_1G_2H}R + \\frac{G_2}{1+G_1G_2H}D"
+        }
+      ],
+      "traps": [
+        "A loop touches a forward path if they share even one node; check node by node before setting Delta_k.",
+        "Non-touching loop products appear only for loops that share no node at all.",
+        "When moving a take-off point or summing point across a block, compensate with the block or its inverse; check the direction.",
+        "Sensitivity to the feedback element H is nearly -1 for large loop gain: feedback cannot fix errors in the sensor.",
+        "Transfer functions assume zero initial conditions."
+      ],
+      "pyq": [
+        {
+          "label": "Basics of Control Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/control-systems/basic-of-control-systems"
+        },
+        {
+          "label": "Signal Flow Graph and Block Diagram",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/control-systems/signal-flow-graph-and-block-diagram"
+        }
+      ],
+      "pyqTip": "SFG/Mason's gain and block-diagram reduction appear regularly and are reliable marks; practise identifying all loops and non-touching pairs. From the basics PYQs, focus on feedback/sensitivity questions.",
+      "read": "I. J. Nagrath & M. Gopal, Control Systems Engineering - chapters 'Mathematical Models of Physical Systems' and 'Feedback Characteristics of Control Systems'; Ogata, Modern Control Engineering - chapter 'Mathematical Modeling of Control Systems'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A negative-feedback system has forward path $G(s) = \\dfrac{10}{s+2}$ and feedback $H(s) = 0.5$. The closed-loop transfer function is",
+          "options": [
+            "(A) $\\dfrac{10}{s+7}$",
+            "(B) $\\dfrac{10}{s+12}$",
+            "(C) $\\dfrac{5}{s+7}$",
+            "(D) $\\dfrac{10}{s-3}$"
+          ],
+          "answer": "(A)",
+          "solution": "$T = \\dfrac{G}{1+GH} = \\dfrac{10/(s+2)}{1 + 5/(s+2)} = \\dfrac{10}{s+2+5} = \\dfrac{10}{s+7}$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A unity-feedback system has $G(s) = \\dfrac{40}{(s+2)(s+5)}$. The sensitivity of the closed-loop transfer function to changes in $G$, evaluated at $\\omega = 0$ (DC), is ______.",
+          "answer": "0.2 (range 0.19 to 0.21)",
+          "solution": "$S_G^T = \\dfrac{1}{1 + G H}$. At DC, $G(0) = 40/(2\\times5) = 4$ and $H = 1$, so $S = 1/(1+4) = 0.2$. Meaning: a 10% change in the plant's DC gain changes the closed-loop DC gain by only about 2%."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A signal flow graph has nodes $R, x_2, x_3, x_4, C$ with branches: $R\\to x_2$: 1; $x_2\\to x_3$: $G_1 = 2$; $x_3\\to x_4$: $G_2 = 3$; $x_4\\to C$: $G_3 = 1$; $x_2\\to x_4$: $G_4 = 1$; $x_3\\to x_2$: $-H_1 = -0.5$; $C\\to x_4$: $-H_2 = -1$; $C\\to x_2$: $-H_3 = -0.25$. The value of $C/R$ is ______ (up to three decimal places).",
+          "answer": "1.217 (range 1.20 to 1.23)",
+          "solution": "Forward paths: $P_1 = G_1G_2G_3 = 6$ (via $x_2,x_3,x_4,C$) and $P_2 = G_4G_3 = 1$ (via $x_2,x_4,C$). Loops: $L_1 = -G_1H_1 = -1$ ($x_2x_3$); $L_2 = -G_3H_2 = -1$ ($x_4C$); $L_3 = -G_1G_2G_3H_3 = -1.5$ ($x_2x_3x_4C$); $L_4 = -G_4G_3H_3 = -0.25$ ($x_2x_4C$). Only $L_1$ and $L_2$ are non-touching. $\\Delta = 1 - (-1 -1 -1.5 -0.25) + (-1)(-1) = 1 + 3.75 + 1 = 5.75$. Every loop touches $P_1$, so $\\Delta_1 = 1$. $P_2$ passes through $x_2$, which $L_1$ also uses, so $L_1$ touches $P_2$ too and $\\Delta_2 = 1$ (the trap is to take $\\Delta_2 = 1 - L_1$). $C/R = (6 + 1)/5.75 = 28/23 = 1.217$, which matches a direct solution of the node equations."
+        }
+      ]
+    },
+    {
+      "id": "cs2",
+      "title": "Time response and steady-state error",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Transient and steady-state analysis of LTI systems.",
+      "subtopics": [
+        "Standard test inputs: impulse, step, ramp, parabola",
+        "First-order system: time constant, step and ramp response",
+        "Second-order system: natural frequency, damping ratio, pole locations in the s-plane",
+        "Underdamped, critically damped, overdamped and undamped responses",
+        "Time-domain specs: rise time, peak time, peak overshoot, settling time",
+        "Relating overshoot to damping ratio and settling time to the real part of the poles",
+        "Effect of an added zero or extra pole on the second-order response",
+        "Dominant poles and approximating a higher-order system",
+        "System type and static error constants Kp, Kv, Ka",
+        "Steady-state error for step, ramp and parabolic inputs; using superposition for combined inputs",
+        "Steady-state error for non-unity feedback and due to disturbances",
+        "Tachometer (rate) feedback and its effect on damping and ramp error",
+        "Final value theorem and when it can be applied (stable system only)"
+      ],
+      "formulas": [
+        {
+          "name": "Standard second-order closed loop",
+          "tex": "T(s) = \\frac{\\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2}"
+        },
+        {
+          "name": "Damped frequency",
+          "tex": "\\omega_d = \\omega_n\\sqrt{1-\\zeta^2}"
+        },
+        {
+          "name": "Peak overshoot",
+          "tex": "M_p = e^{-\\zeta\\pi/\\sqrt{1-\\zeta^2}}"
+        },
+        {
+          "name": "Peak time",
+          "tex": "t_p = \\frac{\\pi}{\\omega_d}"
+        },
+        {
+          "name": "Rise time (0 to 100%)",
+          "tex": "t_r = \\frac{\\pi - \\cos^{-1}\\zeta}{\\omega_d}"
+        },
+        {
+          "name": "Settling time (2% and 5% criteria)",
+          "tex": "t_s \\approx \\frac{4}{\\zeta\\omega_n}\\ (2\\%),\\qquad t_s\\approx\\frac{3}{\\zeta\\omega_n}\\ (5\\%)"
+        },
+        {
+          "name": "Static error constants (unity feedback)",
+          "tex": "K_p = \\lim_{s\\to0}G,\\quad K_v = \\lim_{s\\to0}sG,\\quad K_a=\\lim_{s\\to0}s^2G"
+        },
+        {
+          "name": "Steady-state errors (unit inputs)",
+          "tex": "e_{step}=\\frac{1}{1+K_p},\\quad e_{ramp}=\\frac{1}{K_v},\\quad e_{parab}=\\frac{1}{K_a}"
+        },
+        {
+          "name": "Final value theorem (actuating error E = R/(1+GH); equals R - C only for unity feedback)",
+          "tex": "e_{ss} = \\lim_{s\\to0} s\\,\\frac{R(s)}{1+G(s)H(s)}"
+        },
+        {
+          "name": "First-order step response",
+          "tex": "c(t) = 1 - e^{-t/\\tau},\\quad t_s(2\\%) \\approx 4\\tau"
+        }
+      ],
+      "traps": [
+        "Error constants come from the open-loop G(s)H(s) of a unity-feedback loop; do not use the closed-loop TF.",
+        "Check closed-loop stability before quoting a steady-state error; the final value theorem is invalid for unstable systems.",
+        "For an input like a + bt, add the step and ramp errors scaled by a and b.",
+        "Overshoot depends only on zeta; settling time depends on zeta*omega_n (the real part of the poles).",
+        "Rise time definitions differ (0-100% for underdamped, 10-90% for overdamped); use the one the question states."
+      ],
+      "pyq": [
+        {
+          "label": "Time Response Analysis",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/control-systems/time-response-analysis"
+        }
+      ],
+      "pyqTip": "Very frequently asked: second-order specs from a transfer function or response curve, and steady-state error with error constants. Memorise the formula set and practise working backwards from overshoot to zeta.",
+      "read": "I. J. Nagrath & M. Gopal, Control Systems Engineering - chapter 'Time Response Analysis, Design Specifications and Performance Indices'; Nise, Control Systems Engineering - chapters 'Time Response' and 'Steady-State Errors'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A unity-feedback system has $G(s) = \\dfrac{16}{s(s+4)}$. The percentage peak overshoot of its unit-step response is ______.",
+          "answer": "16.3 (range 16.0 to 16.6)",
+          "solution": "Closed loop: $\\dfrac{16}{s^2 + 4s + 16}$, so $\\omega_n = 4$ rad/s and $2\\zeta\\omega_n = 4 \\Rightarrow \\zeta = 0.5$. $M_p = e^{-\\zeta\\pi/\\sqrt{1-\\zeta^2}} = e^{-0.5\\pi/0.866} = e^{-1.814} = 0.163$, i.e. 16.3%."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A unity-feedback system has $G(s) = \\dfrac{10(s+2)}{s(s+1)(s+5)}$. For the input $r(t) = (2 + 3t)u(t)$, the steady-state error is ______.",
+          "answer": "0.75 (range 0.74 to 0.76)",
+          "solution": "First check stability: the characteristic equation is $s(s+1)(s+5) + 10(s+2) = s^3 + 6s^2 + 15s + 20 = 0$; Routh needs $6\\times15 > 20$, true, so it is stable. The system is type 1, so $K_p = \\infty$ and the step part gives zero error. $K_v = \\lim_{s\\to0} sG = \\dfrac{10\\times2}{1\\times5} = 4$. The ramp part $3t$ gives $e = 3/K_v = 0.75$. Total $e_{ss} = 0 + 0.75 = 0.75$."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A plant $G(s) = \\dfrac{20}{s(s+2)}$ has an inner tachometer feedback loop with transfer function $K_t s$ around it, and the whole is enclosed in an outer unity negative-feedback loop. $K_t$ is chosen to make the closed-loop damping ratio 0.7. The steady-state error to a unit-ramp input is then ______ (up to three decimal places).",
+          "answer": "0.313 (range 0.305 to 0.320)",
+          "solution": "Inner loop: $\\dfrac{G}{1 + GK_ts} = \\dfrac{20}{s(s+2) + 20K_ts} = \\dfrac{20}{s(s + 2 + 20K_t)}$. Outer unity loop gives the characteristic equation $s^2 + (2 + 20K_t)s + 20 = 0$, so $\\omega_n = \\sqrt{20} = 4.472$ rad/s. For $\\zeta = 0.7$: $2 + 20K_t = 2\\zeta\\omega_n = 6.261$, so $K_t = 0.213$. The effective open-loop TF is type 1 with $K_v = \\dfrac{20}{2+20K_t} = \\dfrac{20}{6.261} = 3.194$. Ramp error $= 1/K_v = 0.313$. Without the tachometer, $K_v = 10$ and $e = 0.1$ but $\\zeta = 0.224$: rate feedback buys damping at the cost of a larger ramp error."
+        }
+      ]
+    },
+    {
+      "id": "cs3",
+      "title": "Routh-Hurwitz stability",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Routh-Hurwitz stability criterion.",
+      "subtopics": [
+        "BIBO stability and pole locations; necessary condition (all coefficients present and of the same sign)",
+        "Building the Routh array",
+        "Number of sign changes in the first column = number of right-half-plane roots",
+        "Special case 1: zero in the first column (epsilon method)",
+        "Special case 2: entire row of zeros, auxiliary polynomial and its derivative",
+        "Roots symmetric about the origin: jw-axis roots from the auxiliary equation",
+        "Finding the range of gain K for stability",
+        "Marginal stability: K_max and the frequency of sustained oscillation",
+        "Relative stability: shifting the axis (s = z - a) to check roots left of s = -a",
+        "Stability of systems with two parameters (K and a) as a region",
+        "Hurwitz determinants (awareness)"
+      ],
+      "formulas": [
+        {
+          "name": "Routh array entry",
+          "tex": "b_1 = \\frac{a_1a_2 - a_0a_3}{a_1}"
+        },
+        {
+          "name": "Third-order stability condition for a_0s^3+a_1s^2+a_2s+a_3",
+          "tex": "a_i > 0,\\quad a_1a_2 > a_0a_3"
+        },
+        {
+          "name": "Oscillation frequency at marginal K (from the s^2 row)",
+          "tex": "A(s) = b s^2 + c = 0\\;\\Rightarrow\\;\\omega = \\sqrt{c/b}"
+        },
+        {
+          "name": "Row of zeros: replace by derivative of auxiliary polynomial",
+          "tex": "A(s)\\;\\to\\;\\frac{dA(s)}{ds}"
+        },
+        {
+          "name": "Relative stability shift",
+          "tex": "s = z - \\sigma_0"
+        },
+        {
+          "name": "Example: K/(s(s+a)(s+b)) unity feedback",
+          "tex": "0 < K < ab(a+b),\\quad \\omega_{osc} = \\sqrt{ab}"
+        }
+      ],
+      "traps": [
+        "A row of zeros means roots symmetric about the origin; the sign changes below that row count RHP roots, and jw roots come from the auxiliary polynomial.",
+        "Marginal stability needs simple jw-axis roots with all other roots in the LHP; any RHP root makes the system unstable.",
+        "A missing or negative coefficient already shows instability (or marginal stability); no need for the full array.",
+        "The range of K must satisfy all first-column conditions together, including the last row (often K > 0).",
+        "Use the closed-loop characteristic equation 1 + G(s)H(s) = 0, not the open-loop denominator."
+      ],
+      "pyq": [
+        {
+          "label": "Stability",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/control-systems/stability"
+        }
+      ],
+      "pyqTip": "Routh questions on K-range, oscillation frequency and counting RHP roots are common and fast. The Stability PYQ set also contains Nyquist questions, which belong to the frequency-response chapter.",
+      "read": "I. J. Nagrath & M. Gopal, Control Systems Engineering - chapter 'Concepts of Stability and Algebraic Criteria'; Nise, Control Systems Engineering - chapter 'Stability'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "The number of roots of $s^3 + 2s^2 + s + 4 = 0$ in the right half of the s-plane is",
+          "options": [
+            "(A) 0",
+            "(B) 1",
+            "(C) 2",
+            "(D) 3"
+          ],
+          "answer": "(C)",
+          "solution": "Routh array: $s^3$: 1, 1; $s^2$: 2, 4; $s^1$: $(2\\times1 - 1\\times4)/2 = -1$; $s^0$: 4. First column: $1, 2, -1, 4$, which has two sign changes, so two roots lie in the RHP. (Numerically the roots are $-2.31$ and $0.157 \\pm j1.305$.)"
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A unity-feedback system has $G(s) = \\dfrac{K}{s(s+2)(s+4)}$. When $K$ is set to the value that makes the system marginally stable, it oscillates at a frequency (in rad/s) of ______.",
+          "answer": "2.83 (range 2.80 to 2.86)",
+          "solution": "Characteristic equation: $s^3 + 6s^2 + 8s + K = 0$. Routh: $s^1$ row entry $= (48 - K)/6$, so stability needs $0 < K < 48$. At $K = 48$ the $s^1$ row vanishes and the auxiliary equation from the $s^2$ row is $6s^2 + 48 = 0 \\Rightarrow s = \\pm j\\sqrt8$. Oscillation frequency $= \\sqrt8 = 2.83$ rad/s."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "For the characteristic equation $s^5 + 3s^4 + 3s^3 + 9s^2 - 4s - 12 = 0$, which statements are TRUE?",
+          "options": [
+            "(A) Exactly one root lies in the right half of the s-plane",
+            "(B) The system is marginally stable",
+            "(C) Two roots lie on the imaginary axis at $s = \\pm j2$",
+            "(D) The auxiliary polynomial obtained from the Routh array is $3s^4 + 9s^2 - 12$"
+          ],
+          "answer": "(A), (C), (D)",
+          "solution": "Rows: $s^5$: 1, 3, $-4$; $s^4$: 3, 9, $-12$; $s^3$: $(9-9)/3 = 0$, $(-12+12)/3 = 0$, a full row of zeros. Auxiliary polynomial $A(s) = 3s^4 + 9s^2 - 12$, so (D) is true; $dA/ds = 12s^3 + 18s$ replaces the zero row. Continuing: $s^2$: 4.5, $-12$; $s^1$: 50; $s^0$: $-12$. First column $1, 3, 12, 4.5, 50, -12$ has one sign change, so one RHP root, (A) true. $A(s) = 3(s^2 - 1)(s^2 + 4) = 0$ gives $s = \\pm1, \\pm j2$, so (C) is true. Since there is a root at $s = +1$, the system is unstable, not marginally stable, so (B) is false. (Roots: $-3, -1, +1, \\pm j2$.)"
+        }
+      ]
+    },
+    {
+      "id": "cs4",
+      "title": "Root locus",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Root-locus plots.",
+      "subtopics": [
+        "Angle and magnitude conditions; the locus is where the angle condition holds",
+        "Number of branches, start points (open-loop poles) and end points (zeros, including infinity)",
+        "Real-axis segments: left of an odd number of real poles plus zeros",
+        "Asymptotes: number, angles and centroid",
+        "Breakaway and break-in points from dK/ds = 0",
+        "Angle of departure from complex poles and angle of arrival at complex zeros",
+        "Imaginary-axis crossing using Routh (K and frequency)",
+        "Finding K for a given damping ratio or pole location (magnitude condition)",
+        "Effect of adding a pole (pushes locus right, less stable) and adding a zero (pulls locus left, more stable)",
+        "Complementary root locus (K < 0) at awareness level",
+        "Root contours for varying a parameter other than gain (awareness)"
+      ],
+      "formulas": [
+        {
+          "name": "Angle condition",
+          "tex": "\\angle G(s)H(s) = \\pm(2q+1)180^\\circ"
+        },
+        {
+          "name": "Magnitude condition",
+          "tex": "|K\\,G(s)H(s)| = 1"
+        },
+        {
+          "name": "Number of asymptotes",
+          "tex": "n - m"
+        },
+        {
+          "name": "Asymptote angles",
+          "tex": "\\theta_q = \\frac{(2q+1)180^\\circ}{n-m},\\quad q = 0,1,\\ldots,n-m-1"
+        },
+        {
+          "name": "Centroid",
+          "tex": "\\sigma_A = \\frac{\\sum \\text{poles} - \\sum\\text{zeros}}{n-m}"
+        },
+        {
+          "name": "Breakaway / break-in points",
+          "tex": "\\frac{dK}{ds} = 0"
+        },
+        {
+          "name": "Angle of departure from complex pole",
+          "tex": "\\theta_d = 180^\\circ - \\sum\\angle(\\text{other poles}) + \\sum\\angle(\\text{zeros})"
+        },
+        {
+          "name": "Angle of arrival at complex zero",
+          "tex": "\\theta_a = 180^\\circ + \\sum\\angle(\\text{poles}) - \\sum\\angle(\\text{other zeros})"
+        }
+      ],
+      "traps": [
+        "Not every root of dK/ds = 0 is a breakaway point; keep only those that lie on a real-axis segment of the locus (with K > 0).",
+        "The centroid uses the sum of poles minus the sum of zeros, divided by n - m, with signs (poles at -2 contribute -2).",
+        "In departure angles, measure each angle from the other pole or zero TO the pole in question, counter-clockwise from the positive real axis.",
+        "With n - m = 2 and no RHP crossing, the locus may never reach the jw axis; do not assume instability at high gain.",
+        "Root locus is drawn for the characteristic equation 1 + KG(s)H(s) = 0; put the expression in that form first."
+      ],
+      "pyq": [
+        {
+          "label": "Root Locus Diagram",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/control-systems/root-locus-diagram"
+        }
+      ],
+      "pyqTip": "GATE asks about breakaway points, asymptotes/centroid, jw-axis crossing and identifying the correct root-locus sketch. Practise quick sketching from the rules rather than exact plotting.",
+      "read": "I. J. Nagrath & M. Gopal, Control Systems Engineering - chapter 'The Root Locus Technique'; Ogata, Modern Control Engineering - chapter 'Control Systems Analysis and Design by the Root-Locus Method'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "For $G(s)H(s) = \\dfrac{K}{s(s+2)(s+4)}$, the root-locus asymptotes meet the real axis at $s = $ ______.",
+          "answer": "-2 (exact)",
+          "solution": "$n = 3$ poles, $m = 0$ zeros. Centroid $= \\dfrac{(0 - 2 - 4) - 0}{3 - 0} = -2$. The three asymptotes are at $60^\\circ, 180^\\circ, 300^\\circ$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "For $G(s)H(s) = \\dfrac{K}{s(s+2)(s+4)}$, the breakaway point of the root locus is at $s = $ ______ (up to three decimal places).",
+          "answer": "-0.845 (range -0.85 to -0.84)",
+          "solution": "$K = -s(s+2)(s+4) = -(s^3 + 6s^2 + 8s)$. $dK/ds = -(3s^2 + 12s + 8) = 0 \\Rightarrow s = \\dfrac{-12 \\pm\\sqrt{144 - 96}}{6} = -0.845$ or $-3.155$. Real-axis locus segments are $(-2, 0)$ and $(-\\infty, -4)$; only $-0.845$ lies on the locus (at $-3.155$, $K$ would be negative). So the breakaway point is $s = -0.845$."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "For $G(s)H(s) = \\dfrac{K(s+1)}{s(s^2+4s+8)}$ with $K > 0$, which statements about the root locus are TRUE?",
+          "options": [
+            "(A) The angle of departure from the pole at $-2 + j2$ is about $71.6^\\circ$",
+            "(B) There are two asymptotes at $\\pm 90^\\circ$ meeting the real axis at $-1.5$",
+            "(C) The locus crosses the $j\\omega$ axis for some finite $K > 0$",
+            "(D) The real-axis segment between $-1$ and $0$ is part of the locus"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "Poles: $0, -2\\pm j2$; zero: $-1$. (A) At $p = -2+j2$: angle from zero $-1$ is $\\angle(-1 + j2) = 116.57^\\circ$; from pole 0, $\\angle(-2+j2) = 135^\\circ$; from pole $-2-j2$, $\\angle(j4) = 90^\\circ$. $\\theta_d = 180 + 116.57 - 135 - 90 = 71.57^\\circ$, true (a small-$K$ numerical root check agrees). (B) $n - m = 2$, angles $\\pm90^\\circ$, centroid $= \\dfrac{(0 - 2 - 2) - (-1)}{2} = -1.5$, true. (C) Characteristic equation: $s^3 + 4s^2 + (8+K)s + K = 0$. Routh needs $4(8+K) > K$, which holds for all $K > 0$, so the locus never crosses into the RHP: false. (D) A point between $-1$ and $0$ has one real pole-zero (the pole at 0) to its right, an odd count, so it is on the locus: true."
+        }
+      ]
+    },
+    {
+      "id": "cs5",
+      "title": "Frequency response: Bode, polar and Nyquist",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Frequency response; Nyquist stability criterion; Bode plots.",
+      "subtopics": [
+        "Frequency response of a TF: magnitude and phase of G(jw)",
+        "Second-order frequency-domain specs: resonant peak, resonant frequency, bandwidth",
+        "Bode magnitude asymptotes (20 dB/decade per pole/zero) and phase plots; corner frequencies",
+        "Finding the transfer function from a given asymptotic Bode plot",
+        "Gain crossover and phase crossover frequencies; gain margin and phase margin",
+        "Polar plots: start and end points by system type and order",
+        "Nyquist contour, indentation around poles on the jw axis",
+        "Nyquist criterion Z = N + P and its use for open-loop unstable systems",
+        "Relative stability from the Nyquist plot (GM, PM)",
+        "Minimum-phase vs non-minimum-phase systems; transport delay e^(-sT)",
+        "Constant M and N circles and the Nichols chart at a basic level",
+        "Relation between phase margin and damping ratio"
+      ],
+      "formulas": [
+        {
+          "name": "Gain margin (w_pc: phase = -180 deg)",
+          "tex": "GM = \\frac{1}{|G(j\\omega_{pc})H(j\\omega_{pc})|},\\quad GM_{dB} = -20\\log_{10}|GH(j\\omega_{pc})|"
+        },
+        {
+          "name": "Phase margin (w_gc: |GH| = 1)",
+          "tex": "PM = 180^\\circ + \\angle G(j\\omega_{gc})H(j\\omega_{gc})"
+        },
+        {
+          "name": "Nyquist criterion (N = clockwise encirclements of -1, P = open-loop RHP poles)",
+          "tex": "Z = N + P,\\quad \\text{stable iff } Z = 0"
+        },
+        {
+          "name": "Resonant peak and frequency",
+          "tex": "M_r = \\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}},\\quad \\omega_r = \\omega_n\\sqrt{1-2\\zeta^2}\\ (\\zeta < 0.707)"
+        },
+        {
+          "name": "Bandwidth of standard second-order system",
+          "tex": "\\omega_b = \\omega_n\\sqrt{1 - 2\\zeta^2 + \\sqrt{4\\zeta^4 - 4\\zeta^2 + 2}}"
+        },
+        {
+          "name": "PM vs damping (rule of thumb)",
+          "tex": "\\zeta \\approx \\frac{PM^\\circ}{100}\\quad(PM < 70^\\circ)"
+        },
+        {
+          "name": "Transport delay",
+          "tex": "|e^{-j\\omega T}| = 1,\\quad \\angle e^{-j\\omega T} = -\\omega T\\ \\text{rad}"
+        },
+        {
+          "name": "M circle (|T| = M) for unity feedback",
+          "tex": "\\text{centre}\\left(\\frac{-M^2}{M^2-1},0\\right),\\ \\text{radius}\\ \\left|\\frac{M}{M^2-1}\\right|"
+        },
+        {
+          "name": "N circle (tan of closed-loop phase = N)",
+          "tex": "\\text{centre}\\left(-\\tfrac12, \\tfrac{1}{2N}\\right),\\ \\text{radius}\\ \\sqrt{\\tfrac14 + \\tfrac{1}{4N^2}}"
+        }
+      ],
+      "traps": [
+        "For an open-loop unstable plant (P > 0), positive GM/PM do not guarantee stability; use the full Nyquist criterion.",
+        "Sign convention: in Z = N + P, N counts clockwise encirclements; counter-clockwise encirclements are negative.",
+        "On a Bode plot each pole at the origin gives a -20 dB/decade line passing through 0 dB at w = K (for K/s).",
+        "A transport delay changes only the phase, so it lowers PM and can destabilise without changing the magnitude plot.",
+        "A non-minimum-phase zero has the same magnitude plot as a left-half-plane zero but a very different phase."
+      ],
+      "pyq": [
+        {
+          "label": "Frequency Response Analysis",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/control-systems/frequency-response-analysis"
+        },
+        {
+          "label": "Stability",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/control-systems/stability"
+        }
+      ],
+      "pyqTip": "Gain/phase margin calculations, Bode plot reading and Nyquist encirclement questions are asked often. In the Stability PYQs, the Nyquist ones belong here; practise open-loop unstable cases with Z = N + P.",
+      "read": "I. J. Nagrath & M. Gopal, Control Systems Engineering - chapters 'Frequency Response' and 'Stability in Frequency Domain'; Ogata, Modern Control Engineering - chapter 'Control Systems Analysis and Design by the Frequency-Response Method'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "The open-loop transfer function of a unity-feedback system is $G(s) = \\dfrac{4}{(s+1)^3}$. Its gain margin in dB is ______.",
+          "answer": "6.02 (range 5.9 to 6.1)",
+          "solution": "Phase $= -3\\tan^{-1}\\omega = -180^\\circ$ when $\\tan^{-1}\\omega = 60^\\circ$, i.e. $\\omega_{pc} = \\sqrt3$. Then $|G| = 4/(1+3)^{3/2} = 4/8 = 0.5$. $GM = 1/0.5 = 2$, i.e. $20\\log_{10}2 = 6.02$ dB."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A unity-feedback system has $G(s) = \\dfrac{100}{s(s+10)}$. Its phase margin in degrees is ______.",
+          "answer": "51.8 (range 51.3 to 52.3)",
+          "solution": "Gain crossover: $\\dfrac{100}{\\omega\\sqrt{\\omega^2+100}} = 1 \\Rightarrow \\omega^4 + 100\\omega^2 - 10^4 = 0 \\Rightarrow \\omega^2 = \\dfrac{-100 + \\sqrt{10^4 + 4\\times10^4}}{2} = 61.80$, so $\\omega_{gc} = 7.86$ rad/s. Phase $= -90^\\circ - \\tan^{-1}(7.86/10) = -90^\\circ - 38.17^\\circ = -128.17^\\circ$. $PM = 180^\\circ - 128.17^\\circ = 51.8^\\circ$."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "A unity-feedback system has open-loop transfer function $G(s) = \\dfrac{K(s+1)}{s(s-1)}$, $K > 0$. Using the Nyquist plot (with the contour indented to the right of the pole at the origin), which statements are TRUE?",
+          "options": [
+            "(A) The number of open-loop poles in the right half-plane is $P = 1$",
+            "(B) For $\\omega > 0$, the polar plot crosses the negative real axis at $-K$, at $\\omega = 1$ rad/s",
+            "(C) For $K = 2$, the Nyquist plot encircles $-1$ once in the clockwise direction",
+            "(D) The closed-loop system is stable if and only if $K > 1$"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "(A) The pole at $s = +1$ is in the RHP; the one at the origin is excluded by the indentation, so $P = 1$: true. (B) $G(j\\omega) = \\dfrac{K(1+j\\omega)}{j\\omega(j\\omega-1)}$ simplifies to $\\text{Re} = \\dfrac{-2K}{\\omega^2+1}$, $\\text{Im} = \\dfrac{K(1-\\omega^2)}{\\omega(\\omega^2+1)}$. Im $= 0$ at $\\omega = 1$, where Re $= -K$: true. (C) Stability needs $Z = N + P = 0$, i.e. $N = -1$ (one counter-clockwise encirclement). For $K = 2$ the crossing at $-2$ lies left of $-1$, and the plot encircles $-1$ once counter-clockwise (numerical winding count confirms), so the closed loop is stable and (C), which says clockwise, is false. (D) The crossing passes $-1$ exactly when $K = 1$; the characteristic equation $s^2 + (K-1)s + K = 0$ confirms stability iff $K > 1$: true."
+        }
+      ]
+    },
+    {
+      "id": "cs6",
+      "title": "Compensators and PID controllers",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Compensators, PID controller.",
+      "subtopics": [
+        "Why compensate: improve transient response, steady-state accuracy, or both",
+        "Lead compensator: pole-zero location, phase lead, effect on bandwidth and PM",
+        "Maximum phase lead and the frequency at which it occurs",
+        "Lag compensator: improving steady-state error with little change to transient response",
+        "Lead-lag compensator: combined use",
+        "Realising lead/lag networks with RC circuits (and op-amps)",
+        "Designing a lead compensator in the frequency domain (choose phi_m, then a and T)",
+        "P control: gain vs steady-state error and stability trade-off",
+        "PI control: adds a pole at origin and a zero; raises type, may reduce relative stability",
+        "PD control: adds a zero; adds damping, improves transient response, amplifies noise",
+        "PID control and its transfer function; effect of each term",
+        "Ziegler-Nichols tuning at awareness level"
+      ],
+      "formulas": [
+        {
+          "name": "Lead compensator (a > 1)",
+          "tex": "G_c(s) = \\frac{1 + aTs}{1 + Ts}"
+        },
+        {
+          "name": "Maximum phase lead",
+          "tex": "\\sin\\phi_m = \\frac{a-1}{a+1}"
+        },
+        {
+          "name": "Frequency of maximum phase lead",
+          "tex": "\\omega_m = \\frac{1}{T\\sqrt a}"
+        },
+        {
+          "name": "a from desired phase lead",
+          "tex": "a = \\frac{1+\\sin\\phi_m}{1-\\sin\\phi_m}"
+        },
+        {
+          "name": "Lead compensator gains",
+          "tex": "|G_c(j\\omega_m)| = \\sqrt a\\ (10\\log_{10}a\\ \\text{dB}),\\quad |G_c(j\\infty)| = a"
+        },
+        {
+          "name": "Lag compensator (beta > 1)",
+          "tex": "G_c(s) = \\frac{1 + Ts}{1 + \\beta Ts}"
+        },
+        {
+          "name": "PID controller",
+          "tex": "G_c(s) = K_p + \\frac{K_i}{s} + K_d s"
+        },
+        {
+          "name": "PI controller zero",
+          "tex": "G_c(s) = \\frac{K_p\\left(s + K_i/K_p\\right)}{s}"
+        },
+        {
+          "name": "PD controller zero",
+          "tex": "G_c(s) = K_d\\left(s + K_p/K_d\\right)"
+        }
+      ],
+      "traps": [
+        "Lead adds phase near crossover and increases bandwidth; lag attenuates high frequencies and is used for steady-state accuracy, not speed.",
+        "The maximum phase lead occurs at the geometric mean of the zero and pole frequencies, not the arithmetic mean.",
+        "A lead network also raises gain at high frequencies, which shifts the gain crossover; account for that when designing.",
+        "PI improves steady-state error (raises type) but adds phase lag; PD improves damping but does not change the type.",
+        "Check the compensator form used in the question: (s + z)/(s + p) and (1 + aTs)/(1 + Ts) differ by a DC gain factor."
+      ],
+      "pyq": [
+        {
+          "label": "Compensators",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/control-systems/compensators"
+        }
+      ],
+      "pyqTip": "Typical questions: maximum phase lead and its frequency, identifying lead/lag from pole-zero positions or circuits, and the effect of P/PI/PD/PID on error and stability. These are formula-driven and quick to score.",
+      "read": "I. J. Nagrath & M. Gopal, Control Systems Engineering - chapter 'Introduction to Design' (lead, lag, lead-lag compensation); Ogata, Modern Control Engineering - chapter 'PID Controllers and Modified PID Controllers'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "The maximum phase lead (in degrees) provided by the compensator $G_c(s) = \\dfrac{1 + 0.4s}{1 + 0.1s}$ is ______.",
+          "answer": "36.87 (range 36.5 to 37.2)",
+          "solution": "Here $T = 0.1$ and $aT = 0.4$, so $a = 4$. $\\sin\\phi_m = \\dfrac{a-1}{a+1} = \\dfrac{3}{5} = 0.6$, giving $\\phi_m = 36.87^\\circ$. It occurs at $\\omega_m = \\dfrac{1}{T\\sqrt a} = \\dfrac{1}{0.1\\times2} = 5$ rad/s."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A PI controller is added in cascade with a type-1 plant in a unity-feedback loop. Which statement is correct?",
+          "options": [
+            "(A) The system becomes type 2, so the steady-state error to a ramp becomes zero, but relative stability tends to decrease",
+            "(B) The system type is unchanged, but overshoot always decreases",
+            "(C) The PI controller adds phase lead, so the phase margin always increases",
+            "(D) The PI controller adds a pole at $s = -K_i/K_p$ and a zero at the origin"
+          ],
+          "answer": "(A)",
+          "solution": "$G_c = K_p + K_i/s = K_p(s + K_i/K_p)/s$ adds a pole at the origin and a zero at $-K_i/K_p$, so (D) has them swapped. The extra integrator raises the type from 1 to 2, giving zero ramp error. The integrator also adds phase lag (not lead), so phase margin and relative stability tend to decrease; (B) and (C) are wrong."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A unity-feedback system has $G(s) = \\dfrac{10}{s(s+1)}$. A lead compensator $G_c(s) = \\dfrac{1 + 0.5s}{1 + 0.05s}$ is placed in cascade. The phase margin (in degrees) of the compensated system is ______.",
+          "answer": "65.4 (range 64.5 to 66.3)",
+          "solution": "Compensated loop: $L(j\\omega) = \\dfrac{10(1 + j0.5\\omega)}{j\\omega(1 + j\\omega)(1 + j0.05\\omega)}$. Solve $|L| = 1$ numerically: $\\omega_{gc} = 5.11$ rad/s (unique crossing). Phase $= -90^\\circ - \\tan^{-1}5.11 + \\tan^{-1}(2.55) - \\tan^{-1}(0.255) = -90 - 78.92 + 68.61 - 14.32 = -114.63^\\circ$. $PM = 180 - 114.63 = 65.4^\\circ$. For comparison, the uncompensated system has $\\omega_{gc} = 3.08$ rad/s and $PM = 180 - 90 - 72.04 = 18.0^\\circ$, so the lead network raises PM by about $47^\\circ$ and also increases the crossover frequency (faster response)."
+        }
+      ]
+    },
+    {
+      "id": "cs7",
+      "title": "State-variable analysis",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "State variable model and solution of state equation of LTI systems.",
+      "subtopics": [
+        "State, state variables, state vector; the model x' = Ax + Bu, y = Cx + Du",
+        "State model from a differential equation or TF: controllable canonical (phase-variable) form",
+        "Observable canonical and diagonal (Jordan) forms",
+        "Transfer function from a state model: C(sI - A)^(-1)B + D",
+        "Characteristic equation and eigenvalues of A as closed-loop poles",
+        "State transition matrix by Laplace inverse of (sI - A)^(-1)",
+        "Properties of the state transition matrix",
+        "Zero-input and zero-state solution of the state equation",
+        "Similarity transformations: invariance of eigenvalues and TF",
+        "Controllability: Kalman test with [B AB ... A^(n-1)B]",
+        "Observability: Kalman test with [C; CA; ...; CA^(n-1)]",
+        "Pole-zero cancellation in the TF vs loss of controllability or observability"
+      ],
+      "formulas": [
+        {
+          "name": "State model",
+          "tex": "\\dot{x} = Ax + Bu,\\quad y = Cx + Du"
+        },
+        {
+          "name": "Transfer function",
+          "tex": "G(s) = C(sI-A)^{-1}B + D"
+        },
+        {
+          "name": "State transition matrix",
+          "tex": "\\Phi(t) = e^{At} = \\mathcal{L}^{-1}\\{(sI-A)^{-1}\\}"
+        },
+        {
+          "name": "Solution of state equation",
+          "tex": "x(t) = \\Phi(t)x(0) + \\int_0^t \\Phi(t-\\tau)Bu(\\tau)\\,d\\tau"
+        },
+        {
+          "name": "STM properties",
+          "tex": "\\Phi(0) = I,\\quad \\Phi^{-1}(t) = \\Phi(-t),\\quad \\Phi(t_1+t_2) = \\Phi(t_1)\\Phi(t_2)"
+        },
+        {
+          "name": "Controllability matrix (full rank n required)",
+          "tex": "Q_c = [B\\ \\ AB\\ \\ A^2B\\ \\cdots\\ A^{n-1}B]"
+        },
+        {
+          "name": "Observability matrix (full rank n required)",
+          "tex": "Q_o = \\begin{bmatrix} C \\\\ CA \\\\ \\vdots \\\\ CA^{n-1}\\end{bmatrix}"
+        },
+        {
+          "name": "Characteristic equation",
+          "tex": "|sI - A| = 0"
+        },
+        {
+          "name": "2x2 inverse",
+          "tex": "\\begin{bmatrix} a & b\\\\ c & d\\end{bmatrix}^{-1} = \\frac{1}{ad-bc}\\begin{bmatrix} d & -b\\\\ -c & a\\end{bmatrix}"
+        }
+      ],
+      "traps": [
+        "The state model of a system is not unique, but its eigenvalues and transfer function are.",
+        "A pole-zero cancellation in C(sI - A)^(-1)B means the realisation is uncontrollable or unobservable (or both); check which with the rank tests.",
+        "e^(At) is not the matrix of element-wise exponentials of At; compute it via Laplace inverse or eigen-decomposition.",
+        "The zero-state response needs the convolution integral; do not just multiply Phi(t) by B u(t).",
+        "Order matters in matrix products: (sI - A)^(-1)B is n x 1, then pre-multiply by C."
+      ],
+      "pyq": [
+        {
+          "label": "State Space Analysis",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/control-systems/state-space-analysis"
+        }
+      ],
+      "pyqTip": "Common questions: TF from a state model, eigenvalues/stability, state transition matrix and response, and controllability/observability tests. These need careful 2x2 or 3x3 matrix work; practise speed with inverses.",
+      "read": "I. J. Nagrath & M. Gopal, Control Systems Engineering - chapter 'State Variable Analysis and Design'; Ogata, Modern Control Engineering - chapter 'Control Systems Analysis in State Space'.",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A system has $A = \\begin{bmatrix} 0 & 1\\\\ -2 & -3\\end{bmatrix}$, $B = \\begin{bmatrix}0\\\\1\\end{bmatrix}$, $C = \\begin{bmatrix}1 & 0\\end{bmatrix}$, $D = 0$. Its transfer function $Y(s)/U(s)$ is",
+          "options": [
+            "(A) $\\dfrac{1}{s^2+3s+2}$",
+            "(B) $\\dfrac{s}{s^2+3s+2}$",
+            "(C) $\\dfrac{1}{s^2-3s+2}$",
+            "(D) $\\dfrac{s+3}{s^2+3s+2}$"
+          ],
+          "answer": "(A)",
+          "solution": "$sI - A = \\begin{bmatrix} s & -1\\\\ 2 & s+3\\end{bmatrix}$, determinant $s^2 + 3s + 2$. $(sI-A)^{-1} = \\dfrac{1}{s^2+3s+2}\\begin{bmatrix} s+3 & 1\\\\ -2 & s\\end{bmatrix}$. Then $(sI-A)^{-1}B$ is the second column, $\\dfrac{1}{\\Delta}\\begin{bmatrix}1\\\\ s\\end{bmatrix}$, and $C$ picks the first entry: $G(s) = \\dfrac{1}{s^2+3s+2}$. This is the controllable canonical form of that TF."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "For $\\dot x = Ax$ with $A = \\begin{bmatrix} 0 & 1\\\\ -2 & -3\\end{bmatrix}$ and $x(0) = \\begin{bmatrix}1\\\\0\\end{bmatrix}$, the value of $x_1(t)$ at $t = 1$ s is ______ (up to three decimal places).",
+          "answer": "0.600 (range 0.595 to 0.605)",
+          "solution": "$\\Phi(s) = (sI - A)^{-1} = \\dfrac{1}{(s+1)(s+2)}\\begin{bmatrix} s+3 & 1\\\\ -2 & s\\end{bmatrix}$. $x_1(t) = \\phi_{11}(t)$ since $x(0) = [1, 0]^T$. $\\dfrac{s+3}{(s+1)(s+2)} = \\dfrac{2}{s+1} - \\dfrac{1}{s+2}$, so $\\phi_{11}(t) = 2e^{-t} - e^{-2t}$. At $t = 1$: $2(0.3679) - 0.1353 = 0.600$. Check: $\\phi_{11}(0) = 1$ as required by $\\Phi(0) = I$."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "A system has $A = \\begin{bmatrix} 0 & 1\\\\ -2 & -3\\end{bmatrix}$, $B = \\begin{bmatrix}0\\\\1\\end{bmatrix}$, $C = \\begin{bmatrix}c_1 & 1\\end{bmatrix}$, $D = 0$, where $c_1$ is a real constant. Which statements are TRUE?",
+          "options": [
+            "(A) The system is controllable for every value of $c_1$",
+            "(B) The system is unobservable when $c_1 = 2$",
+            "(C) The system is unobservable when $c_1 = 3$",
+            "(D) For $c_1 = 1$, the transfer function reduces to $\\dfrac{1}{s+2}$"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "Controllability: $AB = [1, -3]^T$, so $Q_c = \\begin{bmatrix} 0 & 1\\\\ 1 & -3\\end{bmatrix}$ with determinant $-1 \\ne 0$, independent of $c_1$: (A) true. Observability: $CA = [c_1\\cdot0 + 1\\cdot(-2),\\; c_1 - 3] = [-2,\\; c_1 - 3]$. $\\det Q_o = c_1(c_1 - 3) - (1)(-2) = c_1^2 - 3c_1 + 2 = (c_1 - 1)(c_1 - 2)$. So the system is unobservable for $c_1 = 1$ or $2$: (B) true, (C) false. TF: $C(sI-A)^{-1}B = \\dfrac{c_1 + s}{(s+1)(s+2)}$; for $c_1 = 1$ the factor $(s+1)$ cancels, giving $\\dfrac{1}{s+2}$: (D) true. The cancellation is the TF-level sign of the lost observability."
+        }
+      ]
+    }
+  ]
+}

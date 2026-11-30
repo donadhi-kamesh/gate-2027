@@ -1,0 +1,1018 @@
+{
+  "id": "cm",
+  "name": "Communications",
+  "section": "Section 7: Communications",
+  "approach": "Start with random processes and noise, because PSD, filtering and Q-function ideas reappear in every later chapter. Analog modulation (AM/FM power, bandwidth, superhet image frequency) and information theory (entropy, Huffman, capacity) are formula-driven and score easily. Then do PCM, digital modulation and detection together, and finish with the new 2027 topic of Hamming codes and CRC, which is pure practice.",
+  "chapters": [
+    {
+      "id": "cm1",
+      "title": "Random processes and noise",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Random Processes: Autocorrelation and power spectral density, properties of white noise, filtering of random signals through LTI systems.",
+      "subtopics": [
+        "Random variables refresher: mean, variance, E[g(X)], uniform and Gaussian pdfs",
+        "Random process as an ensemble; mean and autocorrelation functions",
+        "Strict-sense vs wide-sense stationarity (WSS) and how to test for WSS",
+        "Properties of R_X(τ): even, maximum at τ = 0, R_X(0) = average power",
+        "Random-phase sinusoid and its autocorrelation",
+        "Power spectral density and the Wiener–Khinchin theorem",
+        "Tests for a valid autocorrelation (even, R(0) max, non-negative PSD)",
+        "White noise: flat PSD N0/2, impulse autocorrelation, Gaussian white noise",
+        "WSS input through LTI system: output mean, PSD |H(f)|²S_X(f), output power",
+        "Band-limited noise through ideal LPF/BPF; noise power N0·B",
+        "Noise equivalent bandwidth (RC filter result 1/(4RC))",
+        "Cross-correlation and output of simple systems like X(t) − X(t − T)",
+        "Gaussian process through LTI system stays Gaussian"
+      ],
+      "formulas": [
+        {
+          "name": "Autocorrelation of a WSS process",
+          "tex": "R_X(\\tau)=E[X(t)\\,X(t+\\tau)]"
+        },
+        {
+          "name": "Wiener–Khinchin theorem",
+          "tex": "S_X(f)=\\int_{-\\infty}^{\\infty}R_X(\\tau)\\,e^{-j2\\pi f\\tau}\\,d\\tau"
+        },
+        {
+          "name": "Average power",
+          "tex": "P=E[X^2(t)]=R_X(0)=\\int_{-\\infty}^{\\infty}S_X(f)\\,df"
+        },
+        {
+          "name": "Random-phase sinusoid (Θ uniform on [0, 2π))",
+          "tex": "X(t)=A\\cos(2\\pi f_0t+\\Theta)\\;\\Rightarrow\\;R_X(\\tau)=\\frac{A^2}{2}\\cos(2\\pi f_0\\tau)"
+        },
+        {
+          "name": "Exponential autocorrelation pair",
+          "tex": "e^{-a|\\tau|}\\;\\longleftrightarrow\\;\\frac{2a}{a^2+4\\pi^2f^2}"
+        },
+        {
+          "name": "White noise (two-sided PSD N0/2)",
+          "tex": "S_n(f)=\\frac{N_0}{2},\\qquad R_n(\\tau)=\\frac{N_0}{2}\\,\\delta(\\tau)"
+        },
+        {
+          "name": "WSS input to LTI system: output PSD",
+          "tex": "S_Y(f)=|H(f)|^2\\,S_X(f)"
+        },
+        {
+          "name": "Output mean of LTI system",
+          "tex": "\\mu_Y=\\mu_X\\,H(0)"
+        },
+        {
+          "name": "White noise through ideal LPF of bandwidth B",
+          "tex": "P_n=\\frac{N_0}{2}\\cdot 2B=N_0B"
+        },
+        {
+          "name": "Noise equivalent bandwidth (lowpass)",
+          "tex": "B_N=\\frac{1}{|H(0)|^2}\\int_0^{\\infty}|H(f)|^2\\,df"
+        },
+        {
+          "name": "RC lowpass filter: NEB and output noise",
+          "tex": "B_N=\\frac{1}{4RC},\\qquad P_n=\\frac{N_0}{4RC}"
+        },
+        {
+          "name": "Variance from autocorrelation",
+          "tex": "\\sigma_X^2=R_X(0)-\\mu_X^2"
+        }
+      ],
+      "traps": [
+        "Mixing one-sided and two-sided PSD: with S_n(f) = N0/2 the noise power in bandwidth B is N0·B, not N0·B/2.",
+        "A function that is even with its peak at τ = 0 can still be an invalid autocorrelation if its Fourier transform goes negative (e.g. a rectangle).",
+        "The output PSD uses |H(f)|², not H(f); the phase of the filter does not matter.",
+        "R_X(0) is total power (including the DC part μ²); the variance is R_X(0) − μ².",
+        "A process like A cos ωt with random A is not WSS even if it looks periodic: its mean E[A] cos ωt depends on t, and even when E[A] = 0 its autocorrelation E[A²] cos ωt cos ω(t+τ) still does."
+      ],
+      "pyq": [
+        {
+          "label": "Random Signals and Noise",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/random-signals-and-noise"
+        }
+      ],
+      "pyqTip": "GATE likes short computations: output noise power of white noise through RC or ideal filters, checking WSS, and PSD/autocorrelation pairs. Practise the probability/random-variable questions in this list too, since they test the same refresher skills.",
+      "read": "Lathi & Ding — Modern Digital and Analog Communication Systems, chapters 'Fundamentals of Probability Theory' and 'Random Processes and Spectral Analysis'; Haykin — Communication Systems, chapter on random processes",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "Which one of the following can be the autocorrelation function $R_X(\\tau)$ of a real wide-sense stationary random process?",
+          "options": [
+            "(A) $e^{-2|\\tau|}$",
+            "(B) $e^{-2\\tau}u(\\tau)$",
+            "(C) $\\mathrm{rect}(\\tau/T)$",
+            "(D) $\\tau\\,e^{-|\\tau|}$"
+          ],
+          "answer": "(A)",
+          "solution": "A valid autocorrelation must be even in $\\tau$, have its maximum at $\\tau=0$, and have a non-negative Fourier transform (the PSD). (B) $e^{-2\\tau}u(\\tau)$ is not even. (D) $\\tau e^{-|\\tau|}$ is odd and is zero at $\\tau=0$. (C) the rectangle is even with its peak at 0, but its Fourier transform is $T\\,\\mathrm{sinc}(fT)$, which takes negative values, so it cannot be a PSD. (A) $e^{-2|\\tau|}$ transforms to $\\frac{4}{4+4\\pi^2f^2}\\ge 0$, so it is valid."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "White Gaussian noise with two-sided PSD $N_0/2 = 10^{-6}$ W/Hz is applied to an RC lowpass filter with $R = 1\\,\\text{k}\\Omega$ and $C = 1\\,\\mu\\text{F}$. The average output noise power (in mW) is ______.",
+          "answer": "0.5 (range 0.49 to 0.51)",
+          "solution": "$|H(f)|^2 = \\frac{1}{1+(2\\pi fRC)^2}$ with $RC = 10^{-3}$ s. Output power $= \\int_{-\\infty}^{\\infty}\\frac{N_0}{2}|H(f)|^2df = \\frac{N_0}{2}\\cdot\\frac{1}{2RC} = \\frac{N_0}{4RC}$. Here $N_0 = 2\\times10^{-6}$, so $P = \\frac{2\\times10^{-6}}{4\\times10^{-3}} = 5\\times10^{-4}$ W $= 0.5$ mW. Equivalently, the noise equivalent bandwidth is $1/(4RC) = 250$ Hz and $P = N_0 B_N = 2\\times10^{-6}\\times250$."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "$X(t)$ is a zero-mean WSS process with $R_X(\\tau) = 10\\,e^{-1000|\\tau|}$. It is passed through the system $Y(t) = X(t) - X(t-T)$ with $T = 0.5$ ms. Which of the following statements is/are correct?",
+          "options": [
+            "(A) $E[Y^2(t)] \\approx 7.87$",
+            "(B) $S_Y(0) = 0$",
+            "(C) $S_Y(f) = 0$ at $f = 1$ kHz",
+            "(D) $Y(t)$ is not wide-sense stationary"
+          ],
+          "answer": "(A), (B)",
+          "solution": "The system has $H(f) = 1 - e^{-j2\\pi fT}$, so $|H(f)|^2 = 4\\sin^2(\\pi fT)$ and $S_Y(f) = 4\\sin^2(\\pi fT)S_X(f)$. Directly, $E[Y^2] = 2R_X(0) - 2R_X(T) = 20(1 - e^{-0.5}) = 7.87$, so (A) is true. At $f = 0$, $\\sin 0 = 0$, so $S_Y(0) = 0$: (B) is true. At $f = 1$ kHz, $\\pi fT = \\pi/2$ and $\\sin^2 = 1$, so $S_Y$ is at a local maximum of the $|H|^2$ factor, not zero: (C) is false (zeros are at $f = k/T = 0, 2, 4, \\dots$ kHz). An LTI system driven by a WSS input gives a WSS output, so (D) is false."
+        }
+      ]
+    },
+    {
+      "id": "cm2",
+      "title": "Amplitude modulation",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Analog Communications: Amplitude modulation and demodulation, spectra of AM and FM.",
+      "subtopics": [
+        "DSB-FC (conventional AM) time-domain expression and spectrum",
+        "Modulation index from Amax/Amin; under-, full and over-modulation",
+        "Multi-tone modulation: effective index",
+        "Power in carrier and sidebands; power efficiency",
+        "Antenna current relation with modulation index",
+        "DSB-SC: generation (balanced/ring modulator) and spectrum",
+        "Coherent detection; effect of phase and frequency error of the local carrier",
+        "SSB: Hilbert transform/phase-shift method, filter method, bandwidth",
+        "VSB: vestigial filter condition and use in TV",
+        "Envelope detector: RC time constant limits, diagonal clipping",
+        "Square-law modulator and detector basics",
+        "Bandwidth of DSB, SSB and VSB"
+      ],
+      "formulas": [
+        {
+          "name": "Conventional AM (single tone)",
+          "tex": "s(t)=A_c\\left[1+\\mu\\cos(2\\pi f_mt)\\right]\\cos(2\\pi f_ct),\\quad \\mu=\\frac{A_m}{A_c}"
+        },
+        {
+          "name": "Modulation index from envelope",
+          "tex": "\\mu=\\frac{A_{max}-A_{min}}{A_{max}+A_{min}}"
+        },
+        {
+          "name": "Total AM power (single tone)",
+          "tex": "P_t=P_c\\left(1+\\frac{\\mu^2}{2}\\right),\\quad P_c=\\frac{A_c^2}{2R}"
+        },
+        {
+          "name": "Effective index for multi-tone AM",
+          "tex": "\\mu_t=\\sqrt{\\mu_1^2+\\mu_2^2+\\cdots}"
+        },
+        {
+          "name": "Power efficiency (single tone)",
+          "tex": "\\eta=\\frac{\\mu^2}{2+\\mu^2}\\quad(\\max 33.3\\%\\text{ at }\\mu=1)"
+        },
+        {
+          "name": "Antenna current",
+          "tex": "I_t=I_c\\sqrt{1+\\frac{\\mu^2}{2}}"
+        },
+        {
+          "name": "DSB-SC with local carrier phase error φ",
+          "tex": "y(t)\\propto m(t)\\cos\\phi"
+        },
+        {
+          "name": "SSB signal (minus sign = upper sideband)",
+          "tex": "s(t)=\\frac{A_c}{2}\\left[m(t)\\cos 2\\pi f_ct\\mp\\hat m(t)\\sin 2\\pi f_ct\\right]"
+        },
+        {
+          "name": "Bandwidths",
+          "tex": "B_{DSB}=2W,\\quad B_{SSB}=W,\\quad W<B_{VSB}<2W"
+        },
+        {
+          "name": "Envelope detector time constant",
+          "tex": "\\frac{1}{f_c}\\ll RC\\ll\\frac{1}{W}"
+        },
+        {
+          "name": "No diagonal clipping (single tone)",
+          "tex": "RC\\le\\frac{\\sqrt{1-\\mu^2}}{2\\pi f_m\\,\\mu}"
+        },
+        {
+          "name": "VSB filter condition",
+          "tex": "H(f+f_c)+H(f-f_c)=\\text{const},\\;|f|\\le W"
+        }
+      ],
+      "traps": [
+        "For multi-tone AM, add the squares of the individual indices; do not add the indices directly.",
+        "Efficiency uses sideband power over total power, not over carrier power.",
+        "Envelope detection works only for DSB-FC with μ ≤ 1; DSB-SC and SSB need coherent detection.",
+        "In DSB-SC a 90° phase error in the local carrier wipes out the output completely; in SSB it only causes phase distortion.",
+        "Antenna current scales with the square root of power, so a 10% current rise is a 21% power rise."
+      ],
+      "pyq": [
+        {
+          "label": "Analog Communication Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/analog-communication-systems"
+        }
+      ],
+      "pyqTip": "Expect power/efficiency and modulation-index calculations, spectra of AM and DSB-SC, and coherent-detection questions with phase or frequency error. Questions on output SNR or figure of merit of AM receivers come from older syllabi and are low priority.",
+      "read": "Lathi & Ding — Modern Digital and Analog Communication Systems, chapter 'Amplitude Modulations and Demodulations'; Haykin — Communication Systems, chapter on amplitude modulation",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "An AM transmitter radiates a carrier power of 100 W. It is amplitude modulated by a single tone with modulation index 0.5. The total radiated power (in W) is ______.",
+          "answer": "112.5 (range 112 to 113)",
+          "solution": "For single-tone AM, $P_t = P_c(1 + \\mu^2/2)$. With $P_c = 100$ W and $\\mu = 0.5$, $\\mu^2/2 = 0.125$. So $P_t = 100 \\times 1.125 = 112.5$ W, of which 12.5 W is in the two sidebands."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "An AM signal is $s(t) = [10 + 4\\cos(2\\pi\\cdot 1000t) + 3\\cos(2\\pi\\cdot 2000t)]\\cos(2\\pi f_ct)$ with $f_c \\gg 2$ kHz. Its power efficiency (sideband power / total power) is closest to",
+          "options": [
+            "(A) 11.1%",
+            "(B) 20.0%",
+            "(C) 33.3%",
+            "(D) 5.9%"
+          ],
+          "answer": "(A)",
+          "solution": "Write it as $10[1 + 0.4\\cos\\omega_1t + 0.3\\cos\\omega_2t]\\cos\\omega_ct$, so $\\mu_1 = 0.4$, $\\mu_2 = 0.3$. The effective index is $\\mu_t = \\sqrt{0.16 + 0.09} = 0.5$. Efficiency $= \\mu_t^2/(2 + \\mu_t^2) = 0.25/2.25 = 11.1\\%$. Option (B) comes from wrongly adding the indices ($\\mu = 0.7$ gives 19.7%, close to 20%)."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "The antenna current of an AM transmitter is 10 A when unmodulated. With a single tone, the current rises to 11 A. A second tone with modulation index 0.4 is now added along with the first. The new antenna current (in A) is ______.",
+          "answer": "11.36 (range 11.30 to 11.42)",
+          "solution": "From $I_t = I_c\\sqrt{1 + \\mu^2/2}$: $1.1^2 = 1 + \\mu_1^2/2$, so $\\mu_1^2 = 2(1.21 - 1) = 0.42$ ($\\mu_1 \\approx 0.648$). With two tones the effective index is $\\mu_t^2 = \\mu_1^2 + \\mu_2^2 = 0.42 + 0.16 = 0.58$. Then $I_t = 10\\sqrt{1 + 0.29} = 10\\sqrt{1.29} = 11.36$ A. Note $\\mu_t \\approx 0.76 < 1$, so there is no over-modulation."
+        }
+      ]
+    },
+    {
+      "id": "cm3",
+      "title": "Angle modulation",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Analog Communications: angle modulation and demodulation, spectra of AM and FM.",
+      "subtopics": [
+        "FM and PM expressions; instantaneous phase and frequency",
+        "Frequency deviation Δf and modulation index β for FM and PM",
+        "How Δf and β change with message amplitude and frequency in FM vs PM",
+        "Bessel-function spectrum of tone FM; carrier and sideband powers",
+        "Carrier nulls (J0(β) = 0) and power conservation",
+        "Carson's rule bandwidth",
+        "Narrowband FM vs wideband FM",
+        "Effect of frequency multipliers and mixers on fc and Δf",
+        "Indirect (Armstrong) and direct (VCO) FM generation",
+        "FM demodulation: differentiator + envelope detector, PLL, discriminators",
+        "Finding Δf and maximum frequency from a given angle expression"
+      ],
+      "formulas": [
+        {
+          "name": "FM signal",
+          "tex": "s(t)=A_c\\cos\\!\\left(2\\pi f_ct+2\\pi k_f\\int_{-\\infty}^{t}m(\\tau)\\,d\\tau\\right)"
+        },
+        {
+          "name": "PM signal",
+          "tex": "s(t)=A_c\\cos\\!\\left(2\\pi f_ct+k_p\\,m(t)\\right)"
+        },
+        {
+          "name": "Instantaneous frequency",
+          "tex": "f_i(t)=f_c+\\frac{1}{2\\pi}\\frac{d\\phi(t)}{dt}"
+        },
+        {
+          "name": "FM deviation and index (tone)",
+          "tex": "\\Delta f=k_fA_m,\\qquad\\beta=\\frac{\\Delta f}{f_m}"
+        },
+        {
+          "name": "PM deviation and index (tone)",
+          "tex": "\\beta=k_pA_m,\\qquad\\Delta f=k_pA_mf_m"
+        },
+        {
+          "name": "Carson's rule",
+          "tex": "B_T\\approx2(\\Delta f+f_m)=2(\\beta+1)f_m"
+        },
+        {
+          "name": "Tone FM spectrum",
+          "tex": "s(t)=A_c\\sum_{n=-\\infty}^{\\infty}J_n(\\beta)\\cos\\left[2\\pi(f_c+nf_m)t\\right]"
+        },
+        {
+          "name": "Power in angle-modulated wave (R = 1 Ω)",
+          "tex": "P=\\frac{A_c^2}{2}\\sum_nJ_n^2(\\beta)=\\frac{A_c^2}{2}"
+        },
+        {
+          "name": "Carrier nulls",
+          "tex": "J_0(\\beta)=0\\;\\text{ at }\\;\\beta\\approx2.405,\\;5.520,\\;8.654"
+        },
+        {
+          "name": "Frequency multiplier ×n / mixer",
+          "tex": "\\times n:\\;f_c\\to nf_c,\\;\\Delta f\\to n\\Delta f;\\qquad\\text{mixer: }f_c\\text{ shifts},\\;\\Delta f\\text{ unchanged}"
+        },
+        {
+          "name": "Narrowband FM (β ≪ 1)",
+          "tex": "s(t)\\approx A_c\\cos\\omega_ct-\\beta A_c\\sin\\omega_mt\\,\\sin\\omega_ct,\\quad B_T\\approx2f_m"
+        }
+      ],
+      "traps": [
+        "In FM, Δf depends only on message amplitude; in PM, Δf also grows with message frequency.",
+        "A frequency multiplier multiplies Δf and β, but a mixer leaves Δf unchanged — only fc moves.",
+        "Total power of an FM wave is A_c²/2 regardless of β; modulation only redistributes it among sidebands.",
+        "J_n(β) can be negative; power uses J_n², so the sign does not matter for power but does for amplitude.",
+        "Carson's rule uses the peak deviation and the highest message frequency, not the average."
+      ],
+      "pyq": [
+        {
+          "label": "Analog Communication Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/analog-communication-systems"
+        }
+      ],
+      "pyqTip": "Typical questions: find Δf, β or bandwidth from a given angle expression, effect of multipliers/mixers, Bessel-based carrier or sideband power, and FM vs PM behaviour when message frequency changes. Pre-emphasis/de-emphasis and FM noise-performance questions come from older syllabi and are low priority.",
+      "read": "Lathi & Ding — Modern Digital and Analog Communication Systems, chapter 'Angle Modulation and Demodulation'; Haykin — Communication Systems, chapter on angle modulation",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A commercial FM broadcast signal has peak frequency deviation 75 kHz and the highest audio frequency is 15 kHz. The transmission bandwidth (in kHz) by Carson's rule is ______.",
+          "answer": "180 (exact)",
+          "solution": "Carson's rule gives $B_T = 2(\\Delta f + f_m) = 2(75 + 15) = 180$ kHz. The corresponding deviation ratio is $\\beta = 75/15 = 5$, so this is wideband FM."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "The signal $s(t) = 10\\cos\\left(2\\pi\\times10^8t + 5\\sin(2\\pi\\times2000t)\\right)$ V is applied across a 1 Ω resistor. The power (in W) in the spectral component at the carrier frequency is ______. (Use $J_0(5) = -0.1776$.)",
+          "answer": "1.58 (range 1.50 to 1.65)",
+          "solution": "This is tone angle modulation with $\\beta = 5$ and $A_c = 10$. The carrier component has amplitude $A_cJ_0(\\beta) = 10 \\times (-0.1776) = -1.776$ V. Its power is $\\frac{(1.776)^2}{2} = 1.577$ W. The total power is $A_c^2/2 = 50$ W, so only about 3% stays at the carrier; the rest is spread over the sidebands."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "The message $m(t) = 2\\cos(2\\pi\\times4000t)$ V is applied (i) to an FM modulator with $k_f = 10$ kHz/V and (ii) to a PM modulator with $k_p = 2.5$ rad/V. Which of the following is/are correct (bandwidths by Carson's rule)?",
+          "options": [
+            "(A) Both modulated signals have modulation index 5",
+            "(B) If the message frequency is doubled (same amplitude), the FM bandwidth becomes 56 kHz",
+            "(C) If the message frequency is doubled (same amplitude), the PM bandwidth becomes 96 kHz",
+            "(D) If the original FM signal is passed through a ×3 frequency multiplier, its bandwidth becomes 144 kHz"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "FM: $\\Delta f = k_fA_m = 20$ kHz, $\\beta = 20/4 = 5$. PM: $\\beta = k_pA_m = 5$. So (A) is true. If $f_m$ becomes 8 kHz: FM keeps $\\Delta f = 20$ kHz, so $B_T = 2(20 + 8) = 56$ kHz, (B) true. PM keeps $\\beta = 5$, so $\\Delta f = 5\\times8 = 40$ kHz and $B_T = 2(40 + 8) = 96$ kHz, (C) true. A ×3 multiplier on the original FM wave gives $\\Delta f = 60$ kHz with $f_m = 4$ kHz, so $B_T = 2(60 + 4) = 128$ kHz, not 144 kHz: (D) is false (144 kHz would wrongly triple the whole original bandwidth of 48 kHz)."
+        }
+      ]
+    },
+    {
+      "id": "cm4",
+      "title": "Superheterodyne receivers",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Analog Communications: super heterodyne receivers.",
+      "subtopics": [
+        "Block diagram: RF amplifier, mixer, local oscillator, IF amplifier, detector, AGC",
+        "Why a fixed IF: selectivity and gain at one frequency",
+        "High-side vs low-side local oscillator",
+        "Image frequency and where it comes from",
+        "Image rejection ratio of tuned RF stages; cascading stages",
+        "Choice of IF: image rejection vs adjacent-channel selectivity",
+        "LO tracking and capacitance ratio of tuning capacitors",
+        "Double-conversion receivers (two IFs)",
+        "Standard AM broadcast IF (455 kHz) and FM IF (10.7 MHz)"
+      ],
+      "formulas": [
+        {
+          "name": "Local oscillator (high-side injection)",
+          "tex": "f_{LO}=f_s+f_{IF}"
+        },
+        {
+          "name": "Image frequency (high-side LO)",
+          "tex": "f_{si}=f_s+2f_{IF}"
+        },
+        {
+          "name": "Image frequency (low-side LO)",
+          "tex": "f_{si}=f_s-2f_{IF}"
+        },
+        {
+          "name": "Image rejection ratio of one tuned stage",
+          "tex": "\\alpha=\\sqrt{1+Q^2\\rho^2},\\quad\\rho=\\frac{f_{si}}{f_s}-\\frac{f_s}{f_{si}}"
+        },
+        {
+          "name": "Cascaded tuned stages",
+          "tex": "\\alpha_{total}=\\alpha_1\\,\\alpha_2\\cdots"
+        },
+        {
+          "name": "Tuning capacitance ratio",
+          "tex": "\\frac{C_{max}}{C_{min}}=\\left(\\frac{f_{max}}{f_{min}}\\right)^2"
+        },
+        {
+          "name": "Resonant frequency of tuned circuit",
+          "tex": "f=\\frac{1}{2\\pi\\sqrt{LC}}"
+        }
+      ],
+      "traps": [
+        "The image is 2·f_IF away from the wanted signal, not f_IF away.",
+        "Image rejection must happen before the mixer (RF stage); the IF filter cannot remove the image once it is converted.",
+        "With high-side LO, the LO tuning range ratio is smaller than the RF range ratio — compute each from its own frequency limits.",
+        "IRR in dB is 20 log10(α) since α is a voltage ratio; for two stages, multiply the α values (add dB)."
+      ],
+      "pyq": [
+        {
+          "label": "Analog Communication Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/analog-communication-systems"
+        }
+      ],
+      "pyqTip": "GATE asks image-frequency, LO-frequency and tuning-ratio calculations, sometimes in a few lines inside an analog-communication question. Learn the high-side LO case cold and check the IRR formula once.",
+      "read": "Kennedy & Davis — Electronic Communication Systems, chapter on receivers; Lathi & Ding — Modern Digital and Analog Communication Systems, section on superheterodyne receiver",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A superheterodyne AM receiver with IF 455 kHz and high-side local oscillator is tuned to 1000 kHz. The image frequency (in kHz) is ______.",
+          "answer": "1910 (exact)",
+          "solution": "With high-side injection, $f_{LO} = f_s + f_{IF} = 1455$ kHz. A signal at $f_{LO} + f_{IF} = 1910$ kHz also mixes down to 455 kHz. So the image is $f_s + 2f_{IF} = 1000 + 910 = 1910$ kHz."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A broadcast receiver covers 540–1650 kHz with IF = 455 kHz and the LO above the signal. Both the RF and LO sections use variable capacitors with fixed inductors. The ratio $C_{max}/C_{min}$ required for the LO capacitor is closest to",
+          "options": [
+            "(A) 4.48",
+            "(B) 9.34",
+            "(C) 2.12",
+            "(D) 3.06"
+          ],
+          "answer": "(A)",
+          "solution": "The LO must tune from $540 + 455 = 995$ kHz to $1650 + 455 = 2105$ kHz. Since $f \\propto 1/\\sqrt{C}$, $C_{max}/C_{min} = (2105/995)^2 = 4.48$. Option (B), 9.34, is $(1650/540)^2$, the RF-section ratio. This difference is why LO tracking (padder capacitor) is needed."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A receiver is tuned to 25 MHz and uses an IF of 2 MHz with the local oscillator above the signal frequency. It has a single tuned RF stage before the mixer. The minimum loaded Q of this stage needed for an image rejection of 40 dB is ______.",
+          "answer": "335.6 (range 333 to 338)",
+          "solution": "Image frequency $f_{si} = 25 + 2\\times2 = 29$ MHz. $\\rho = \\frac{29}{25} - \\frac{25}{29} = 1.16 - 0.8621 = 0.2979$. 40 dB means $\\alpha = 100$. From $\\alpha = \\sqrt{1 + Q^2\\rho^2}$: $Q = \\frac{\\sqrt{\\alpha^2 - 1}}{\\rho} = \\frac{99.995}{0.2979} = 335.6$. Such a high Q is impractical, which is why high-frequency receivers use a higher first IF or double conversion."
+        }
+      ]
+    },
+    {
+      "id": "cm5",
+      "title": "Information theory",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Information Theory: Entropy, source coding, mutual information and channel capacity theorem.",
+      "subtopics": [
+        "Self-information of a symbol and units (bits)",
+        "Entropy of a discrete source; maximum entropy for equiprobable symbols",
+        "Binary entropy function H_b(p)",
+        "Information rate R = r·H",
+        "Source coding: average length, efficiency, redundancy, Kraft inequality",
+        "Huffman coding (binary) step by step",
+        "Shannon–Fano coding",
+        "Joint and conditional entropy; chain rule",
+        "Mutual information I(X;Y) from channel transition matrix",
+        "Binary symmetric channel and its capacity",
+        "Cascaded BSCs",
+        "Shannon–Hartley capacity of AWGN channel; infinite-bandwidth limit"
+      ],
+      "formulas": [
+        {
+          "name": "Self-information",
+          "tex": "I(x_i)=\\log_2\\frac{1}{p_i}\\ \\text{bits}"
+        },
+        {
+          "name": "Entropy",
+          "tex": "H(X)=-\\sum_ip_i\\log_2p_i,\\qquad0\\le H\\le\\log_2M"
+        },
+        {
+          "name": "Binary entropy",
+          "tex": "H_b(p)=-p\\log_2p-(1-p)\\log_2(1-p)"
+        },
+        {
+          "name": "Information rate",
+          "tex": "R=r\\,H\\ \\text{bits/s}\\quad(r=\\text{symbols/s})"
+        },
+        {
+          "name": "Average code length and efficiency",
+          "tex": "\\bar L=\\sum_ip_il_i,\\qquad\\eta=\\frac{H}{\\bar L}"
+        },
+        {
+          "name": "Kraft inequality (binary)",
+          "tex": "\\sum_i2^{-l_i}\\le1"
+        },
+        {
+          "name": "Mutual information",
+          "tex": "I(X;Y)=H(Y)-H(Y|X)=H(X)-H(X|Y)"
+        },
+        {
+          "name": "BSC capacity (crossover p)",
+          "tex": "C=1-H_b(p)\\ \\text{bits/use}"
+        },
+        {
+          "name": "Shannon–Hartley theorem",
+          "tex": "C=B\\log_2\\!\\left(1+\\frac{S}{N}\\right),\\quad N=N_0B"
+        },
+        {
+          "name": "Infinite-bandwidth limit",
+          "tex": "C_\\infty=\\frac{S}{N_0}\\log_2e\\approx1.44\\,\\frac{S}{N_0}"
+        },
+        {
+          "name": "Two cascaded BSCs",
+          "tex": "p_{eq}=2p(1-p)"
+        }
+      ],
+      "traps": [
+        "Use log base 2 for bits; using ln gives nats and a wrong numeric answer.",
+        "Mutual information depends on the input distribution; capacity is its maximum (uniform input for a BSC).",
+        "In Shannon–Hartley, S/N is a linear ratio — convert from dB first.",
+        "All Huffman codes for the same source have the same average length even if tie-breaking gives different codewords.",
+        "Increasing bandwidth does not increase capacity without limit; it saturates at 1.44 S/N0."
+      ],
+      "pyq": [
+        {
+          "label": "Fundamentals of Information Theory",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/fundamentals-of-information-theory"
+        }
+      ],
+      "pyqTip": "GATE regularly asks entropy, Huffman average length, mutual information of a given channel, BSC capacity and Shannon–Hartley numericals. These are quick marks once you practise the log arithmetic.",
+      "read": "Lathi & Ding — Modern Digital and Analog Communication Systems, chapter 'Introduction to Information Theory'; Cover & Thomas — Elements of Information Theory (entropy and channel capacity chapters) for extra depth",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A source emits four symbols with probabilities $\\frac12, \\frac14, \\frac18, \\frac18$ at a rate of 1000 symbols/s. The information rate of the source is",
+          "options": [
+            "(A) 1500 bits/s",
+            "(B) 1750 bits/s",
+            "(C) 2000 bits/s",
+            "(D) 1875 bits/s"
+          ],
+          "answer": "(B)",
+          "solution": "$H = \\frac12(1) + \\frac14(2) + \\frac18(3) + \\frac18(3) = 0.5 + 0.5 + 0.375 + 0.375 = 1.75$ bits/symbol. Information rate $R = rH = 1000\\times1.75 = 1750$ bits/s. Option (C), 2000 bits/s, is what you get if you assume equiprobable symbols ($\\log_24 = 2$)."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A discrete memoryless source has five symbols with probabilities 0.4, 0.2, 0.2, 0.1 and 0.1. A binary Huffman code is designed for it. The coding efficiency (in %) is ______.",
+          "answer": "96.45 (range 96.0 to 96.9)",
+          "solution": "Huffman merges: 0.1 + 0.1 = 0.2; then 0.2 + 0.2 = 0.4; then 0.2 + 0.4 = 0.6; then 0.4 + 0.6 = 1. The average length equals the sum of all merged probabilities: $0.2 + 0.4 + 0.6 + 1.0 = 2.2$ bits/symbol. Entropy $H = -[0.4\\log_20.4 + 2(0.2\\log_20.2) + 2(0.1\\log_20.1)] = 0.5288 + 0.9288 + 0.6644 = 2.1219$ bits. Efficiency $= 2.1219/2.2 = 96.45\\%$."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "A binary symmetric channel has crossover probability 0.1. The input is $P(X=0) = 0.6$, $P(X=1) = 0.4$. Which of the following statements is/are correct?",
+          "options": [
+            "(A) The channel capacity is about 0.531 bits per channel use",
+            "(B) The mutual information $I(X;Y)$ for this input is about 0.512 bits",
+            "(C) $P(Y=1) = 0.4$",
+            "(D) Separately: an AWGN channel of bandwidth 4 kHz with linear SNR of 15 has capacity 16 kbps"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "$H_b(0.1) = 0.469$ bits, so $C = 1 - 0.469 = 0.531$ bits/use: (A) true. $P(Y=0) = 0.6(0.9) + 0.4(0.1) = 0.58$, so $P(Y=1) = 0.42$, not 0.4: (C) false. $I(X;Y) = H(Y) - H(Y|X) = H_b(0.58) - H_b(0.1) = 0.9815 - 0.4690 = 0.512$ bits: (B) true (below capacity because the input is not uniform). Shannon–Hartley: $C = 4000\\log_2(1 + 15) = 4000\\times4 = 16$ kbps: (D) true."
+        }
+      ]
+    },
+    {
+      "id": "cm6",
+      "title": "PCM and DPCM",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Digital Communications: PCM, DPCM.",
+      "subtopics": [
+        "Sampling rate selection (Nyquist rate, guard band)",
+        "Uniform quantizer: levels, step size, mid-rise vs mid-tread",
+        "Quantization noise power Δ²/12",
+        "SQNR for a full-scale sinusoid: 6.02n + 1.76 dB",
+        "SQNR for a uniformly distributed signal: 6.02n dB",
+        "Each extra bit adds about 6 dB",
+        "Bit rate and minimum transmission bandwidth (sinc and raised-cosine pulses)",
+        "Non-uniform quantization and μ-law / A-law companding",
+        "DPCM: prediction, prediction error, SNR gain over PCM",
+        "Delta modulation: step size, bit rate = fs",
+        "Slope overload condition and granular noise trade-off",
+        "Adaptive delta modulation idea"
+      ],
+      "formulas": [
+        {
+          "name": "Nyquist sampling",
+          "tex": "f_s\\ge2W"
+        },
+        {
+          "name": "Step size of n-bit uniform quantizer",
+          "tex": "\\Delta=\\frac{V_{max}-V_{min}}{L},\\quad L=2^n"
+        },
+        {
+          "name": "Quantization noise power",
+          "tex": "N_q=\\frac{\\Delta^2}{12}"
+        },
+        {
+          "name": "SQNR, full-scale sinusoid",
+          "tex": "\\text{SQNR}_{dB}=6.02n+1.76"
+        },
+        {
+          "name": "SQNR, signal uniform over full range",
+          "tex": "\\text{SQNR}=L^2=2^{2n}\\;\\Rightarrow\\;6.02n\\ \\text{dB}"
+        },
+        {
+          "name": "General SQNR (peak m_p, power P)",
+          "tex": "\\text{SQNR}=\\frac{3L^2P}{m_p^2}"
+        },
+        {
+          "name": "PCM bit rate",
+          "tex": "R_b=n\\,f_s"
+        },
+        {
+          "name": "Minimum baseband bandwidth",
+          "tex": "B_{min}=\\frac{R_b}{2},\\qquad B_{RC}=\\frac{R_b}{2}(1+\\alpha)"
+        },
+        {
+          "name": "μ-law compressor",
+          "tex": "y=\\mathrm{sgn}(x)\\,\\frac{\\ln(1+\\mu|x|)}{\\ln(1+\\mu)},\\quad|x|\\le1"
+        },
+        {
+          "name": "DM: no slope overload",
+          "tex": "\\frac{\\delta}{T_s}=\\delta f_s\\ge\\max\\left|\\frac{dm}{dt}\\right|=2\\pi f_mA_m"
+        },
+        {
+          "name": "DM granular noise power (before reconstruction filter)",
+          "tex": "N_q\\approx\\frac{\\delta^2}{3}"
+        },
+        {
+          "name": "DPCM gain",
+          "tex": "G_p=\\frac{\\sigma_m^2}{\\sigma_e^2}"
+        }
+      ],
+      "traps": [
+        "Use the ceiling when finding n from an SQNR requirement; rounding down misses the spec.",
+        "6.02n + 1.76 dB is only for a full-load sinusoid; a uniformly distributed signal gives 6.02n dB.",
+        "Minimum bandwidth is R_b/2 only for ideal sinc pulses; with roll-off α multiply by (1 + α).",
+        "Delta modulation sends 1 bit per sample, so its bit rate equals its (much higher) sampling rate.",
+        "Slope overload depends on the product A_m·f_m, so a high-frequency tone overloads at a smaller amplitude."
+      ],
+      "pyq": [
+        {
+          "label": "Digital Communication Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/digital-communication-systems"
+        }
+      ],
+      "pyqTip": "Frequent asks: number of bits for a given SQNR, bit rate and bandwidth of a PCM link, and delta-modulation slope overload. Companding questions are less frequent but quick.",
+      "read": "Lathi & Ding — Modern Digital and Analog Communication Systems, chapter 'Sampling and Analog-to-Digital Conversion'; Haykin — Communication Systems, chapter on pulse modulation",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A full-scale sinusoid is quantized by an 8-bit uniform quantizer. The signal-to-quantization-noise ratio (in dB) is ______.",
+          "answer": "49.92 (range 49.8 to 50.0)",
+          "solution": "For a full-load sinusoid, $\\text{SQNR} = 6.02n + 1.76$ dB. With $n = 8$: $48.16 + 1.76 = 49.92$ dB."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A delta modulator has step size 0.1 V and sampling rate 64 kHz. The input is $A\\cos(2\\pi\\times2000t)$. The largest amplitude $A$ that avoids slope overload is closest to",
+          "options": [
+            "(A) 0.255 V",
+            "(B) 0.509 V",
+            "(C) 1.02 V",
+            "(D) 3.20 V"
+          ],
+          "answer": "(B)",
+          "solution": "No slope overload needs $\\delta f_s \\ge \\max|dm/dt| = 2\\pi f_mA$. So $A \\le \\frac{\\delta f_s}{2\\pi f_m} = \\frac{0.1\\times64000}{2\\pi\\times2000} = \\frac{6400}{12566} = 0.509$ V."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A message of bandwidth 5 kHz has amplitude uniformly distributed over $[-4, 4]$ V. It is sampled at 20% above the Nyquist rate and quantized by a uniform quantizer spanning $[-4, 4]$ V, choosing the fewest bits that give SQNR of at least 45 dB. The bits are sent by binary baseband signalling with raised-cosine pulses of roll-off 0.25. The minimum transmission bandwidth (in kHz) is ______.",
+          "answer": "60 (range 59.5 to 60.5)",
+          "solution": "For a signal uniformly distributed over the quantizer range, $\\text{SQNR} = L^2 = 2^{2n}$, i.e. $6.02n$ dB. Need $6.02n \\ge 45$, so $n \\ge 7.48$, giving $n = 8$. Sampling rate $= 1.2\\times2\\times5 = 12$ kHz. Bit rate $R_b = 8\\times12 = 96$ kbps. Raised-cosine baseband bandwidth $= \\frac{R_b}{2}(1+\\alpha) = 48\\times1.25 = 60$ kHz. (The sinusoid formula 6.02n + 1.76 dB does not apply to a uniformly distributed signal; here it happens to give the same n, but not in general.)"
+        }
+      ]
+    },
+    {
+      "id": "cm7",
+      "title": "Digital modulation: ASK, PSK, FSK, QAM",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Digital Communications: digital modulation schemes (ASK, PSK, FSK, QAM), bandwidth.",
+      "subtopics": [
+        "Signal-space (constellation) representation and basis functions",
+        "ASK/OOK, BPSK, QPSK, offset-QPSK waveforms",
+        "M-PSK constellation and minimum distance",
+        "Square M-QAM constellation, average and peak energy",
+        "Coherent and non-coherent BFSK; orthogonality and minimum tone spacing",
+        "Bit rate vs symbol rate for M-ary schemes",
+        "Bandwidth: null-to-null (rectangular pulses) and raised-cosine",
+        "Spectral efficiency and the bandwidth–power trade-off",
+        "Gray coding of constellations",
+        "Comparing M-PSK and M-QAM at equal average energy"
+      ],
+      "formulas": [
+        {
+          "name": "Symbol rate",
+          "tex": "R_s=\\frac{R_b}{\\log_2M}"
+        },
+        {
+          "name": "Passband bandwidth with raised-cosine pulses",
+          "tex": "B=R_s(1+\\alpha)"
+        },
+        {
+          "name": "Null-to-null bandwidth (rectangular pulses, ASK/PSK/QAM)",
+          "tex": "B_{nn}=2R_s"
+        },
+        {
+          "name": "M-PSK minimum distance",
+          "tex": "d_{min}=2\\sqrt{E_s}\\,\\sin\\frac{\\pi}{M}"
+        },
+        {
+          "name": "Square M-QAM (levels ±a, ±3a, ...)",
+          "tex": "E_{avg}=\\frac{2(M-1)}{3}a^2,\\qquad d_{min}=2a"
+        },
+        {
+          "name": "BPSK distance",
+          "tex": "d=2\\sqrt{E_b}"
+        },
+        {
+          "name": "Orthogonal BFSK minimum tone spacing",
+          "tex": "\\Delta f_{min}=\\frac{1}{2T_b}\\ (\\text{coherent}),\\quad\\frac{1}{T_b}\\ (\\text{non-coherent})"
+        },
+        {
+          "name": "BFSK bandwidth (approx.)",
+          "tex": "B\\approx|f_1-f_2|+2R_b"
+        },
+        {
+          "name": "Spectral efficiency",
+          "tex": "\\eta=\\frac{R_b}{B}=\\frac{\\log_2M}{1+\\alpha}\\ \\text{bits/s/Hz}"
+        },
+        {
+          "name": "Energy per symbol",
+          "tex": "E_s=E_b\\log_2M"
+        }
+      ],
+      "traps": [
+        "Bandwidth depends on the symbol rate, not the bit rate; divide by log2 M first.",
+        "QPSK has the same bandwidth as BPSK at half the bit rate — equivalently, twice the bit rate in the same bandwidth.",
+        "M-PSK bandwidth falls with M, but M-FSK (orthogonal) bandwidth grows with M.",
+        "Compare constellations at the same average energy (or same E_b), not the same peak amplitude.",
+        "Non-coherent orthogonal FSK needs tone spacing 1/T, twice the coherent value 1/(2T)."
+      ],
+      "pyq": [
+        {
+          "label": "Digital Communication Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/digital-communication-systems"
+        },
+        {
+          "label": "Noise in Digital Communication",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/noise-in-digital-communication"
+        }
+      ],
+      "pyqTip": "Expect bandwidth/bit-rate questions for M-ary schemes, constellation distance and energy calculations, and FSK orthogonality. Error-probability parts are covered with chapter cm8.",
+      "read": "Lathi & Ding — Modern Digital and Analog Communication Systems, chapter 'Principles of Digital Data Transmission' (digital carrier systems); Haykin — Communication Systems, chapter 'Passband Digital Transmission'",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A 16-QAM system transmits at 40 kbps using rectangular (NRZ) pulses. Its null-to-null transmission bandwidth is",
+          "options": [
+            "(A) 10 kHz",
+            "(B) 20 kHz",
+            "(C) 40 kHz",
+            "(D) 80 kHz"
+          ],
+          "answer": "(B)",
+          "solution": "16-QAM carries $\\log_216 = 4$ bits/symbol, so $R_s = 40/4 = 10$ kbaud. With rectangular pulses the passband spectrum is a sinc² centred at $f_c$ with first nulls at $f_c \\pm R_s$, so $B_{nn} = 2R_s = 20$ kHz. Option (D) wrongly uses the bit rate."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "In an 8-PSK system the energy per bit is $E_b = 1$ (normalized units). The minimum Euclidean distance between constellation points is ______.",
+          "answer": "1.326 (range 1.31 to 1.34)",
+          "solution": "$E_s = E_b\\log_28 = 3$. All points lie on a circle of radius $\\sqrt{E_s} = \\sqrt3$ spaced $45^\\circ$ apart. $d_{min} = 2\\sqrt{E_s}\\sin(\\pi/8) = 2(1.732)(0.3827) = 1.326$. Compare BPSK with the same $E_b$: $d = 2$, which is why 8-PSK needs more SNR."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "Square 16-QAM and 16-PSK are compared at the same average symbol energy. Which of the following is/are correct?",
+          "options": [
+            "(A) The squared minimum distance of 16-QAM exceeds that of 16-PSK by about 4.2 dB",
+            "(B) The peak-to-average power ratio of square 16-QAM is 1.8",
+            "(C) At 80 kbps with raised-cosine roll-off 0.5, both need a passband bandwidth of 30 kHz",
+            "(D) Separately: the minimum tone spacing for coherent orthogonal BFSK at 10 kbps is 10 kHz"
+          ],
+          "answer": "(A), (B), (C)",
+          "solution": "16-QAM with levels $\\pm a, \\pm3a$: $E_{avg} = \\frac{2(15)}{3}a^2 = 10a^2$, $d_{min} = 2a$, so $d_{min}^2 = 0.4E_s$. 16-PSK: $d_{min}^2 = 4E_s\\sin^2(\\pi/16) = 0.152E_s$. Ratio $= 10\\log_{10}(0.4/0.152) = 4.2$ dB: (A) true. Peak energy of QAM is at the corners: $(3a)^2 + (3a)^2 = 18a^2$, so PAPR $= 18/10 = 1.8$: (B) true. Both carry 4 bits/symbol, so $R_s = 20$ kbaud and $B = 20(1.5) = 30$ kHz for both: (C) true. Coherent orthogonal BFSK needs tone spacing $1/(2T_b) = 5$ kHz at 10 kbps, not 10 kHz: (D) false."
+        }
+      ]
+    },
+    {
+      "id": "cm8",
+      "title": "Detection: ISI, MAP/ML, matched filter, BER",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Digital Communications: inter-symbol interference, MAP, ML detection, matched filter receiver, SNR and BER.",
+      "subtopics": [
+        "Cause of ISI and the eye diagram",
+        "Nyquist zero-ISI criterion in time and frequency",
+        "Ideal Nyquist (sinc) pulse and raised-cosine pulses; roll-off factor",
+        "Maximum symbol rate for a given channel bandwidth",
+        "Matched filter: impulse response, output SNR = 2E/N0, peak at t = T",
+        "Correlator receiver equivalence",
+        "MAP vs ML decision rules; threshold with unequal priors",
+        "Gaussian noise likelihoods and the Q-function",
+        "BER of polar/BPSK, unipolar/OOK, coherent FSK",
+        "BER of DPSK and non-coherent FSK",
+        "BER from Euclidean distance: Q(d/2σ)",
+        "Converting between Eb/N0 in dB and linear"
+      ],
+      "formulas": [
+        {
+          "name": "Nyquist zero-ISI criterion",
+          "tex": "p(nT_s)=\\begin{cases}1,&n=0\\\\0,&n\\ne0\\end{cases}\\iff\\sum_kP\\!\\left(f-\\frac{k}{T_s}\\right)=T_s"
+        },
+        {
+          "name": "Raised-cosine baseband bandwidth",
+          "tex": "B=\\frac{R_s}{2}(1+\\alpha)"
+        },
+        {
+          "name": "Matched filter",
+          "tex": "h(t)=s(T-t),\\qquad\\text{SNR}_{max}=\\frac{2E}{N_0}"
+        },
+        {
+          "name": "ML threshold (equal priors, Gaussian noise)",
+          "tex": "\\gamma=\\frac{s_1+s_2}{2}"
+        },
+        {
+          "name": "MAP threshold for ±A in noise variance σ² (decide +A if r > γ)",
+          "tex": "\\gamma=\\frac{\\sigma^2}{2A}\\ln\\frac{P(-A)}{P(+A)}"
+        },
+        {
+          "name": "Q-function",
+          "tex": "Q(x)=\\frac{1}{\\sqrt{2\\pi}}\\int_x^\\infty e^{-u^2/2}\\,du"
+        },
+        {
+          "name": "Binary BER from distance (equal priors)",
+          "tex": "P_e=Q\\!\\left(\\frac{d}{2\\sigma}\\right)=Q\\!\\left(\\sqrt{\\frac{d^2}{2N_0}}\\right)"
+        },
+        {
+          "name": "Polar NRZ / BPSK",
+          "tex": "P_e=Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)"
+        },
+        {
+          "name": "Unipolar / OOK and coherent orthogonal BFSK (E_b = average)",
+          "tex": "P_e=Q\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right)"
+        },
+        {
+          "name": "DPSK",
+          "tex": "P_e=\\frac12e^{-E_b/N_0}"
+        },
+        {
+          "name": "Non-coherent orthogonal BFSK",
+          "tex": "P_e=\\frac12e^{-E_b/(2N_0)}"
+        }
+      ],
+      "traps": [
+        "N0/2 is the two-sided PSD; the matched-filter SNR is 2E/N0, so don't double-count the factor of 2.",
+        "The MAP threshold moves toward the less likely symbol; if P(+A) > P(−A) the threshold becomes negative.",
+        "For OOK, be clear whether E_b is the average or the peak (ON) energy — the formulas differ by a factor of 2.",
+        "Raised-cosine baseband bandwidth is R_s(1+α)/2, but passband (DSB) bandwidth is R_s(1+α).",
+        "A matched filter maximizes SNR, not signal amplitude; its output peak occurs at t = T."
+      ],
+      "pyq": [
+        {
+          "label": "Noise in Digital Communication",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/noise-in-digital-communication"
+        },
+        {
+          "label": "Digital Communication Systems",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/communications/digital-communication-systems"
+        }
+      ],
+      "pyqTip": "Common: matched-filter impulse response and output SNR, MAP/ML thresholds with unequal priors, BER for given Eb/N0, and Nyquist bandwidth/roll-off questions. Practise reading Q-function values off a table.",
+      "read": "Lathi & Ding — Modern Digital and Analog Communication Systems, chapters 'Principles of Digital Data Transmission' and 'Performance Analysis of Digital Communication Systems'; Haykin — Communication Systems, chapter 'Baseband Pulse Transmission'",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A baseband channel has bandwidth 3 kHz. Using raised-cosine pulses with roll-off 0.25, the maximum symbol rate with zero ISI is",
+          "options": [
+            "(A) 4800 symbols/s",
+            "(B) 6000 symbols/s",
+            "(C) 2400 symbols/s",
+            "(D) 3750 symbols/s"
+          ],
+          "answer": "(A)",
+          "solution": "Raised-cosine baseband bandwidth is $B = \\frac{R_s}{2}(1+\\alpha)$. So $R_s = \\frac{2B}{1+\\alpha} = \\frac{6000}{1.25} = 4800$ symbols/s. Option (B), 6000, is the ideal sinc (α = 0) limit."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "Antipodal signals $\\pm1$ V are received in additive Gaussian noise of variance 0.25 V². The prior probabilities are $P(+1) = 0.8$ and $P(-1) = 0.2$. The receiver decides $+1$ when the sample exceeds a threshold $\\gamma$. The MAP threshold $\\gamma$ (in V) is ______.",
+          "answer": "-0.173 (range -0.180 to -0.167)",
+          "solution": "Decide $+1$ when $0.8\\,e^{-(r-1)^2/2\\sigma^2} > 0.2\\,e^{-(r+1)^2/2\\sigma^2}$. Taking logs: $\\frac{(r+1)^2 - (r-1)^2}{2\\sigma^2} > \\ln\\frac{0.2}{0.8}$, i.e. $\\frac{2r}{\\sigma^2} > \\ln 0.25$. So $\\gamma = \\frac{\\sigma^2}{2}\\ln0.25 = 0.125\\times(-1.386) = -0.173$ V. The threshold moves toward $-1$, the less likely symbol. The ML threshold would be 0."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "A polar NRZ system sends rectangular pulses of amplitude $\\pm1$ mV at 10 kbps over an AWGN channel with two-sided noise PSD $10^{-11}$ W/Hz (all powers referred to 1 Ω). An optimum matched-filter receiver is used. The bit error probability, expressed in units of $10^{-4}$, is ______.",
+          "answer": "7.83 (range 7.5 to 8.1)",
+          "solution": "$T_b = 10^{-4}$ s, so $E_b = A^2T_b = (10^{-3})^2\\times10^{-4} = 10^{-10}$ J. $N_0/2 = 10^{-11}$, so $N_0 = 2\\times10^{-11}$ and $E_b/N_0 = 5$. The matched-filter output SNR is $2E_b/N_0 = 10$. For polar signalling $P_e = Q(\\sqrt{2E_b/N_0}) = Q(\\sqrt{10}) = Q(3.162) = 7.83\\times10^{-4}$. Using $N_0 = 10^{-11}$ by mistake gives $Q(4.47) \\approx 3.9\\times10^{-6}$."
+        }
+      ]
+    },
+    {
+      "id": "cm9",
+      "title": "Error correction: Hamming codes and CRC",
+      "priority": "medium",
+      "new2027": true,
+      "syllabus": "Digital Communications: Fundamentals of error correction, Hamming codes, CRC.",
+      "subtopics": [
+        "Why channel coding: redundancy, code rate k/n",
+        "Hamming weight and Hamming distance; minimum distance of a code",
+        "Error detection capability d_min − 1 and correction capability ⌊(d_min − 1)/2⌋",
+        "Linear block codes: generator matrix G and parity-check matrix H",
+        "Systematic form G = [I | P], H = [Pᵀ | I]",
+        "(7,4) Hamming code: parity bits at positions 1, 2, 4",
+        "Encoding a 4-bit message into a 7-bit codeword",
+        "Syndrome decoding: syndrome gives the error position",
+        "Hamming bound and perfect codes",
+        "CRC: modulo-2 polynomial division, appending r check bits",
+        "CRC check at receiver: zero remainder means no detected error",
+        "What CRC detects: all single-bit errors, all bursts of length ≤ r, undetected errors are multiples of G(x)"
+      ],
+      "formulas": [
+        {
+          "name": "Code rate",
+          "tex": "R=\\frac{k}{n}"
+        },
+        {
+          "name": "Error detection capability",
+          "tex": "e_{det}=d_{min}-1"
+        },
+        {
+          "name": "Error correction capability",
+          "tex": "t=\\left\\lfloor\\frac{d_{min}-1}{2}\\right\\rfloor"
+        },
+        {
+          "name": "Hamming code parameters",
+          "tex": "n=2^m-1,\\quad k=2^m-1-m,\\quad d_{min}=3"
+        },
+        {
+          "name": "Hamming bound (t-error correcting)",
+          "tex": "2^{\\,n-k}\\ge\\sum_{i=0}^{t}\\binom{n}{i}"
+        },
+        {
+          "name": "Systematic generator and parity-check matrices",
+          "tex": "G=[I_k\\mid P],\\qquad H=[P^T\\mid I_{n-k}],\\qquad GH^T=0"
+        },
+        {
+          "name": "Syndrome",
+          "tex": "\\mathbf s=\\mathbf rH^T=\\mathbf eH^T"
+        },
+        {
+          "name": "CRC codeword",
+          "tex": "T(x)=x^rM(x)+R(x),\\quad R(x)=\\mathrm{rem}\\!\\left[\\frac{x^rM(x)}{G(x)}\\right]"
+        },
+        {
+          "name": "Undetected CRC error condition",
+          "tex": "E(x)\\bmod G(x)=0"
+        }
+      ],
+      "traps": [
+        "Detection and correction capabilities are different: d_min = 3 detects 2 errors but corrects only 1.",
+        "In positional Hamming codes, data bits sit at positions 3, 5, 6, 7 — don't read the data off the first four bits.",
+        "CRC arithmetic is modulo-2 (XOR); there are no carries or borrows.",
+        "Append r zeros (r = degree of G) before dividing, not r + 1.",
+        "A CRC can miss an error pattern that is a multiple of G(x), even a short burst of length r + 1."
+      ],
+      "pyq": [],
+      "pyqTip": "This topic is new in the 2027 syllabus and no ExamSide EC chapter covers it, so there is no PYQ link here. Practise with the problems below and with the CRC/Hamming-code questions in GATE CS (computer networks) papers.",
+      "read": "Lathi & Ding — Modern Digital and Analog Communication Systems, chapter 'Error Correcting Codes'; Forouzan — Data Communications and Networking, chapter 'Error Detection and Correction' (CRC)",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "A block code has minimum Hamming distance 5. Used purely for detection or purely for correction, it can",
+          "options": [
+            "(A) detect up to 4 errors, or correct up to 2 errors",
+            "(B) detect up to 5 errors, or correct up to 2 errors",
+            "(C) detect up to 4 errors, or correct up to 4 errors",
+            "(D) detect up to 2 errors, or correct up to 4 errors"
+          ],
+          "answer": "(A)",
+          "solution": "Detection capability is $d_{min} - 1 = 4$ errors. Correction capability is $\\lfloor(5-1)/2\\rfloor = 2$ errors."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A (7,4) Hamming code places parity bits at positions 1, 2, 4 and data bits at positions 3, 5, 6, 7 (even parity; bit 1 checks positions 1,3,5,7; bit 2 checks 2,3,6,7; bit 4 checks 4,5,6,7). The received word, positions 1 to 7, is 1 0 1 1 0 1 1. Assuming at most one bit error, the decoded data bits (positions 3, 5, 6, 7) are",
+          "options": [
+            "(A) 1011",
+            "(B) 1010",
+            "(C) 0011",
+            "(D) 1110"
+          ],
+          "answer": "(B)",
+          "solution": "Check 1 (positions 1,3,5,7): $1\\oplus1\\oplus0\\oplus1 = 1$ — fails. Check 2 (2,3,6,7): $0\\oplus1\\oplus1\\oplus1 = 1$ — fails. Check 4 (4,5,6,7): $1\\oplus0\\oplus1\\oplus1 = 1$ — fails. The syndrome read as $c_4c_2c_1 = 111 = 7$, so bit 7 is in error. Corrected word: 1 0 1 1 0 1 0. Data bits at positions 3, 5, 6, 7 are 1, 0, 1, 0. Option (A) is the uncorrected data."
+        },
+        {
+          "level": 3,
+          "type": "MSQ",
+          "q": "The message 101101 is protected by a CRC with generator $G(x) = x^3 + x + 1$ (bits 1011). The transmitted frame is the message followed by the check bits. Which of the following is/are correct?",
+          "options": [
+            "(A) The transmitted frame is 101101011",
+            "(B) An error pattern $E(x) = x^5 + x^3 + x^2$ goes undetected",
+            "(C) Every burst error of length 4 is detected",
+            "(D) Every single-bit error is detected"
+          ],
+          "answer": "(A), (B), (D)",
+          "solution": "Append 3 zeros: 101101000, divide by 1011 using XOR. The remainder is 011, so the frame is 101101011 and it divides exactly by 1011: (A) true. An error pattern is missed only when $E(x)$ is a multiple of $G(x)$. $x^5 + x^3 + x^2 = x^2(x^3 + x + 1)$, so it is undetected: (B) true. A burst of length 4 equal to $G(x)$ itself (or a shift of it) is also a multiple of $G(x)$, so not every length-4 burst is caught; only bursts of length $\\le 3$ are guaranteed: (C) false. $G(x)$ has more than one term, so no single $x^i$ is divisible by it, and all single-bit errors are detected: (D) true."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "id": "ga",
+  "name": "General Aptitude",
+  "section": "General Aptitude (15 marks, common to all papers)",
+  "approach": "General Aptitude is 15 marks of school-level material, so it should be close to full marks; the questions reward careful reading more than knowledge. Practise a short timed GA set a few times a week rather than studying it in one block. Quantitative and analytical questions are the most reliable scorers; for verbal, fix grammar rules and build vocabulary steadily.",
+  "chapters": [
+    {
+      "id": "ga1",
+      "title": "Verbal aptitude",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Verbal aptitude",
+      "subtopics": [
+        "Subject-verb agreement (either/or, neither/nor, each, collective nouns)",
+        "Tenses and sequence of tenses; conditional sentences",
+        "Articles, prepositions and commonly confused words (affect/effect, principal/principle)",
+        "Pronoun usage and agreement",
+        "Vocabulary: synonyms, antonyms, words in context",
+        "Idioms and phrasal verbs in context",
+        "Fill in the blank with the word that fits both grammar and meaning",
+        "Word analogies: identify the relationship, then match it",
+        "Reading comprehension: main idea, inference, author's assumption",
+        "Critical reasoning: which statement is supported, weakened or assumed",
+        "Sentence ordering (para-jumbles): openers, connectors and pronoun links",
+        "Identifying the grammatically incorrect part of a sentence"
+      ],
+      "formulas": [
+        {
+          "name": "Neither/nor, either/or",
+          "tex": "\\text{Neither } A \\text{ nor } B \\;\\rightarrow\\; \\text{verb agrees with } B \\text{ (the nearer subject)}"
+        },
+        {
+          "name": "Singular subjects",
+          "tex": "\\text{each, every, either, neither, everyone, somebody} \\;\\rightarrow\\; \\text{singular verb}"
+        },
+        {
+          "name": "'Along with' phrases",
+          "tex": "A \\text{ (along with / as well as / together with) } B \\;\\rightarrow\\; \\text{verb agrees with } A"
+        },
+        {
+          "name": "Third conditional",
+          "tex": "\\text{If + had + past participle},\\ \\text{would have + past participle}"
+        },
+        {
+          "name": "Comparisons",
+          "tex": "\\text{senior, junior, superior, inferior, prior, prefer} \\;\\rightarrow\\; \\text{'to', not 'than'}"
+        },
+        {
+          "name": "Analogy method",
+          "tex": "\\text{State the pair's relation as a sentence; the answer pair must fit the same sentence}"
+        },
+        {
+          "name": "Para-jumble method",
+          "tex": "\\text{Opener: no pronoun or connector at the start;}\\ \\text{then fix mandatory pairs (pronoun} \\rightarrow \\text{its noun, 'however'} \\rightarrow \\text{contrast)}"
+        },
+        {
+          "name": "RC inference test",
+          "tex": "\\text{Correct option must follow from the passage alone; reject 'always', 'never', 'only' and outside facts}"
+        }
+      ],
+      "traps": [
+        "A noun inside an 'of' phrase is not the subject: 'The list of items is long', not 'are long'.",
+        "In inference questions, an option that is true in the real world but not supported by the passage is wrong.",
+        "Extreme words such as 'always', 'entirely' or 'never' in an option usually make it unsupported.",
+        "In analogies, check the direction of the relation (cause to effect, part to whole); a reversed pair is a common distractor.",
+        "Do not pick a word only because it sounds formal; it must fit the meaning of the whole sentence."
+      ],
+      "pyq": [
+        {
+          "label": "Verbal Ability",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/general-aptitude/verbal-ability"
+        }
+      ],
+      "pyqTip": "Verbal questions are usually one-mark grammar, vocabulary-in-context and analogy items, plus a short passage with an inference or main-idea question. Read every option fully; distractors often differ by a single word.",
+      "read": "Wren & Martin - High School English Grammar and Composition; Norman Lewis - Word Power Made Easy",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "Neither the principal nor the teachers ____ aware of the change in the timetable.",
+          "options": [
+            "(A) was",
+            "(B) were",
+            "(C) is",
+            "(D) has been"
+          ],
+          "answer": "(B)",
+          "solution": "With 'neither ... nor', the verb agrees with the subject nearer to it. The nearer subject is 'the teachers', which is plural. Among the options, only 'were' is a plural verb form; 'was', 'is' and 'has been' are all singular. So the answer is 'were'."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "Ephemeral : Permanent :: Verbose : ____",
+          "options": [
+            "(A) Wordy",
+            "(B) Concise",
+            "(C) Loud",
+            "(D) Eloquent"
+          ],
+          "answer": "(B)",
+          "solution": "'Ephemeral' means lasting a very short time; 'permanent' is its opposite. So the relation is 'is the opposite of'. 'Verbose' means using more words than needed; its opposite is 'concise'. 'Wordy' is a synonym (wrong direction), 'loud' is unrelated, and 'eloquent' describes fluent speech, not brevity."
+        },
+        {
+          "level": 3,
+          "type": "MCQ",
+          "q": "Passage: A city introduced a charge for private cars entering its centre during peak hours. Within a year, peak-hour car traffic in the centre fell by a fifth, while bus ridership into the centre rose. Shopkeepers in the centre, who had feared losing customers, reported no fall in sales. Which of the following can be inferred from the passage?",
+          "options": [
+            "(A) The charge caused sales in central shops to rise.",
+            "(B) Some car trips that used to be made into the centre at peak hours are no longer made by car at those hours.",
+            "(C) The fall in car traffic was caused entirely by the rise in bus ridership.",
+            "(D) The shopkeepers' fears were based on false information."
+          ],
+          "answer": "(B)",
+          "solution": "Peak-hour car traffic fell by a fifth, so some car trips that used to be made at peak hours are no longer made that way (whether people switched to the bus, changed their travel time or stopped coming). So (B) must be true; it follows directly from the passage without any outside assumption. (A) is wrong: the passage says sales did not fall, not that they rose. (C) is too strong: 'entirely' is not supported, since people could also have shifted their travel time or stopped some trips. (D) is wrong: the fears turned out not to come true, but nothing says they were based on false information."
+        }
+      ]
+    },
+    {
+      "id": "ga2",
+      "title": "Quantitative aptitude",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Quantitative aptitude",
+      "subtopics": [
+        "Percentages and successive percentage change",
+        "Profit, loss and discount",
+        "Ratio, proportion and partnership",
+        "Averages and weighted averages; mixtures and alligation",
+        "Simple and compound interest",
+        "Time and work; pipes and cisterns",
+        "Time, speed and distance; relative speed, trains, boats and streams",
+        "Mensuration: areas and volumes of standard 2-D and 3-D shapes",
+        "Number properties: divisibility, HCF and LCM, remainders, factors",
+        "Counting multiples with inclusion-exclusion",
+        "Arithmetic and geometric progressions",
+        "Data interpretation from tables, bar charts and pie charts (described in text)",
+        "Basic permutations, combinations and probability"
+      ],
+      "formulas": [
+        {
+          "name": "Successive percentage changes a% then b% (decrease negative)",
+          "tex": "\\text{Net change} = a + b + \\frac{ab}{100}\\ \\%"
+        },
+        {
+          "name": "Compound interest",
+          "tex": "A = P\\left(1 + \\frac{r}{100}\\right)^n,\\qquad \\text{SI} = \\frac{P\\,r\\,n}{100}"
+        },
+        {
+          "name": "Work together (A alone a days, B alone b days)",
+          "tex": "T = \\frac{ab}{a + b}"
+        },
+        {
+          "name": "Average speed over equal distances",
+          "tex": "v_{avg} = \\frac{2uv}{u + v}"
+        },
+        {
+          "name": "Train crossing another train",
+          "tex": "t = \\frac{L_1 + L_2}{v_1 \\pm v_2}\\quad (-\\ \\text{same direction},\\ +\\ \\text{opposite})"
+        },
+        {
+          "name": "Boats and streams (b = boat speed in still water, s = stream)",
+          "tex": "\\text{down} = b + s,\\quad \\text{up} = b - s"
+        },
+        {
+          "name": "Inclusion-exclusion and counting multiples",
+          "tex": "|A\\cup B| = |A| + |B| - |A\\cap B|,\\qquad \\#\\{\\text{multiples of } k \\le N\\} = \\left\\lfloor\\frac{N}{k}\\right\\rfloor"
+        },
+        {
+          "name": "Number of divisors of N = p^a q^b r^c",
+          "tex": "(a + 1)(b + 1)(c + 1)"
+        },
+        {
+          "name": "HCF and LCM of two numbers",
+          "tex": "\\text{HCF}(a,b)\\times\\text{LCM}(a,b) = a\\times b"
+        },
+        {
+          "name": "Volumes",
+          "tex": "V_{sphere} = \\tfrac{4}{3}\\pi r^3,\\quad V_{cyl} = \\pi r^2h,\\quad V_{cone} = \\tfrac{1}{3}\\pi r^2h"
+        },
+        {
+          "name": "Arithmetic progression sum",
+          "tex": "S_n = \\frac{n}{2}\\left[2a + (n - 1)d\\right],\\qquad 1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}"
+        }
+      ],
+      "traps": [
+        "A 20% rise followed by a 20% fall is a net 4% fall, not zero; percentages apply to different bases.",
+        "Average speed for a round trip is the harmonic mean 2uv/(u + v), not (u + v)/2.",
+        "When counting multiples of two numbers, subtract the multiples of their LCM, not their product.",
+        "In data-interpretation questions, check whether the figures are absolute values or percentages before comparing them.",
+        "Convert all quantities to the same units (km/h vs m/s: multiply by 5/18) before computing."
+      ],
+      "pyq": [
+        {
+          "label": "Numerical Ability",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/general-aptitude/numerical-ability"
+        }
+      ],
+      "pyqTip": "Numerical questions are mostly percentages, ratios, time-speed-work, mensuration and number properties, plus a data-interpretation item. They are quick if you set up the equation carefully; most errors come from misreading what is asked.",
+      "read": "R. S. Aggarwal - Quantitative Aptitude for Competitive Examinations (topic chapters matching the subtopics above)",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "The price of a book is first increased by 20% and the new price is then decreased by 20%. The net percentage change in the price is ____ (enter a negative value for a decrease).",
+          "answer": "-4 (exact)",
+          "solution": "Take the original price as 100. After a 20% increase it is 120. A 20% decrease on 120 removes 24, leaving 96. The net change is $96 - 100 = -4$, i.e. a 4% decrease. Shortcut: $a + b + ab/100 = 20 - 20 - 400/100 = -4$."
+        },
+        {
+          "level": 2,
+          "type": "NAT",
+          "q": "A can finish a job alone in 12 days and B can finish it alone in 18 days. They work together for 4 days, after which A leaves and B finishes the rest alone. The total number of days taken to finish the job is ____.",
+          "answer": "12 (exact)",
+          "solution": "A does $1/12$ of the job per day and B does $1/18$. Together: $1/12 + 1/18 = 5/36$ per day. In 4 days they finish $4\\times5/36 = 5/9$ of the job. The remaining $4/9$ is done by B alone in $(4/9)\\times18 = 8$ days. Total time $= 4 + 8 = 12$ days."
+        },
+        {
+          "level": 3,
+          "type": "NAT",
+          "q": "The number of integers from 1 to 1000 (both inclusive) that are divisible by 6 or by 15, but are NOT divisible by 10, is ____.",
+          "answer": "166 (exact)",
+          "solution": "Multiples of 6: $\\lfloor1000/6\\rfloor = 166$. Multiples of 15: $\\lfloor1000/15\\rfloor = 66$. Multiples of both are multiples of $\\text{LCM}(6,15) = 30$: $\\lfloor1000/30\\rfloor = 33$. So numbers divisible by 6 or 15: $166 + 66 - 33 = 199$. Now remove those also divisible by 10. A multiple of 6 that is divisible by 10 is a multiple of $\\text{LCM}(6,10) = 30$; a multiple of 15 divisible by 10 is a multiple of $\\text{LCM}(15,10) = 30$. So exactly the 33 multiples of 30 must be removed. Answer: $199 - 33 = 166$."
+        }
+      ]
+    },
+    {
+      "id": "ga3",
+      "title": "Analytical aptitude",
+      "priority": "high",
+      "new2027": false,
+      "syllabus": "Analytical aptitude",
+      "subtopics": [
+        "Syllogisms with 'all', 'some', 'no' (use Venn diagrams)",
+        "Statement and conclusion / assumption questions",
+        "Linear seating arrangements",
+        "Circular seating arrangements (facing centre vs facing outward)",
+        "Ordering and ranking puzzles",
+        "Blood relations and family trees",
+        "Direction sense and distance",
+        "Letter and number coding-decoding",
+        "Number and letter series (inductive reasoning)",
+        "Clock and calendar problems",
+        "Truth-teller and liar puzzles",
+        "Grid or table puzzles combining several attributes"
+      ],
+      "formulas": [
+        {
+          "name": "Letter positions",
+          "tex": "A = 1,\\ B = 2,\\ \\ldots,\\ Z = 26;\\qquad \\text{opposite letter pairs sum to } 27\\ (A \\leftrightarrow Z)"
+        },
+        {
+          "name": "Syllogism: 'All A are B' + 'Some B are C'",
+          "tex": "\\Rightarrow \\text{no definite conclusion between } A \\text{ and } C"
+        },
+        {
+          "name": "Syllogism: conversions",
+          "tex": "\\text{Some } A \\text{ are } B \\Rightarrow \\text{Some } B \\text{ are } A;\\quad \\text{No } A \\text{ is } B \\Rightarrow \\text{No } B \\text{ is } A;\\quad \\text{All } A \\text{ are } B \\Rightarrow \\text{Some } B \\text{ are } A"
+        },
+        {
+          "name": "Clock angle at H hours M minutes",
+          "tex": "\\theta = \\left|30H - 5.5M\\right|\\ (\\text{take } 360^\\circ - \\theta \\text{ if } \\theta > 180^\\circ)"
+        },
+        {
+          "name": "Odd days",
+          "tex": "\\text{Normal year} = 1 \\text{ odd day},\\ \\text{leap year} = 2;\\ \\text{100 years} = 5,\\ \\text{400 years} = 0"
+        },
+        {
+          "name": "Circular arrangements of n distinct people",
+          "tex": "(n - 1)!"
+        },
+        {
+          "name": "Direction distance (net east x, net north y)",
+          "tex": "d = \\sqrt{x^2 + y^2}"
+        },
+        {
+          "name": "Facing direction in seating",
+          "tex": "\\text{Row facing north: their right} = \\text{your right on the diagram; facing south: reversed}"
+        }
+      ],
+      "traps": [
+        "In syllogisms, 'some' means 'at least one, possibly all'; do not assume 'some are not'.",
+        "In arrangement puzzles, write down every case that fits the first fixed clue and eliminate; guessing one case early misses the valid one.",
+        "In circular seating, left and right reverse depending on whether people face the centre or face outward.",
+        "In coding questions, check whether the shift depends on the letter's position in the word, not just a constant shift.",
+        "In truth-teller puzzles, test each assumption fully; a single contradiction eliminates that case."
+      ],
+      "pyq": [
+        {
+          "label": "Logical Reasoning",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/general-aptitude/logical-reasoning"
+        }
+      ],
+      "pyqTip": "Logical-reasoning questions are usually arrangement puzzles, syllogisms, statement-conclusion items and short deductions. Draw a quick diagram or table for every arrangement question instead of working in your head.",
+      "read": "R. S. Aggarwal - A Modern Approach to Verbal and Non-Verbal Reasoning (verbal reasoning chapters on syllogism, coding, seating and blood relations)",
+      "problems": [
+        {
+          "level": 1,
+          "type": "MCQ",
+          "q": "Statements: All pens are tools. Some tools are red. Conclusions: I. Some pens are red. II. Some red things are tools. Which conclusion(s) follow?",
+          "options": [
+            "(A) Only I",
+            "(B) Only II",
+            "(C) Both I and II",
+            "(D) Neither I nor II"
+          ],
+          "answer": "(B)",
+          "solution": "'Some tools are red' can be converted to 'Some red things are tools', so II follows. For I, draw the pens circle inside the tools circle, and draw the red circle overlapping tools only in the part outside pens. Both statements are still satisfied but no pen is red, so I does not necessarily follow. Hence only II follows."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "In a certain code, COLD is written as DQOH. How is WARM written in the same code?",
+          "options": [
+            "(A) XCUQ",
+            "(B) XBUQ",
+            "(C) XCVQ",
+            "(D) YCUQ"
+          ],
+          "answer": "(A)",
+          "solution": "Compare letter by letter: C to D is +1, O to Q is +2, L to O is +3 and D to H is +4. So the k-th letter is shifted forward by k places. For WARM: W + 1 = X, A + 2 = C, R + 3 = U, M + 4 = Q. The code is XCUQ."
+        },
+        {
+          "level": 3,
+          "type": "MCQ",
+          "q": "Six people P, Q, R, S, T and U sit in a row in seats numbered 1 to 6 from left to right, all facing north (so 'to the right of' means a higher seat number). (i) R sits at one of the two ends. (ii) Q sits immediately to the right of P. (iii) Exactly two people sit between S and R. (iv) T does not sit next to S. (v) U sits somewhere to the left of P. (vi) T does not sit at either end. Who sits in seat 3?",
+          "options": [
+            "(A) P",
+            "(B) S",
+            "(C) T",
+            "(D) U"
+          ],
+          "answer": "(D)",
+          "solution": "By (i) and (iii), either R = 1 and S = 4, or R = 6 and S = 3. Case R = 6, S = 3: seats 1, 2, 4, 5 remain and the pair P, Q must take adjacent seats 1-2 or 4-5. If P = 1, no seat is left of P for U, which breaks (v); so P = 4, Q = 5, and T, U take seats 1 and 2. By (vi) T cannot be in seat 1, so T = 2, but then T is next to S in seat 3, breaking (iv). So this case fails. Case R = 1, S = 4: seats 2, 3, 5, 6 remain. If P = 2, Q = 3, then U would need a seat left of 2, but seat 1 is R; so P = 5, Q = 6. T and U take seats 2 and 3; by (iv) T is not in seat 3 (next to S), so T = 2 and U = 3. The unique order is R, T, U, S, P, Q, so seat 3 is U."
+        }
+      ]
+    },
+    {
+      "id": "ga4",
+      "title": "Spatial aptitude",
+      "priority": "medium",
+      "new2027": false,
+      "syllabus": "Spatial aptitude",
+      "subtopics": [
+        "Paper folding and punching: tracking holes through each fold",
+        "Paper cutting: predicting the shape of the cut-out after unfolding",
+        "Rotation of a figure by 90, 180 and 270 degrees",
+        "Mirror images (vertical and horizontal mirror lines) and water images",
+        "Cube nets: which faces are opposite and which are adjacent",
+        "Dice: deducing hidden faces from two or more views",
+        "Painted cube cut into smaller cubes: counting painted faces",
+        "Counting squares, rectangles and triangles in a figure",
+        "Counting cubes in a stack described layer by layer",
+        "Pattern completion and figure series described in words"
+      ],
+      "formulas": [
+        {
+          "name": "Painted n x n x n cube cut into unit cubes",
+          "tex": "3\\text{ faces}: 8,\\quad 2\\text{ faces}: 12(n - 2),\\quad 1\\text{ face}: 6(n - 2)^2,\\quad 0\\text{ faces}: (n - 2)^3"
+        },
+        {
+          "name": "Cube net: straight line of three squares",
+          "tex": "\\text{1st and 3rd squares of any straight run of three are opposite faces}"
+        },
+        {
+          "name": "Cube net: Z-shape of four squares",
+          "tex": "\\text{In a Z (or S) shape of four squares, the two end squares are opposite faces}"
+        },
+        {
+          "name": "Folding and punching",
+          "tex": "k \\text{ folds} \\Rightarrow 2^k \\text{ layers};\\ \\text{one punch through all layers} \\Rightarrow 2^k \\text{ holes (fewer if the hole lies on a fold line)}"
+        },
+        {
+          "name": "Rotation by 90 degrees about the origin",
+          "tex": "\\text{clockwise}: (x, y) \\to (y, -x);\\qquad \\text{anticlockwise}: (x, y) \\to (-y, x)"
+        },
+        {
+          "name": "Mirror images",
+          "tex": "\\text{vertical mirror}: (x, y) \\to (-x, y);\\qquad \\text{horizontal mirror (water image)}: (x, y) \\to (x, -y)"
+        },
+        {
+          "name": "Squares in an n x n grid",
+          "tex": "1^2 + 2^2 + \\cdots + n^2 = \\frac{n(n + 1)(2n + 1)}{6}"
+        },
+        {
+          "name": "Rectangles in an m x n grid (squares included)",
+          "tex": "\\binom{m + 1}{2}\\binom{n + 1}{2}"
+        },
+        {
+          "name": "Mirror image of a clock",
+          "tex": "\\text{Mirror time} = 11{:}60 - \\text{actual time (for times from 1:00 to 11:59)}"
+        }
+      ],
+      "traps": [
+        "A hole punched exactly on a fold line produces fewer holes after unfolding; check where the punch sits.",
+        "Two squares adjacent in a cube net are always adjacent on the cube, but two squares not adjacent in the net may still be adjacent on the cube.",
+        "A mirror image is not the same as a 180-degree rotation; mirroring reverses left and right only.",
+        "When counting painted cubes, the formula needs n >= 2; for n = 1 the single cube has all six faces painted.",
+        "In dice questions, first check whether the dice is standard (opposite faces sum to 7); if not, deduce opposites only from the given views."
+      ],
+      "pyq": [
+        {
+          "label": "Logical Reasoning",
+          "url": "https://questions.examside.com/past-years/gate/gate-ece/general-aptitude/logical-reasoning"
+        }
+      ],
+      "pyqTip": "Spatial questions appear inside the logical-reasoning set: paper folding, rotation and mirror images, cube nets and counting figures. They are often based on pictures, so practise sketching each step quickly on rough paper.",
+      "read": "R. S. Aggarwal - A Modern Approach to Verbal and Non-Verbal Reasoning (non-verbal reasoning chapters on paper folding, paper cutting, mirror images, cubes and dice)",
+      "problems": [
+        {
+          "level": 1,
+          "type": "NAT",
+          "q": "A solid cube is painted on all six faces and then cut into 64 identical smaller cubes. The number of small cubes with paint on exactly two faces is ____.",
+          "answer": "24 (exact)",
+          "solution": "64 small cubes means the cube is cut $4\\times4\\times4$, so $n = 4$. Cubes with exactly two painted faces lie on the edges of the big cube but not at its corners. Each of the 12 edges has $n - 2 = 2$ such cubes. Total $= 12\\times2 = 24$."
+        },
+        {
+          "level": 2,
+          "type": "MCQ",
+          "q": "A square sheet of paper is folded in half by bringing its left edge onto its right edge. It is then folded in half again by bringing its top edge onto its bottom edge, giving a square one-quarter of the original size. In this folded square, the corner where the two fold lines meet (this corner is the centre of the original sheet) is cut off with one straight cut, removing a small right isosceles triangle whose equal sides lie along the two fold lines. When the sheet is fully unfolded, what is seen?",
+          "options": [
+            "(A) Four small triangular notches, one at each corner of the sheet",
+            "(B) A single square hole at the centre, with its sides at 45 degrees to the edges of the sheet",
+            "(C) Four separate triangular holes around the centre",
+            "(D) Two triangular holes on the vertical centre line"
+          ],
+          "answer": "(B)",
+          "solution": "The cut corner of the folded square is the centre of the original sheet, so the hole must be at the centre, not at the corners; this rules out (A). The removed triangle has its right angle at the centre and its two equal sides along the fold lines. Unfolding the second fold reflects it across the horizontal fold line, and unfolding the first fold reflects both across the vertical fold line. The four right triangles meet at the centre and share their sides along the fold lines, so they join into one piece rather than separate holes; this rules out (C) and (D). Four right isosceles triangles placed around a common right-angle vertex form a square whose vertices lie on the fold lines, i.e. a square tilted at 45 degrees (a diamond)."
+        },
+        {
+          "level": 3,
+          "type": "MCQ",
+          "q": "Six squares labelled A to F form a net of a cube, described on a grid of rows (top to bottom) and columns (left to right): row 1 has A in column 1 and B in column 2; row 2 has C in column 2 and D in column 3; row 3 has E in column 3 and F in column 4. So the edge-sharing neighbours in the net are A-B, B-C, C-D, D-E and E-F (a staircase shape). When the net is folded into a cube, which faces are opposite to A and to C respectively?",
+          "options": [
+            "(A) A is opposite D, and C is opposite F",
+            "(B) A is opposite E, and C is opposite F",
+            "(C) A is opposite D, and C is opposite E",
+            "(D) A is opposite F, and C is opposite D"
+          ],
+          "answer": "(A)",
+          "solution": "Use the Z-shape rule: in a Z or S chain of four squares (across, down, across), the two end squares are opposite. A-B-C-D is such a chain (A to B across, B to C down, C to D across), so A is opposite D. C-D-E-F is also such a chain, so C is opposite F. The remaining pair B and E must then be opposite. Check (C) and (D): C and E cannot be opposite because C is opposite F, and C and D share an edge in the net so they are adjacent on the cube. Only (A) is consistent. A step-by-step folding simulation confirms the pairs A-D, C-F and B-E."
+        }
+      ]
+    }
+  ]
+}
