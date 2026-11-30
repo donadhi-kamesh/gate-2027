@@ -22,7 +22,7 @@ export function renderTracker(chapters, onRefresh) {
     id => chapters[id] && !(store.isTicked(id, "learn") && store.isTicked(id, "pyq"))
   );
   const nextCh = nextId ? chapters[nextId] : null;
-  const openSet = new Set(Array.isArray(store.prefs.openPhases) ? store.prefs.openPhases : [0]);
+  const openSet = new Set(Array.isArray(store.prefs.openPhases) ? store.prefs.openPhases : []);
 
   function matchesFilter(ch) {
     if (!ch) return false;
@@ -114,7 +114,7 @@ export function renderTracker(chapters, onRefresh) {
         type: "button",
         class: "btn btn-ghost small",
         onclick: () => {
-          const nextOpen = allExpanded ? [0] : PHASES.map((_, i) => i);
+          const nextOpen = allExpanded ? [] : PHASES.map((_, i) => i);
           store.updatePrefs({ openPhases: nextOpen });
           onRefresh();
         }

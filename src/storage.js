@@ -9,7 +9,7 @@ import { ALL_CHAPTER_IDS, TICKS } from "./syllabus.js";
 
 const LS_PROGRESS = "gate-ec-2027-progress-v3";
 const LS_CHAPTERS = "gate-ec-2027-chapters-v3";
-const LS_PREFS    = "gate-ec-2027-prefs-v3";
+const LS_PREFS    = "gate-ec-2027-prefs-v4";
 const LEGACY_LS_P = "gate-ec-2027-progress-v2";
 
 function safeParse(key, fallback) {
@@ -65,7 +65,7 @@ class StudyStore {
     this.progress = migrateLegacyProgress();
     this.chapters = safeParse(LS_CHAPTERS, {});
     this.prefs = Object.assign(
-      { math: "latex", output: "pdf", openPhases: [0] },
+      { math: "latex", output: "pdf", openPhases: [] },
       safeParse(LS_PREFS, {})
     );
     this.user = null;
