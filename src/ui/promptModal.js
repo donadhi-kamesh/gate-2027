@@ -41,10 +41,10 @@ export function openPromptModal(chapter, initialSlotKey = "notes") {
       : [extLink(examSideBase, { class: "inline-link" }, `${subj.name} on ExamSide`)];
 
     pyqBanner.replaceChildren(
-      h("strong", null, "Before pasting: "),
-      "open this chapter's PYQs on ExamSide (",
+      h("strong", null, "No attachment needed: "),
+      "this prompt tells Gemini to search for verified GATE EC PYQs itself (with ExamSide reference links included). You can also browse them directly: ",
       ...links,
-      "), save/print them as PDF or screenshots, attach them in Gemini, then paste this prompt."
+      "."
     );
   }
 

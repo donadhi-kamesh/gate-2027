@@ -1,4 +1,4 @@
-import { SLOTS, subjectOf, codeOf } from "./syllabus.js";
+import { SLOTS, SUBJECTS, subjectIdOf, subjectOf, codeOf } from "./syllabus.js";
 
 function numbered(list) {
   return list.map((item, i) => `${i + 1}. ${item}`).join("\n");
@@ -66,7 +66,7 @@ export function buildPrompt(chapter, slotKey, options = {}) {
     "- Give every key formula its own centered box/line with open space around it. Only explain non-obvious symbols, units, and validity conditions (don't waste lines defining obvious letters like V, I, R, t).",
     "- Use clean comparison tables whenever contrasting 2+ cases, tests, or circuits.",
     "- State sign/reference conventions clearly where needed" + (chapter.read ? ` (aligned with ${chapter.read}).` : "."),
-    "- Recompute every numerical answer twice before finalizing. Never invent GATE question years or mark counts.",
+    "- Recompute every numerical answer twice before finalizing. Only cite a GATE year or marks when verified from a real source — never guess or invent them.",
     `- ${mathInstruction(math)}`
   ].join("\n");
 
@@ -149,6 +149,12 @@ export function buildPrompt(chapter, slotKey, options = {}) {
   }
 
   // slotKey === "pyq"
+  const sid = subjectIdOf(chapter.id);
+  const examSideFallback = `https://questions.examside.com/past-years/gate/gate-ece/${SUBJECTS[sid]?.examside || ""}`;
+  const pyqSources = chapter.pyq && chapter.pyq.length
+    ? chapter.pyq.map(p => `- ${p.label}: ${p.url}`).join("\n")
+    : `- ${subj ? subj.name : "GATE ECE"} on ExamSide: ${examSideFallback}`;
+
   return [
     outputInstruction(
       chapter,
@@ -156,20 +162,29 @@ export function buildPrompt(chapter, slotKey, options = {}) {
       output,
       "No page limit — give each question clean breathing space proportional to its complexity."
     ),
-    "I have attached previous-year GATE EC questions for this chapter. Solve each one clearly and spaciously as an experienced GATE ECE teacher.",
+    "Use web search yourself to find and compile a strong, representative set of real previous-year GATE EC (ECE) questions for the chapter below, then solve each one clearly as an experienced GATE ECE teacher. I am NOT attaching the papers — search and verify them yourself.",
     context,
+    "SUBTOPICS TO COVER WITH PYQs:\n" + bullets(subs),
+    "STARTING SOURCES TO SEARCH (also check GateOverflow / official IIT GATE EC papers to verify exact wording & official keys):\n" + pyqSources,
     [
-      "FOR EACH QUESTION (in the order attached):",
-      "- **Q<n>** (with year if shown) — *Concept tested* in one short phrase.",
-      "- **Idea / Approach**: 1–2 simple sentences on how to recognise and start the problem fast.",
+      "SELECTION RULES:",
+      "- Pick ~15–20 real, verified GATE EC questions spanning recent years (especially 2015–2026) plus classic high-yield older GATE EC questions, spread across the subtopics above (skip near-duplicates).",
+      chapter.new2027
+        ? "- Note: this topic is new or newly emphasized in GATE EC 2027. Where GATE EC has few past questions, also pull relevant verified GATE CS / EE / IN PYQs that match the 2027 EC syllabus (label the paper clearly, e.g. GATE CS 2022)."
+        : "- Stick strictly to the GATE 2027 EC syllabus. Skip off-syllabus legacy questions (8085 microprocessor, 555 timer, power amplifiers, network graphs/topology, numerical methods).",
+      "- Only include genuine GATE questions verified via your search — never fabricate a question or guess a year/set. Cross-check every final answer against the official GATE answer key."
+    ].join("\n"),
+    [
+      "FOR EACH QUESTION (grouped or ordered cleanly):",
+      "- **Q<n> — [GATE EC <Year> · 1M/2M · MCQ/MSQ/NAT]** followed by the full question statement (and options if MCQ/MSQ).",
+      "- **Concept tested**: one short phrase.",
+      "- **Approach**: 1–2 simple sentences on how to recognise and start the problem fast.",
       "- **Solution**: clean numbered steps, one step per line, bold final answer with units.",
       "- **Trap**: 1 short line on the mistake students commonly make (skip if trivial)."
     ].join("\n"),
     [
       "END WITH 'PYQ PATTERNS' (5–6 spaced bullets):",
-      "- Which subtopics repeat most often and which shortcuts save the most time.",
-      "- Cross-check against any official answer key in the attachment and flag discrepancies.",
-      "- Skip off-syllabus legacy questions (8085 microprocessor, 555 timer, power amplifiers, network graphs/topology, numerical methods)."
+      "- Which subtopics repeat most often and which calculation shortcuts save the most time in the exam."
     ].join("\n"),
     studyStyle
   ].filter(Boolean).join("\n\n");
