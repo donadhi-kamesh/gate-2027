@@ -18,14 +18,16 @@ export { DEFAULT_DRIVE_FOLDERS, CHAPTER_DRIVE_FOLDERS } from "./driveFolders.js"
 const rng = (prefix, count) => Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`);
 
 export const PHASES = [
-  { id: "p1", name: "Phase 1 · Foundations",                       items: ["em1", "em2", "em3", ...rng("net", 6)] },
-  { id: "p2", name: "Phase 2 · Signals & Complex Analysis",        items: [...rng("ss", 9), "em5"] },
-  { id: "p3", name: "Phase 3 · Control Systems",                   items: rng("cs", 7) },
-  { id: "p4", name: "Phase 4 · Digital Circuits",                  items: rng("dc", 10) },
-  { id: "p5", name: "Phase 5 · Electronic Devices & Analog",       items: [...rng("ed", 6), ...rng("ac", 8)] },
-  { id: "p6", name: "Phase 6 · Probability & Communications",      items: ["em6", ...rng("cm", 9)] },
-  { id: "p7", name: "Phase 7 · Vector Analysis & Electromagnetics",items: ["em4", ...rng("emt", 9)] },
-  { id: "p8", name: "Alongside · General Aptitude",                items: rng("ga", 4) }
+  { id: "em",  name: "01 · Engineering Mathematics", items: rng("em", 6) },
+  { id: "net", name: "02 · Network Theory",          items: rng("net", 6) },
+  { id: "ss",  name: "03 · Signals and Systems",     items: rng("ss", 9) },
+  { id: "cs",  name: "04 · Control Systems",         items: rng("cs", 7) },
+  { id: "dc",  name: "05 · Digital Circuits",        items: rng("dc", 10) },
+  { id: "ed",  name: "06 · Electronic Devices",      items: rng("ed", 6) },
+  { id: "ac",  name: "07 · Analog Circuits",         items: rng("ac", 8) },
+  { id: "cm",  name: "08 · Communications",          items: rng("cm", 9) },
+  { id: "emt", name: "09 · Electromagnetics",        items: rng("emt", 9) },
+  { id: "ga",  name: "10 · General Aptitude",        items: rng("ga", 4) }
 ];
 
 export const ALL_CHAPTER_IDS = PHASES.flatMap(p => p.items);

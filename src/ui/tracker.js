@@ -1,8 +1,9 @@
-import { h, icon } from "../dom.js";
+import { h, extLink, icon } from "../dom.js";
 import {
   PHASES, ALL_CHAPTER_IDS, TICKS, SLOTS, EXAM_DATE,
   subjectOf, codeOf
 } from "../syllabus.js";
+import { getSubjectDriveFolderUrl } from "../drive.js";
 import { store } from "../storage.js";
 import { renderHeader } from "./header.js";
 
@@ -148,6 +149,11 @@ export function renderTracker(chapters, onRefresh) {
         h("summary", { class: "phase-head" },
           icon("chevronRight", 16),
           h("h2", null, phase.name),
+          extLink(getSubjectDriveFolderUrl(phase.id, store.progress.driveFolders), {
+            class: "phase-drive small",
+            title: `Open ${phase.name} folder in Google Drive`,
+            onclick: (e) => e.stopPropagation()
+          }, icon("folder", 13), "Drive"),
           h("span", { class: "mono small muted" }, `${phaseDone}/${phaseTotal}`)
         ),
         h("div", { class: "table-head" },
@@ -162,9 +168,8 @@ export function renderTracker(chapters, onRefresh) {
           return h("div", { class: "chapter-row" + (allDone ? " is-done" : "") },
             h("span", { class: "code-pill mono" }, codeOf(ch.id)),
             h("a", { class: "chapter-link", href: `#c-${ch.id}` },
-              h("span", { class: "chapter-name" }, ch.title),
-              h("span", { class: "chapter-sub" },
-                subjectOf(ch.id)?.name || "",
+              h("span", { class: "chapter-name" },
+                ch.title,
                 ch.new2027 ? h("span", { class: "badge badge-warm" }, "New 2027") : null,
                 ch.priority === "high" ? h("span", { class: "badge badge-soft" }, "High") : null
               )
