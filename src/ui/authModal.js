@@ -5,6 +5,7 @@ import { store } from "../storage.js";
 function friendlyAuthError(err) {
   const code = err && err.code ? err.code : "";
   if (code.includes("popup-closed-by-user")) return "Sign-in popup was closed.";
+  if (code.includes("popup-blocked")) return "Popup was blocked — redirecting to Google Sign-In instead…";
   if (code.includes("unauthorized-domain")) return "This domain isn't authorized in Firebase Auth yet. Add it under Firebase Console → Authentication → Settings → Authorized domains.";
   if (code.includes("invalid-credential") || code.includes("wrong-password")) return "Incorrect email or password.";
   if (code.includes("user-not-found")) return "No account found for that email. Try Create account instead.";
@@ -84,8 +85,8 @@ export function openAuthModal() {
         showError("");
         googleBtn.disabled = true;
         try {
-          await loginWithGoogle();
-          close();
+          const res = await loginWithGoogle();
+          if (res) close();
         } catch (err) {
           showError(friendlyAuthError(err));
         } finally {
