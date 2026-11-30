@@ -22,14 +22,14 @@ function mathInstruction(mathMode) {
   return "Math: render all equations properly as real typeset math (fractions, subscripts, Greek letters, integrals) — never leave raw LaTeX markup like \\frac or $...$ visible.";
 }
 
-function outputInstruction(chapter, slotKey, outputMode, targetPages) {
+function outputInstruction(chapter, slotKey, outputMode, lengthGuidance) {
   const fileName = cleanFileName(chapter, slotKey);
   if (outputMode === "chat") {
-    return `OUTPUT: Reply directly in clean Markdown (no PDF needed). Keep the length well-balanced — thorough enough to study seriously without fluff or repetition.`;
+    return `OUTPUT: Reply directly in clean Markdown (no PDF needed). ${lengthGuidance}`;
   }
   return [
     `OUTPUT: Generate a single downloadable PDF named "${fileName}.pdf". In chat, reply only with the download link and the page count.`,
-    `PDF STYLE: A4, 1.6 cm margins, 10.5–11 pt readable body font, 1.35 line spacing, page numbers in footer. NO title page, NO table of contents, and NO forced page break before every heading — let sections flow naturally, keeping tables and worked examples intact. Target roughly ${targetPages}.`
+    `PDF STYLE: A4, 1.6 cm margins, 10.5–11 pt readable body font, 1.35 line spacing, page numbers in footer. NO title page, NO table of contents, and NO forced page break before every heading — let sections flow naturally, keeping tables and worked examples intact. ${lengthGuidance}`
   ].join("\n");
 }
 
@@ -62,7 +62,7 @@ export function buildPrompt(chapter, slotKey, options = {}) {
 
   if (slotKey === "notes") {
     return [
-      outputInstruction(chapter, slotKey, output, "6–10 pages"),
+      outputInstruction(chapter, slotKey, output, "No artificial page limit — let the length match the depth and breadth of the concepts naturally: thorough where concepts are rich, brief where they are simple, with zero filler and no squeezing of later subtopics."),
       "You are an experienced GATE ECE teacher writing focused, self-contained study notes for a student learning this chapter seriously from scratch.",
       context,
       "SUBTOPICS TO COVER (group closely related items naturally if it reads cleaner, but cover every item solidly without skipping later ones):\n" + numbered(subs),
@@ -81,7 +81,7 @@ export function buildPrompt(chapter, slotKey, options = {}) {
 
   if (slotKey === "revision") {
     return [
-      outputInstruction(chapter, slotKey, output, "2–3 pages"),
+      outputInstruction(chapter, slotKey, output, "No fixed page limit — keep it tight, scannable, and proportional to the chapter's formulas and key ideas (compact reference density without dropping anything exam-relevant)."),
       "Create a high-density, crystal-clear GATE 2027 EC Revision & Formula Sheet for this chapter. Assume I have already studied the chapter once — this is for fast revision and recall.",
       context,
       "TOPICS TO COVER:\n" + numbered(subs),
@@ -100,7 +100,7 @@ export function buildPrompt(chapter, slotKey, options = {}) {
 
   if (slotKey === "practice") {
     return [
-      outputInstruction(chapter, slotKey, output, "5–7 pages"),
+      outputInstruction(chapter, slotKey, output, "No page limit — give every question and solution the exact space it needs to be clear and complete without rambling."),
       "Create a focused GATE 2027 EC practice set of 10 original questions on this chapter: 3 easy (1 mark), 5 standard GATE level (2 marks), and 2 hard multi-concept (2 marks). Mix MCQ, MSQ, and NAT (give acceptable numeric range for NAT).",
       context,
       "Spread the 10 questions across these subtopics:\n" + bullets(subs),
@@ -120,7 +120,7 @@ export function buildPrompt(chapter, slotKey, options = {}) {
 
   // slotKey === "pyq"
   return [
-    outputInstruction(chapter, slotKey, output, "compact & clean (proportional to attached questions)"),
+    outputInstruction(chapter, slotKey, output, "No page limit — size each solution naturally to the complexity of the question, keeping steps crisp and complete."),
     "I have attached previous-year GATE EC questions for this chapter. Solve each one cleanly as an experienced GATE ECE teacher.",
     context,
     [

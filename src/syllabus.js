@@ -50,8 +50,8 @@ export const TICKS = [
 ];
 
 export const SLOTS = [
-  { key: "notes",    label: "Study Notes",         hint: "Balanced 6–10 pg chapter notes" },
-  { key: "revision", label: "Revision & Formulas", hint: "Tight 2–3 pg formula + trap sheet" },
+  { key: "notes",    label: "Study Notes",         hint: "Complete concept-driven chapter notes" },
+  { key: "revision", label: "Revision & Formulas", hint: "Compact formula, fact & trap sheet" },
   { key: "practice", label: "Practice Set",        hint: "10 GATE-style questions + solutions" },
   { key: "pyq",      label: "Solved PYQs",         hint: "Step-by-step ExamSide PYQ solutions" }
 ];
