@@ -65,6 +65,7 @@ export function buildPrompt(chapter, slotKey, options = {}) {
     "- Keep every paragraph SHORT (max 2–3 lines, one clear idea per paragraph). Never pack 3 rules or 3 examples into one paragraph — put each on its own clean bullet line.",
     "- Give every key formula its own centered box/line with open space around it. Only explain non-obvious symbols, units, and validity conditions (don't waste lines defining obvious letters like V, I, R, t).",
     "- Use clean comparison tables whenever contrasting 2+ cases, tests, or circuits.",
+    "- DIAGRAMS (use clean vector SVG): whenever a visual helps (circuits, schematics, block/signal-flow diagrams, waveforms, pole-zero/Bode/Nyquist/root-locus plots, energy bands, logic/timing diagrams, spectra, or EM geometry), draw a crisp, minimal vector SVG diagram and embed it properly in the PDF — NEVER use ASCII art or 'Figure: ...' text placeholders. Give every SVG an explicit viewBox, clean light background, sharp dark strokes (1.5–2 px), one subtle accent color for signals/currents/highlights, clear arrows and polarity markings (+/−), readable sans-serif labels with zero overlapping or clipped text, and a short 1-line caption with breathing space above and below.",
     "- State sign/reference conventions clearly where needed" + (chapter.read ? ` (aligned with ${chapter.read}).` : "."),
     "- Recompute every numerical answer twice before finalizing. Only cite a GATE year or marks when verified from a real source — never guess or invent them.",
     `- ${mathInstruction(math)}`
@@ -86,7 +87,7 @@ export function buildPrompt(chapter, slotKey, options = {}) {
         "- Opening (3 short bullets max): what this chapter is about in plain words and what GATE usually tests here.",
         "- For each subtopic:",
         "  1. Plain intuition first (1–2 simple sentences — how to think about it visually or practically).",
-        "  2. Clean step-by-step explanation in short paragraphs or spaced bullets (include derivations only where GATE tests the reasoning).",
+        "  2. Clean step-by-step explanation in short paragraphs or spaced bullets, paired with crisp vector SVG diagrams wherever a circuit, plot, waveform, or visual sketch makes the idea click faster (include derivations only where GATE tests the reasoning).",
         "  3. Key formula(s) in a clean light-tinted box on their own line, with only non-obvious conditions/units.",
         "  4. Quick 'How to spot / test in GATE' bullet points where helpful.",
         "- Worked Examples: include 5–6 well-chosen GATE-level examples placed right after the concepts they illustrate (covering the main exam problem types, not forced on trivial points). Put each example in a clean shaded box with Given → Step-by-step working (one step per line) → Bold final answer with units.",
@@ -137,7 +138,7 @@ export function buildPrompt(chapter, slotKey, options = {}) {
       [
         "LAYOUT:",
         "## Part 1: Questions (Q1–Q10)",
-        "Label each `[Easy/Medium/Hard · MCQ/MSQ/NAT · 1M/2M]`. Put each option `(A)` to `(D)` on its own line with generous spacing between questions. No answers here.",
+        "Label each `[Easy/Medium/Hard · MCQ/MSQ/NAT · 1M/2M]`. Include a clean vector SVG diagram for any question involving a circuit, waveform, block diagram, or plot. Put each option `(A)` to `(D)` on its own line with generous spacing between questions. No answers here.",
         "## Part 2: Answer Key",
         "Clean table: `Q | Answer | Concept Tested`.",
         "## Part 3: Clear Step-by-Step Solutions",
@@ -176,7 +177,7 @@ export function buildPrompt(chapter, slotKey, options = {}) {
     ].join("\n"),
     [
       "FOR EACH QUESTION (grouped or ordered cleanly):",
-      "- **Q<n> — [GATE EC <Year> · 1M/2M · MCQ/MSQ/NAT]** followed by the full question statement (and options if MCQ/MSQ).",
+      "- **Q<n> — [GATE EC <Year> · 1M/2M · MCQ/MSQ/NAT]** followed by the full question statement, a clean vector SVG diagram if the question has a circuit/plot/waveform, and options if MCQ/MSQ.",
       "- **Concept tested**: one short phrase.",
       "- **Approach**: 1–2 simple sentences on how to recognise and start the problem fast.",
       "- **Solution**: clean numbered steps, one step per line, bold final answer with units.",
