@@ -17,26 +17,34 @@ function cleanFileName(chapter, slotKey) {
 
 function mathInstruction(mathMode) {
   if (mathMode === "plain") {
-    return "Math: write equations in clean Unicode (e.g., ω₀ = 1/√(LC), V_out = −(R_f/R_in)·V_in) on their own lines. Avoid raw LaTeX backslashes so nothing breaks in PDF export.";
+    return "Math: write equations in clean Unicode (e.g., ω₀ = 1/√(LC), V_out = −(R_f/R_in)·V_in) on their own centered lines. Avoid raw LaTeX backslashes so nothing breaks in PDF export.";
   }
-  return "Math: render all equations properly as real typeset math (fractions, subscripts, Greek letters, integrals) — never leave raw LaTeX markup like \\frac or $...$ visible.";
+  return "Math: typeset all equations cleanly as real rendered math (fractions, subscripts, Greek letters, matrices, integrals) on their own spacious centered lines — never leave raw LaTeX like \\frac or $...$ visible.";
 }
 
-function outputInstruction(chapter, slotKey, outputMode, lengthGuidance) {
+function outputInstruction(chapter, slotKey, outputMode, lengthGuidance, compact = false) {
   const fileName = cleanFileName(chapter, slotKey);
   if (outputMode === "chat") {
-    return `OUTPUT: Reply directly in clean Markdown (no PDF needed). ${lengthGuidance}`;
+    return `OUTPUT: Reply directly in clean, spacious Markdown (no PDF needed). ${lengthGuidance}`;
   }
+  const typo = compact
+    ? "A4 pages, 2.0 cm margins, clean sans-serif font (11 pt body, 1.45 line spacing), generous cell padding in tables, and clear gaps between sections."
+    : "A4 pages, 2.2 cm margins on all sides, clean modern sans-serif body font at 11.5–12 pt with 1.55 line spacing, and page numbers in the footer.";
+  const spacing = compact
+    ? "Keep it scannable and airy — never cram rows or formulas together."
+    : "GENEROUS BREATHING SPACE: leave 22–26 pt of open space above every numbered section heading, 12 pt between paragraphs and list items, and 14 pt above/below every formula box, table, and worked example. Keep ~30–35% of every page as clean white space so it feels calm and effortless to study on a screen or printout.";
+
   return [
     `OUTPUT: Generate a single downloadable PDF named "${fileName}.pdf". In chat, reply only with the download link and the page count.`,
-    `PDF STYLE: A4, 1.6 cm margins, 10.5–11 pt readable body font, 1.35 line spacing, page numbers in footer. NO title page, NO table of contents, and NO forced page break before every heading — let sections flow naturally, keeping tables and worked examples intact. ${lengthGuidance}`
+    `PDF LAYOUT & BREATHING ROOM: ${typo} ${spacing} NO title page, NO table of contents, and NO forced page break before every heading (let sections flow naturally, just avoid splitting a short box or worked example awkwardly across pages). ${lengthGuidance}`
   ].join("\n");
 }
 
 /**
- * Balanced, high-signal GATE EC 2027 prompts:
- * - No bloated 25-page padding, title pages, forced per-subtopic page breaks, or redundant symbol lists.
- * - No shallow summaries either — real conceptual clarity, exact conventions, and verified GATE-level steps.
+ * Simple-to-study, spacious, concept-driven GATE EC 2027 prompts:
+ * - Friendly teacher voice (plain intuition first, zero dense textbook walls).
+ * - Generous whitespace & short scannable chunks (max 2–3 short lines per paragraph).
+ * - No artificial page caps — length follows the concept naturally, without fluff or cramming.
  */
 export function buildPrompt(chapter, slotKey, options = {}) {
   const { math = "latex", output = "pdf" } = options;
@@ -51,91 +59,118 @@ export function buildPrompt(chapter, slotKey, options = {}) {
     `Official syllabus scope: ${chapter.syllabus || chapter.title}`
   ].join("\n");
 
-  const coreDiscipline = [
-    "QUALITY & DEPTH RULES:",
-    "- Write at real GATE EC 2027 depth: build crisp intuition before formulas, skip textbook history/filler, and never hand-wave key steps.",
-    "- Do NOT pad with motivational intros, repetitive sub-templates, or definitions of obvious symbols (like V, I, R, t). Only define non-obvious symbols, units, and validity conditions.",
-    "- State sign/reference conventions explicitly wherever ambiguity exists" + (chapter.read ? ` (follow standard texts like ${chapter.read}).` : "."),
+  const studyStyle = [
+    "WRITING & CLARITY RULES (very important):",
+    "- Write like a great human teacher explaining to a smart beginner — plain, simple English first, formal math second. Avoid dense, dry textbook prose.",
+    "- Keep every paragraph SHORT (max 2–3 lines, one clear idea per paragraph). Never pack 3 rules or 3 examples into one paragraph — put each on its own clean bullet line.",
+    "- Give every key formula its own centered box/line with open space around it. Only explain non-obvious symbols, units, and validity conditions (don't waste lines defining obvious letters like V, I, R, t).",
+    "- Use clean comparison tables whenever contrasting 2+ cases, tests, or circuits.",
+    "- State sign/reference conventions clearly where needed" + (chapter.read ? ` (aligned with ${chapter.read}).` : "."),
     "- Recompute every numerical answer twice before finalizing. Never invent GATE question years or mark counts.",
     `- ${mathInstruction(math)}`
   ].join("\n");
 
   if (slotKey === "notes") {
     return [
-      outputInstruction(chapter, slotKey, output, "No artificial page limit — let the length match the depth and breadth of the concepts naturally: thorough where concepts are rich, brief where they are simple, with zero filler and no squeezing of later subtopics."),
-      "You are an experienced GATE ECE teacher writing focused, self-contained study notes for a student learning this chapter seriously from scratch.",
+      outputInstruction(
+        chapter,
+        slotKey,
+        output,
+        "No artificial page limit — let the length match the depth of the concepts naturally. Never pad with fluff, and never cram or rush later subtopics."
+      ),
+      "Act as a clear, patient GATE ECE teacher writing clean, easy-to-study notes for a student learning this chapter from scratch.",
       context,
-      "SUBTOPICS TO COVER (group closely related items naturally if it reads cleaner, but cover every item solidly without skipping later ones):\n" + numbered(subs),
+      "SUBTOPICS TO COVER (cover every subtopic clearly in order; group closely related ones only if it reads more naturally):\n" + numbered(subs),
       [
         "STRUCTURE:",
-        "- Start straight with a 3-line chapter roadmap (what this chapter is really about and how GATE tests it).",
-        "- Cover each subtopic/group with clear intuition, concise derivations only where GATE tests the idea, clean formulas on their own lines (with validity conditions), and comparison tables whenever contrasting 2+ cases/circuits/modes.",
-        "- Include 5–6 well-chosen GATE-level worked examples placed where they matter most (covering the main numerical archetypes — not a forced trivial example on every subtopic). Put each example in a light shaded box with numbered steps and a bold final answer with units.",
-        "- End with a compact 'Common Exam Traps' bullet list (5–7 high-value traps" + (traps.length ? ", including these key ones" : "") + ")."
+        "- Opening (3 short bullets max): what this chapter is about in plain words and what GATE usually tests here.",
+        "- For each subtopic:",
+        "  1. Plain intuition first (1–2 simple sentences — how to think about it visually or practically).",
+        "  2. Clean step-by-step explanation in short paragraphs or spaced bullets (include derivations only where GATE tests the reasoning).",
+        "  3. Key formula(s) in a clean light-tinted box on their own line, with only non-obvious conditions/units.",
+        "  4. Quick 'How to spot / test in GATE' bullet points where helpful.",
+        "- Worked Examples: include 5–6 well-chosen GATE-level examples placed right after the concepts they illustrate (covering the main exam problem types, not forced on trivial points). Put each example in a clean shaded box with Given → Step-by-step working (one step per line) → Bold final answer with units.",
+        "- Closing section — 'Common Exam Traps': 5–7 crisp, spaced one-line bullets" + (traps.length ? " (make sure these are covered)." : ".")
       ].join("\n"),
-      traps.length ? "Key traps to make sure are addressed:\n" + bullets(traps) : "",
-      formulaNames.length ? "Must-include standard formulas:\n" + bullets(formulaNames) : "",
-      coreDiscipline
+      traps.length ? "Key traps to include:\n" + bullets(traps) : "",
+      formulaNames.length ? "Standard formulas to include:\n" + bullets(formulaNames) : "",
+      studyStyle
     ].filter(Boolean).join("\n\n");
   }
 
   if (slotKey === "revision") {
     return [
-      outputInstruction(chapter, slotKey, output, "No fixed page limit — keep it tight, scannable, and proportional to the chapter's formulas and key ideas (compact reference density without dropping anything exam-relevant)."),
-      "Create a high-density, crystal-clear GATE 2027 EC Revision & Formula Sheet for this chapter. Assume I have already studied the chapter once — this is for fast revision and recall.",
+      outputInstruction(
+        chapter,
+        slotKey,
+        output,
+        "No fixed page limit — keep it concise and clean, sized naturally to the chapter's formulas and shortcuts with comfortable breathing room.",
+        true
+      ),
+      "Create a clean, spacious, easy-to-scan GATE 2027 EC Revision & Formula Sheet for quick recall before tests.",
       context,
       "TOPICS TO COVER:\n" + numbered(subs),
       [
         "STRUCTURE:",
-        "1. Master Formula Table (grouped by subtopic): columns `Formula | Meaning & Conditions | Watch Out` — compact, scannable, complete.",
-        "2. Key Concept Bullets: short, high-signal facts and shortcuts (max 15–20 words per bullet) for non-formula ideas (graphs, stability rules, polarity, special cases).",
-        "3. Top Exam Traps: 5–6 crisp one-line mistakes that cost marks in GATE.",
-        "4. Quick Recall Check: 6–8 one-line self-check prompts ('Can I derive/compute ...?')."
+        "1. Formula Reference Tables (grouped by subtopic): columns `Formula | Meaning & When to Use | Watch Out` with generous row padding.",
+        "2. Must-Remember Concepts & Shortcuts: short, crisp bullets (one clear idea per bullet, plenty of line spacing).",
+        "3. Top Exam Traps: 5–6 one-line mistakes that commonly cost marks.",
+        "4. Quick Self-Check: 6–8 one-line prompts ('Can I quickly solve / identify …?')."
       ].join("\n"),
-      formulaNames.length ? "Make sure every one of these formulas is included:\n" + bullets(formulaNames) : "",
+      formulaNames.length ? "Include all of these standard formulas:\n" + bullets(formulaNames) : "",
       traps.length ? "Include these traps:\n" + bullets(traps) : "",
-      coreDiscipline
+      studyStyle
     ].filter(Boolean).join("\n\n");
   }
 
   if (slotKey === "practice") {
     return [
-      outputInstruction(chapter, slotKey, output, "No page limit — give every question and solution the exact space it needs to be clear and complete without rambling."),
+      outputInstruction(
+        chapter,
+        slotKey,
+        output,
+        "No page limit — give every question and solution comfortable white space so it's pleasant to solve and review."
+      ),
       "Create a focused GATE 2027 EC practice set of 10 original questions on this chapter: 3 easy (1 mark), 5 standard GATE level (2 marks), and 2 hard multi-concept (2 marks). Mix MCQ, MSQ, and NAT (give acceptable numeric range for NAT).",
       context,
       "Spread the 10 questions across these subtopics:\n" + bullets(subs),
       [
         "LAYOUT:",
         "## Part 1: Questions (Q1–Q10)",
-        "Label each with `[Easy/Medium/Hard · MCQ/MSQ/NAT · 1M/2M]`. Clean spacing between questions. No answers here.",
+        "Label each `[Easy/Medium/Hard · MCQ/MSQ/NAT · 1M/2M]`. Put each option `(A)` to `(D)` on its own line with generous spacing between questions. No answers here.",
         "## Part 2: Answer Key",
-        "Compact table: `Q | Answer | Core Concept`.",
-        "## Part 3: Concise Solutions",
-        "Step-by-step, crisp working (no fluff) with bold final answer and units. For tricky MCQ/MSQ options, add a brief 1-line reason why tempting distractors fail."
+        "Clean table: `Q | Answer | Concept Tested`.",
+        "## Part 3: Clear Step-by-Step Solutions",
+        "One short heading per question, numbered steps (one step per line), bold final answer with units, and a brief note on tempting wrong options where helpful."
       ].join("\n"),
-      "Write original GATE-style questions (do not copy past GATE questions). Verify every numeric calculation carefully.",
-      coreDiscipline
+      "Write original GATE-style questions (do not copy past GATE questions). Verify every numeric calculation twice.",
+      studyStyle
     ].filter(Boolean).join("\n\n");
   }
 
   // slotKey === "pyq"
   return [
-    outputInstruction(chapter, slotKey, output, "No page limit — size each solution naturally to the complexity of the question, keeping steps crisp and complete."),
-    "I have attached previous-year GATE EC questions for this chapter. Solve each one cleanly as an experienced GATE ECE teacher.",
+    outputInstruction(
+      chapter,
+      slotKey,
+      output,
+      "No page limit — give each question clean breathing space proportional to its complexity."
+    ),
+    "I have attached previous-year GATE EC questions for this chapter. Solve each one clearly and spaciously as an experienced GATE ECE teacher.",
     context,
     [
       "FOR EACH QUESTION (in the order attached):",
-      "- **Q<n>** (include year if shown) — *Concept tested* in one short phrase.",
-      "- **Method**: 1–2 sentences on how to spot and set up the solution fast.",
-      "- **Solution**: clean numbered steps, bold final answer with units.",
-      "- **Trap**: 1 crisp line on the mistake students commonly make (skip if trivial)."
+      "- **Q<n>** (with year if shown) — *Concept tested* in one short phrase.",
+      "- **Idea / Approach**: 1–2 simple sentences on how to recognise and start the problem fast.",
+      "- **Solution**: clean numbered steps, one step per line, bold final answer with units.",
+      "- **Trap**: 1 short line on the mistake students commonly make (skip if trivial)."
     ].join("\n"),
     [
-      "END WITH A SHORT 'PYQ PATTERNS' SUMMARY (5–6 bullets):",
-      "- Which subtopics repeat most often and which calculation shortcuts save the most time.",
+      "END WITH 'PYQ PATTERNS' (5–6 spaced bullets):",
+      "- Which subtopics repeat most often and which shortcuts save the most time.",
       "- Cross-check against any official answer key in the attachment and flag discrepancies.",
       "- Skip off-syllabus legacy questions (8085 microprocessor, 555 timer, power amplifiers, network graphs/topology, numerical methods)."
     ].join("\n"),
-    coreDiscipline
+    studyStyle
   ].filter(Boolean).join("\n\n");
 }
