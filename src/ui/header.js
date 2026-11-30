@@ -53,9 +53,9 @@ export function updateHeaderLive() {
   const dot = document.getElementById("sync-dot");
   if (dot) dot.className = "sync-dot " + store.syncState;
   const label = document.getElementById("sync-label");
-  if (label && store.user) {
-    label.textContent = store.user.displayName
-      ? store.user.displayName.split(" ")[0]
-      : (store.user.email || "Account").split("@")[0];
+  if (label) {
+    label.textContent = store.user
+      ? (store.user.displayName ? store.user.displayName.split(" ")[0] : (store.user.email || "Account").split("@")[0])
+      : "Sign in";
   }
 }

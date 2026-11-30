@@ -1,6 +1,10 @@
 import { initializeApp } from "firebase/app";
 import {
-  getAuth,
+  initializeAuth,
+  indexedDBLocalPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  browserPopupRedirectResolver,
   GoogleAuthProvider,
   signInWithPopup,
   signInWithRedirect,
@@ -8,9 +12,7 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut,
-  onAuthStateChanged,
-  setPersistence,
-  browserLocalPersistence
+  onAuthStateChanged
 } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
@@ -33,10 +35,14 @@ const firebaseConfig = {
 };
 
 export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
 
-setPersistence(auth, browserLocalPersistence).catch(() => {});
+// Atomic persistence initialization — avoids any setPersistence() race with getRedirectResult()
+export const auth = initializeAuth(app, {
+  persistence: [browserLocalPersistence, indexedDBLocalPersistence, browserSessionPersistence],
+  popupRedirectResolver: browserPopupRedirectResolver
+});
+
+export const db = getFirestore(app);
 
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
@@ -54,12 +60,15 @@ export function clearAuthError() {
   lastAuthError = null;
 }
 
-// Complete any pending redirect sign-in on page load and surface errors visibly
-getRedirectResult(auth).catch((err) => {
-  lastAuthError = err;
-  console.error("Google redirect sign-in failed:", err);
-  for (const fn of authErrorListeners) fn(err);
-});
+// Complete any pending redirect sign-in cleanly and surface errors visibly
+export const redirectReady = getRedirectResult(auth)
+  .then((res) => (res && res.user ? res.user : null))
+  .catch((err) => {
+    lastAuthError = err;
+    console.error("Google redirect sign-in failed:", err);
+    for (const fn of authErrorListeners) fn(err);
+    return null;
+  });
 
 export async function loginWithGoogle() {
   clearAuthError();

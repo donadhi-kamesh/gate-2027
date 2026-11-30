@@ -4,7 +4,7 @@ import {
   setDoc,
   onSnapshot
 } from "firebase/firestore";
-import { db, subscribeAuth } from "./firebase.js";
+import { db, subscribeAuth, redirectReady } from "./firebase.js";
 import { ALL_CHAPTER_IDS, TICKS } from "./syllabus.js";
 
 const LS_PROGRESS = "gate-ec-2027-progress-v3";
@@ -93,17 +93,34 @@ class StudyStore {
   }
 
   init() {
-    subscribeAuth((user) => {
-      this._detachSnapshots();
+    const applyUser = (user) => {
+      const nextUid = user ? user.uid : null;
+      const prevUid = this.user ? this.user.uid : null;
       this.user = user || null;
       if (!user) {
+        this._detachSnapshots();
         this._connected = false;
         this.setSync("local", "Saved locally · Sign in to sync");
         this.emit("auth");
         return;
       }
-      this._connectFirestore(user.uid);
       this.emit("auth");
+      if (nextUid !== prevUid || !this._connected) {
+        this._detachSnapshots();
+        try {
+          this._connectFirestore(user.uid);
+        } catch (err) {
+          console.error("Firestore init error:", err);
+          this.setSync("error", "Sync error · saved locally");
+        }
+      }
+    };
+
+    subscribeAuth(applyUser);
+    redirectReady.then((redirectUser) => {
+      if (redirectUser && (!this.user || this.user.uid !== redirectUser.uid)) {
+        applyUser(redirectUser);
+      }
     });
   }
 
