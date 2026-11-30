@@ -1,4 +1,4 @@
-import { DEFAULT_DRIVE_FOLDERS, subjectIdOf } from "./syllabus.js";
+import { DEFAULT_DRIVE_FOLDERS, CHAPTER_DRIVE_FOLDERS, subjectIdOf } from "./syllabus.js";
 
 /**
  * Extracts a Google Drive file or folder ID from any common Drive URL,
@@ -78,4 +78,18 @@ export function getSubjectDriveFolderUrl(chapterOrSubjectId, customFolders = {})
   const sid = DEFAULT_DRIVE_FOLDERS[chapterOrSubjectId] ? chapterOrSubjectId : subjectIdOf(chapterOrSubjectId);
   const id = (customFolders && customFolders[sid]) || DEFAULT_DRIVE_FOLDERS[sid] || DEFAULT_DRIVE_FOLDERS.root;
   return id ? `https://drive.google.com/drive/folders/${id}` : "https://drive.google.com";
+}
+
+export function getChapterDriveFolder(chapterId, customFolders = {}) {
+  const entry = CHAPTER_DRIVE_FOLDERS[chapterId];
+  if (entry && entry.id) {
+    return {
+      url: `https://drive.google.com/drive/folders/${entry.id}`,
+      name: entry.name
+    };
+  }
+  return {
+    url: getSubjectDriveFolderUrl(chapterId, customFolders),
+    name: ""
+  };
 }

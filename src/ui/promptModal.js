@@ -1,7 +1,7 @@
 import { h, extLink, icon } from "../dom.js";
 import { SLOTS, GEMINI_URL, SUBJECTS, subjectIdOf, subjectOf, codeOf } from "../syllabus.js";
 import { buildPrompt } from "../prompts.js";
-import { getSubjectDriveFolderUrl } from "../drive.js";
+import { getChapterDriveFolder } from "../drive.js";
 import { store } from "../storage.js";
 
 export function openPromptModal(chapter, initialSlotKey = "notes") {
@@ -20,7 +20,8 @@ export function openPromptModal(chapter, initialSlotKey = "notes") {
 
   const sid = subjectIdOf(chapter.id);
   const subj = subjectOf(chapter.id);
-  const driveUrl = getSubjectDriveFolderUrl(chapter.id, store.progress.driveFolders);
+  const chapterFolder = getChapterDriveFolder(chapter.id, store.progress.driveFolders);
+  const driveUrl = chapterFolder.url;
 
   const close = () => {
     backdrop.remove();
@@ -139,7 +140,7 @@ export function openPromptModal(chapter, initialSlotKey = "notes") {
         h("div", { class: "foot-left" },
           copyBtn,
           extLink(GEMINI_URL, { class: "btn" }, "Open Gemini", icon("external", 14)),
-          extLink(driveUrl, { class: "btn btn-subtle" }, icon("folder", 14), subj ? subj.driveFolder : "Drive folder")
+          extLink(driveUrl, { class: "btn btn-subtle", title: chapterFolder.name || "Open chapter Drive folder" }, icon("folder", 14), "Chapter folder")
         ),
         toast
       )

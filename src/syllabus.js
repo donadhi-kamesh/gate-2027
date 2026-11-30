@@ -13,20 +13,7 @@ export const SUBJECTS = {
   ga:  { name: "General Aptitude",        code: "GA",   examside: "general-aptitude",            driveFolder: "10 General Aptitude" }
 };
 
-// Organized Google Drive folder structure created under "GATE EC 2027"
-export const DEFAULT_DRIVE_FOLDERS = {
-  root: "18qYQIOkbKD_9_P7nAQso6PxLFm6NzSFb",
-  em:   "1y1O4M52Ja9aiA6cu870vqCpyY6AbzV2x",
-  net:  "1yhBihsbTvoUK4-PLaVtLEQUDnVQ-HMIG",
-  ss:   "1IWNsVisOLPSM6lsHow9TOxq6vYf1oVE0",
-  cs:   "14Qu0hqmTA58V--9kAgvPQ3aehJrjPezj",
-  dc:   "10wnoy5IRwFOrAL4eAv3sg1ns7XxaiZaT",
-  ed:   "1wIv4-TWC2wtbsnXuQGDvA-Qjdcw7ZwAZ",
-  ac:   "1JAKSH9xtFf_vHLMAwcbGDOJ4guqLHJmr",
-  cm:   "19UG4m3kqM5IhxfcramaRvu9ytSlMWGvJ",
-  emt:  "1rzNPvfvt7f2wnRStBdqPKDQ2zfih03Ty",
-  ga:   "1I7Y9HYMG4PKcMJYfc6INUVVZyfcA9O0k"
-};
+export { DEFAULT_DRIVE_FOLDERS, CHAPTER_DRIVE_FOLDERS } from "./driveFolders.js";
 
 const rng = (prefix, count) => Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`);
 

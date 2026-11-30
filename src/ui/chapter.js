@@ -3,7 +3,7 @@ import {
   ALL_CHAPTER_IDS, TICKS, SLOTS, SUBJECTS,
   subjectIdOf, subjectOf, codeOf, phaseOf
 } from "../syllabus.js";
-import { parseDriveUrl, getSubjectDriveFolderUrl } from "../drive.js";
+import { parseDriveUrl, getChapterDriveFolder } from "../drive.js";
 import { store } from "../storage.js";
 import { renderHeader, updateHeaderLive } from "./header.js";
 import { openPromptModal } from "./promptModal.js";
@@ -40,7 +40,11 @@ export function renderChapter(chapters, chapterId, slotKey, onRefresh) {
   const nextId = idx >= 0 && idx < ALL_CHAPTER_IDS.length - 1 ? ALL_CHAPTER_IDS[idx + 1] : null;
 
   const chState = store.getChapterState(chapterId);
-  const driveFolderUrl = getSubjectDriveFolderUrl(chapterId, store.progress.driveFolders);
+  const chapterFolder = getChapterDriveFolder(chapterId, store.progress.driveFolders);
+  const driveFolderUrl = chapterFolder.url;
+  const driveFolderPath = chapterFolder.name
+    ? `GATE EC 2027 / ${subj ? subj.driveFolder : "Drive"} / ${chapterFolder.name}`
+    : `GATE EC 2027 / ${subj ? subj.driveFolder : "Drive"}`;
   const examSideFallback = `https://questions.examside.com/past-years/gate/gate-ece/${SUBJECTS[sid].examside}`;
 
   // Top nav bar: breadcrumb + prev/next
@@ -85,7 +89,7 @@ export function renderChapter(chapters, chapterId, slotKey, onRefresh) {
         })
       ),
       h("div", { class: "quick-links" },
-        extLink(driveFolderUrl, { class: "btn btn-subtle small" }, icon("folder", 14), subj ? subj.driveFolder : "Drive folder", icon("external", 12)),
+        extLink(driveFolderUrl, { class: "btn btn-subtle small", title: driveFolderPath }, icon("folder", 14), "Chapter Drive folder", icon("external", 12)),
         ...pyqLinks
       )
     ),
@@ -154,7 +158,7 @@ export function renderChapter(chapters, chapterId, slotKey, onRefresh) {
     })
   );
 
-  const viewer = renderSlotPanel(ch, activeSlot, chState.slots[activeSlot], driveFolderUrl, subj, onRefresh);
+  const viewer = renderSlotPanel(ch, activeSlot, chState.slots[activeSlot], driveFolderUrl, driveFolderPath, onRefresh);
 
   // Compact personal scratchpad (optional notes saved to Firestore)
   const noteStatus = h("span", { class: "muted small" });
@@ -194,7 +198,7 @@ export function renderChapter(chapters, chapterId, slotKey, onRefresh) {
   );
 }
 
-function renderSlotPanel(chapter, slotKey, linked, driveFolderUrl, subj, onRefresh) {
+function renderSlotPanel(chapter, slotKey, linked, driveFolderUrl, driveFolderPath, onRefresh) {
   const slot = SLOTS.find(s => s.key === slotKey);
   const errorEl = h("p", { class: "form-error", hidden: true });
 
@@ -320,8 +324,8 @@ function renderSlotPanel(chapter, slotKey, linked, driveFolderUrl, subj, onRefre
           " and paste it into Gemini to generate a clean, focused PDF."
         ),
         h("li", null,
-          h("strong", null, "Save the PDF in your organized Drive folder: "),
-          extLink(driveFolderUrl, { class: "inline-link" }, `GATE EC 2027 / ${subj ? subj.driveFolder : "Drive"} ↗`)
+          h("strong", null, "Save the PDF in this chapter's Drive folder: "),
+          extLink(driveFolderUrl, { class: "inline-link" }, `${driveFolderPath} ↗`)
         ),
         h("li", null,
           h("strong", null, "Paste the Google Drive link below"),
