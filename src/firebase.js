@@ -6,15 +6,23 @@ import {
   browserSessionPersistence,
   browserPopupRedirectResolver,
   GoogleAuthProvider,
+  EmailAuthProvider,
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  sendSignInLinkToEmail,
+  isSignInWithEmailLink,
+  signInWithEmailLink,
+  linkWithCredential,
   signOut,
   onAuthStateChanged
 } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+
+const LS_EMAIL_LINK = "gate-ec-2027-email-link";
 
 // On Vercel production domain, proxy /__/auth/* same-origin (via vercel.json rewrites)
 // so Chrome/Safari third-party storage partitioning never drops Google redirect sign-in.
@@ -60,15 +68,43 @@ export function clearAuthError() {
   lastAuthError = null;
 }
 
-// Complete any pending redirect sign-in cleanly and surface errors visibly
-export const redirectReady = getRedirectResult(auth)
-  .then((res) => (res && res.user ? res.user : null))
-  .catch((err) => {
-    lastAuthError = err;
-    console.error("Google redirect sign-in failed:", err);
-    for (const fn of authErrorListeners) fn(err);
+function reportAuthError(err) {
+  lastAuthError = err;
+  console.error("Auth error:", err);
+  for (const fn of authErrorListeners) fn(err);
+}
+
+// Handle incoming passwordless email sign-in link OR pending Google redirect cleanly
+async function completePendingAuth() {
+  if (typeof window !== "undefined" && isSignInWithEmailLink(auth, window.location.href)) {
+    try {
+      let email = "";
+      try { email = localStorage.getItem(LS_EMAIL_LINK) || ""; } catch {}
+      if (!email) {
+        email = window.prompt("Enter your email to confirm sign-in:") || "";
+      }
+      if (email) {
+        const res = await signInWithEmailLink(auth, email.trim(), window.location.href);
+        try { localStorage.removeItem(LS_EMAIL_LINK); } catch {}
+        window.history.replaceState({}, document.title, window.location.origin + window.location.pathname + window.location.hash);
+        return res.user || null;
+      }
+    } catch (err) {
+      reportAuthError(err);
+      return null;
+    }
+  }
+
+  try {
+    const res = await getRedirectResult(auth);
+    return res && res.user ? res.user : null;
+  } catch (err) {
+    reportAuthError(err);
     return null;
-  });
+  }
+}
+
+export const redirectReady = completePendingAuth();
 
 export async function loginWithGoogle() {
   clearAuthError();
@@ -92,6 +128,34 @@ export async function loginWithEmail(email, password) {
 export async function signupWithEmail(email, password) {
   clearAuthError();
   return createUserWithEmailAndPassword(auth, email, password);
+}
+
+export async function sendPasswordSetupEmail(email) {
+  clearAuthError();
+  return sendPasswordResetEmail(auth, email);
+}
+
+export async function sendEmailSignInLink(email) {
+  clearAuthError();
+  const actionCodeSettings = {
+    url: window.location.origin + window.location.pathname,
+    handleCodeInApp: true
+  };
+  await sendSignInLinkToEmail(auth, email, actionCodeSettings);
+  try { localStorage.setItem(LS_EMAIL_LINK, email); } catch {}
+}
+
+export async function linkEmailPasswordToCurrentUser(password) {
+  clearAuthError();
+  const user = auth.currentUser;
+  if (!user || !user.email) throw new Error("No signed-in email account found.");
+  const cred = EmailAuthProvider.credential(user.email, password);
+  return linkWithCredential(user, cred);
+}
+
+export function hasPasswordProvider(user) {
+  if (!user || !Array.isArray(user.providerData)) return false;
+  return user.providerData.some(p => p.providerId === "password");
 }
 
 export async function logout() {

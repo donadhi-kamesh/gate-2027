@@ -1,11 +1,12 @@
 import { h, extLink, icon } from "../dom.js";
 import {
-  ALL_CHAPTER_IDS, TICKS, SLOTS, SUBJECTS,
-  subjectIdOf, subjectOf, codeOf, phaseOf
+  ALL_CHAPTER_IDS, TICKS, SLOTS, SUBJECTS, GEMINI_URL,
+  subjectIdOf, subjectOf, codeOf
 } from "../syllabus.js";
 import { parseDriveUrl, getChapterDriveFolder } from "../drive.js";
+import { buildPrompt } from "../prompts.js";
 import { store } from "../storage.js";
-import { renderHeader, updateHeaderLive } from "./header.js";
+import { renderHeader } from "./header.js";
 import { openPromptModal } from "./promptModal.js";
 
 function formatDate(ts) {
@@ -17,24 +18,172 @@ function formatDate(ts) {
   }
 }
 
-export function renderChapter(chapters, chapterId, slotKey, onRefresh) {
+/**
+ * Clean guided modal for adding or updating a PDF link for one of the 4 slots.
+ * Keeps clear step-by-step instructions right inside the Add flow.
+ */
+function openAddPdfModal(chapter, slotKey, existingLink, driveFolderUrl, driveFolderPath, onSaved) {
+  const prev = document.querySelector(".modal-backdrop");
+  if (prev) prev.remove();
+
+  const slot = SLOTS.find(s => s.key === slotKey);
+  const isEdit = Boolean(existingLink && existingLink.url);
+
+  const close = () => {
+    backdrop.remove();
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+
+  const copyToast = h("span", { class: "copy-toast", "aria-live": "polite" });
+  const errorEl = h("p", { class: "form-error", hidden: true });
+
+  const copyQuickPrompt = async () => {
+    const promptText = buildPrompt(chapter, slotKey, {
+      math: store.prefs.math || "latex",
+      output: store.prefs.output || "pdf"
+    });
+    try {
+      await navigator.clipboard.writeText(promptText);
+      copyToast.textContent = "Prompt copied!";
+    } catch {
+      close();
+      openPromptModal(chapter, slotKey);
+    }
+  };
+
+  const urlInput = h("input", {
+    type: "url",
+    class: "input",
+    placeholder: "https://drive.google.com/file/d/…",
+    value: existingLink ? existingLink.url : "",
+    required: true
+  });
+
+  const labelInput = h("input", {
+    type: "text",
+    class: "input",
+    placeholder: `Optional name (default: ${codeOf(chapter.id)} · ${slot.label})`,
+    value: existingLink ? (existingLink.label || "") : ""
+  });
+
+  const form = h("form", {
+    class: "add-pdf-form",
+    onsubmit: (e) => {
+      e.preventDefault();
+      errorEl.hidden = true;
+      const parsed = parseDriveUrl(urlInput.value);
+      if (!parsed) {
+        errorEl.textContent = "Please paste a valid Google Drive or PDF link.";
+        errorEl.hidden = false;
+        return;
+      }
+      store.saveSlotLink(chapter.id, slotKey, {
+        url: parsed.url,
+        fileId: parsed.id,
+        kind: parsed.kind,
+        label: labelInput.value.trim() || `${codeOf(chapter.id)} · ${slot.label}`
+      });
+      close();
+      onSaved();
+    }
+  },
+    h("label", { class: "field" },
+      h("span", null, "Google Drive PDF link"),
+      urlInput
+    ),
+    h("label", { class: "field" },
+      h("span", null, "Label ", h("span", { class: "muted" }, "(optional)")),
+      labelInput
+    ),
+    errorEl,
+    h("div", { class: "modal-actions" },
+      h("button", { type: "button", class: "btn", onclick: close }, "Cancel"),
+      h("button", { type: "submit", class: "btn primary" }, icon("link", 14), isEdit ? "Save changes" : "Save PDF link")
+    )
+  );
+
+  const stepsBox = h("div", { class: "guide-box" },
+    h("div", { class: "guide-step" },
+      h("span", { class: "step-num mono" }, "1"),
+      h("div", { class: "step-body" },
+        h("strong", null, "Generate the PDF in Gemini"),
+        h("p", { class: "muted small" },
+          slotKey === "pyq"
+            ? "Copy the prompt (Gemini searches real GATE EC PYQs itself) and paste it in Gemini."
+            : "Copy the tailored prompt for this chapter and paste it in Gemini to create a clean PDF."
+        ),
+        h("div", { class: "step-btns" },
+          h("button", { type: "button", class: "btn small primary", onclick: copyQuickPrompt }, icon("copy", 13), "Copy prompt"),
+          h("button", {
+            type: "button",
+            class: "btn small",
+            onclick: () => { close(); openPromptModal(chapter, slotKey); }
+          }, "View prompt"),
+          extLink(GEMINI_URL, { class: "btn small btn-ghost" }, "Open Gemini", icon("external", 12)),
+          copyToast
+        )
+      )
+    ),
+    h("div", { class: "guide-step" },
+      h("span", { class: "step-num mono" }, "2"),
+      h("div", { class: "step-body" },
+        h("strong", null, "Upload to this chapter's Google Drive folder"),
+        h("p", { class: "muted small" }, driveFolderPath),
+        h("div", { class: "step-btns" },
+          extLink(driveFolderUrl, { class: "btn small" }, icon("folder", 13), "Open Drive folder", icon("external", 12))
+        )
+      )
+    ),
+    h("div", { class: "guide-step" },
+      h("span", { class: "step-num mono" }, "3"),
+      h("div", { class: "step-body" },
+        h("strong", null, "Copy link from Drive & paste below"),
+        h("p", { class: "muted small" }, "Right-click the PDF in Drive → Share → Copy link, then paste it here.")
+      )
+    )
+  );
+
+  const backdrop = h("div", {
+    class: "modal-backdrop",
+    onclick: (e) => { if (e.target === backdrop) close(); }
+  },
+    h("div", { class: "modal modal-md", role: "dialog", "aria-modal": "true", "aria-label": `${isEdit ? "Edit" : "Add"} ${slot.label}` },
+      h("div", { class: "modal-head" },
+        h("div", null,
+          h("span", { class: "eyebrow mono" }, `${codeOf(chapter.id)} · ${slot.label}`),
+          h("h2", null, isEdit ? `Update ${slot.label} PDF` : `Add ${slot.label} PDF`)
+        ),
+        h("button", { type: "button", class: "icon-btn", "aria-label": "Close", onclick: close }, icon("x", 18))
+      ),
+      h("div", { class: "modal-body" },
+        stepsBox,
+        form
+      )
+    )
+  );
+
+  document.body.append(backdrop);
+  document.addEventListener("keydown", onKey);
+  urlInput.focus();
+}
+
+export function renderChapter(chapters, chapterId, onRefresh) {
   const ch = chapters[chapterId];
   if (!ch) {
     return h("div", { class: "page" },
       renderHeader(),
       h("main", { class: "container" },
-        h("div", { class: "card empty-search" },
-          h("p", null, "Chapter not found."),
+        h("div", { class: "empty-box" },
+          h("p", { class: "muted" }, "Chapter not found."),
           h("a", { class: "btn", href: "#" }, icon("arrowLeft", 15), "Back to all chapters")
         )
       )
     );
   }
 
-  const activeSlot = SLOTS.some(s => s.key === slotKey) ? slotKey : "notes";
   const sid = subjectIdOf(chapterId);
   const subj = subjectOf(chapterId);
-  const phase = phaseOf(chapterId);
   const idx = ALL_CHAPTER_IDS.indexOf(chapterId);
   const prevId = idx > 0 ? ALL_CHAPTER_IDS[idx - 1] : null;
   const nextId = idx >= 0 && idx < ALL_CHAPTER_IDS.length - 1 ? ALL_CHAPTER_IDS[idx + 1] : null;
@@ -47,31 +196,30 @@ export function renderChapter(chapters, chapterId, slotKey, onRefresh) {
     : `GATE EC 2027 / ${subj ? subj.driveFolder : "Drive"}`;
   const examSideFallback = `https://questions.examside.com/past-years/gate/gate-ece/${SUBJECTS[sid].examside}`;
 
-  // Top nav bar: breadcrumb + prev/next
+  const pyqLinks = ch.pyq && ch.pyq.length
+    ? ch.pyq.map(p => extLink(p.url, { class: "btn btn-ghost small" }, icon("book", 14), p.label, icon("external", 12)))
+    : [extLink(examSideFallback, { class: "btn btn-ghost small" }, icon("book", 14), "ExamSide PYQs", icon("external", 12))];
+
+  // Breadcrumb + prev/next
   const navBar = h("div", { class: "chapter-nav" },
     h("a", { class: "back-link", href: "#" }, icon("arrowLeft", 15), "All chapters"),
     h("div", { class: "prev-next" },
-      prevId ? h("a", { class: "btn btn-subtle small", href: `#c-${prevId}` }, icon("arrowLeft", 14), codeOf(prevId)) : null,
-      nextId ? h("a", { class: "btn btn-subtle small", href: `#c-${nextId}` }, codeOf(nextId), icon("arrowRight", 14)) : null
+      prevId ? h("a", { class: "btn btn-ghost small", href: `#c-${prevId}` }, icon("arrowLeft", 14), codeOf(prevId)) : null,
+      nextId ? h("a", { class: "btn btn-ghost small", href: `#c-${nextId}` }, codeOf(nextId), icon("arrowRight", 14)) : null
     )
   );
 
-  // Header card
-  const pyqLinks = ch.pyq && ch.pyq.length
-    ? ch.pyq.map(p => extLink(p.url, { class: "btn btn-subtle small" }, icon("book", 14), p.label, icon("external", 12)))
-    : [extLink(examSideFallback, { class: "btn btn-subtle small" }, icon("book", 14), "ExamSide PYQs", icon("external", 12))];
-
-  const headCard = h("section", { class: "card chapter-head-card" },
-    h("div", { class: "chapter-badges" },
-      h("span", { class: "code-tag mono" }, codeOf(chapterId)),
+  // Clean chapter header
+  const headSection = h("section", { class: "chapter-header" },
+    h("div", { class: "chapter-meta-row" },
+      h("span", { class: "code-pill mono" }, codeOf(chapterId)),
       h("span", { class: "muted small" }, subj ? subj.name : ""),
-      phase ? h("span", { class: "muted small hide-xs" }, `· ${phase.name}`) : null,
-      ch.new2027 ? h("span", { class: "tag tag-warm" }, "New in 2027") : null,
-      ch.priority === "high" ? h("span", { class: "tag tag-accent" }, "High priority") : null
+      ch.new2027 ? h("span", { class: "badge badge-warm" }, "New 2027") : null,
+      ch.priority === "high" ? h("span", { class: "badge badge-accent" }, "High priority") : null
     ),
     h("h1", { class: "chapter-title" }, ch.title),
     ch.syllabus ? h("p", { class: "syllabus-line" }, ch.syllabus) : null,
-    h("div", { class: "chapter-controls" },
+    h("div", { class: "chapter-bar" },
       h("div", { class: "tick-row" },
         TICKS.map(t => {
           const pressed = store.isTicked(chapterId, t.key);
@@ -79,33 +227,110 @@ export function renderChapter(chapters, chapterId, slotKey, onRefresh) {
             type: "button",
             class: "tick-btn" + (pressed ? " on" : ""),
             "aria-pressed": String(pressed),
-            onclick: (e) => {
-              const next = store.toggleTick(chapterId, t.key);
-              e.currentTarget.setAttribute("aria-pressed", String(next));
-              e.currentTarget.classList.toggle("on", next);
-              updateHeaderLive();
+            onclick: () => {
+              store.toggleTick(chapterId, t.key);
+              onRefresh();
             }
           }, h("span", { class: "tick-dot" }, icon("check", 13)), t.label);
         })
       ),
       h("div", { class: "quick-links" },
-        extLink(driveFolderUrl, { class: "btn btn-subtle small", title: driveFolderPath }, icon("folder", 14), "Chapter Drive folder", icon("external", 12)),
+        extLink(driveFolderUrl, { class: "btn btn-ghost small", title: driveFolderPath }, icon("folder", 14), "Drive folder", icon("external", 12)),
         ...pyqLinks
       )
-    ),
-    ch.pyqTip ? h("p", { class: "pyq-note small" }, h("strong", null, "PYQ note: "), ch.pyqTip) : null
+    )
   );
 
-  // Collapsible Subtopics Checklist (minimal & tucked neatly)
-  const subs = ch.subtopics || [];
-  const subDoneCount = store.getSubtopicCount(chapterId);
-  const subCountEl = h("span", { class: "mono small muted" }, `${subDoneCount}/${subs.length} covered`);
+  // 4 Simple, Direct Material Cards (Open PDF in new tab, or + Add PDF with instructions)
+  const pdfGrid = h("section", { class: "pdf-section" },
+    h("div", { class: "section-head" },
+      h("h2", null, "Study PDFs"),
+      h("span", { class: "muted small" }, "Opens directly in a new tab")
+    ),
+    h("div", { class: "pdf-grid" },
+      SLOTS.map(slot => {
+        const linked = chState.slots[slot.key];
+        const hasPdf = Boolean(linked && linked.url);
 
-  const subtopicsCard = subs.length
-    ? h("details", { class: "card subtopics-card" },
-        h("summary", { class: "subtopics-head" },
+        if (hasPdf) {
+          return h("div", { class: "pdf-card is-ready" },
+            h("div", { class: "pdf-card-top" },
+              h("div", { class: "pdf-card-title" },
+                h("strong", null, slot.label),
+                h("span", { class: "status-chip ready" }, icon("check", 12), "Added")
+              ),
+              h("p", { class: "muted small pdf-card-desc" },
+                (linked.label || slot.hint) + (linked.updatedAt ? ` · ${formatDate(linked.updatedAt)}` : "")
+              )
+            ),
+            h("div", { class: "pdf-card-actions" },
+              extLink(linked.url, { class: "btn primary pdf-main-btn" },
+                icon("fileText", 15),
+                "Open PDF",
+                icon("external", 13)
+              ),
+              h("div", { class: "pdf-sub-actions" },
+                h("button", {
+                  type: "button",
+                  class: "text-action",
+                  onclick: () => openPromptModal(ch, slot.key)
+                }, "Prompt"),
+                h("span", { class: "dot-sep" }, "·"),
+                h("button", {
+                  type: "button",
+                  class: "text-action",
+                  onclick: () => openAddPdfModal(ch, slot.key, linked, driveFolderUrl, driveFolderPath, onRefresh)
+                }, "Edit link"),
+                h("span", { class: "dot-sep" }, "·"),
+                h("button", {
+                  type: "button",
+                  class: "text-action danger-link",
+                  onclick: () => {
+                    store.removeSlotLink(chapterId, slot.key);
+                    onRefresh();
+                  }
+                }, "Remove")
+              )
+            )
+          );
+        }
+
+        return h("div", { class: "pdf-card" },
+          h("div", { class: "pdf-card-top" },
+            h("div", { class: "pdf-card-title" },
+              h("strong", null, slot.label),
+              h("span", { class: "status-chip" }, "Not added")
+            ),
+            h("p", { class: "muted small pdf-card-desc" }, slot.hint)
+          ),
+          h("div", { class: "pdf-card-actions" },
+            h("button", {
+              type: "button",
+              class: "btn pdf-main-btn",
+              onclick: () => openAddPdfModal(ch, slot.key, null, driveFolderUrl, driveFolderPath, onRefresh)
+            }, icon("link", 15), "+ Add PDF"),
+            h("div", { class: "pdf-sub-actions" },
+              h("button", {
+                type: "button",
+                class: "text-action",
+                onclick: () => openPromptModal(ch, slot.key)
+              }, icon("sparkles", 12), "View / Copy prompt")
+            )
+          )
+        );
+      })
+    )
+  );
+
+  // Collapsible Subtopics Checklist
+  const subs = ch.subtopics || [];
+  const subCountEl = h("span", { class: "mono small muted" }, `${store.getSubtopicCount(chapterId)}/${subs.length}`);
+
+  const subtopicsSection = subs.length
+    ? h("details", { class: "collapse-card" },
+        h("summary", { class: "collapse-head" },
           icon("chevronRight", 16),
-          h("span", { class: "subtopics-title" }, "Syllabus subtopics checklist"),
+          h("span", { class: "collapse-title" }, "Syllabus subtopics"),
           subCountEl
         ),
         h("div", { class: "subtopics-grid" },
@@ -118,7 +343,7 @@ export function renderChapter(chapters, chapterId, slotKey, onRefresh) {
                 onchange: (e) => {
                   store.toggleSubtopic(chapterId, i);
                   e.target.closest(".subtopic-item")?.classList.toggle("checked", e.target.checked);
-                  subCountEl.textContent = `${store.getSubtopicCount(chapterId)}/${subs.length} covered`;
+                  subCountEl.textContent = `${store.getSubtopicCount(chapterId)}/${subs.length}`;
                 }
               }),
               h("span", null, topic)
@@ -128,215 +353,41 @@ export function renderChapter(chapters, chapterId, slotKey, onRefresh) {
       )
     : null;
 
-  // Materials Workspace: Left rail (4 slots) + Right panel (Google Drive link + preview)
-  const rail = h("nav", { class: "slot-rail", "aria-label": "Study materials" },
-    h("div", { class: "rail-head" },
-      h("h2", null, "Materials & Prompts"),
-      h("span", { class: "muted small" }, "Saved in Google Drive")
-    ),
-    SLOTS.map(s => {
-      const linked = chState.slots[s.key];
-      const isCurrent = s.key === activeSlot;
-      return h("div", { class: "slot-card" + (isCurrent ? " active" : "") },
-        h("a", {
-          href: `#c-${chapterId}-${s.key}`,
-          class: "slot-main",
-          "aria-current": isCurrent ? "page" : null
-        },
-          h("span", { class: "slot-name" }, s.label),
-          linked && linked.url
-            ? h("span", { class: "slot-status linked" }, icon("check", 12), "Linked in Drive")
-            : h("span", { class: "slot-status" }, s.hint)
-        ),
-        h("button", {
-          type: "button",
-          class: "prompt-mini",
-          title: `Open ${s.label} prompt`,
-          onclick: () => openPromptModal(ch, s.key)
-        }, icon("sparkles", 13), "Prompt")
-      );
-    })
-  );
-
-  const viewer = renderSlotPanel(ch, activeSlot, chState.slots[activeSlot], driveFolderUrl, driveFolderPath, onRefresh);
-
-  // Compact personal scratchpad (optional notes saved to Firestore)
+  // Compact collapsible Quick Notes
   const noteStatus = h("span", { class: "muted small" });
   let noteTimer = null;
-  const noteArea = h("textarea", {
-    class: "note-textarea",
-    rows: "3",
-    placeholder: "Optional quick notes for this chapter (weak concepts, page numbers, extra links)…",
-    value: chState.note || "",
-    oninput: (e) => {
-      noteStatus.textContent = "Saving…";
-      clearTimeout(noteTimer);
-      noteTimer = setTimeout(() => {
-        store.saveChapterNote(chapterId, e.target.value);
-        noteStatus.textContent = "Saved";
-      }, 500);
-    }
-  });
-
-  const noteCard = h("section", { class: "card note-card" },
-    h("div", { class: "note-head" },
-      h("h2", null, "Quick notes"),
+  const noteSection = h("details", { class: "collapse-card", open: Boolean(chState.note) },
+    h("summary", { class: "collapse-head" },
+      icon("chevronRight", 16),
+      h("span", { class: "collapse-title" }, "Quick notes"),
       noteStatus
     ),
-    noteArea
+    h("div", { class: "note-body" },
+      h("textarea", {
+        class: "note-textarea",
+        rows: "3",
+        placeholder: "Weak areas, reminders, or extra links for this chapter…",
+        value: chState.note || "",
+        oninput: (e) => {
+          noteStatus.textContent = "Saving…";
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(() => {
+            store.saveChapterNote(chapterId, e.target.value);
+            noteStatus.textContent = "Saved";
+          }, 500);
+        }
+      })
+    )
   );
 
   return h("div", { class: "page" },
     renderHeader(),
     h("main", { class: "container chapter-container" },
       navBar,
-      headCard,
-      subtopicsCard,
-      h("section", { class: "workspace" }, rail, viewer),
-      noteCard
+      headSection,
+      pdfGrid,
+      subtopicsSection,
+      noteSection
     )
   );
-}
-
-function renderSlotPanel(chapter, slotKey, linked, driveFolderUrl, driveFolderPath, onRefresh) {
-  const slot = SLOTS.find(s => s.key === slotKey);
-  const errorEl = h("p", { class: "form-error", hidden: true });
-
-  const buildLinkForm = (initialUrl = "", initialLabel = "", onCancel = null) => {
-    const urlInput = h("input", {
-      type: "url",
-      class: "input",
-      placeholder: "Paste Google Drive file link…",
-      value: initialUrl,
-      required: true
-    });
-    const labelInput = h("input", {
-      type: "text",
-      class: "input input-label",
-      placeholder: "Optional label (e.g. v1 PDF)",
-      value: initialLabel
-    });
-
-    const form = h("form", {
-      class: "link-form",
-      onsubmit: (e) => {
-        e.preventDefault();
-        errorEl.hidden = true;
-        const parsed = parseDriveUrl(urlInput.value);
-        if (!parsed) {
-          errorEl.textContent = "Please enter a valid Google Drive link or URL.";
-          errorEl.hidden = false;
-          return;
-        }
-        store.saveSlotLink(chapter.id, slotKey, {
-          url: parsed.url,
-          fileId: parsed.id,
-          kind: parsed.kind,
-          label: labelInput.value.trim() || `${codeOf(chapter.id)} · ${slot.label}`
-        });
-        onRefresh();
-      }
-    },
-      h("div", { class: "link-inputs" }, urlInput, labelInput),
-      h("div", { class: "link-form-actions" },
-        h("button", { type: "submit", class: "btn primary" }, icon("link", 14), initialUrl ? "Update link" : "Attach Drive link"),
-        onCancel ? h("button", { type: "button", class: "btn", onclick: onCancel }, "Cancel") : null
-      ),
-      errorEl
-    );
-    return form;
-  };
-
-  const panel = h("div", { class: "card viewer-card" });
-
-  if (linked && linked.url) {
-    const parsed = parseDriveUrl(linked.url);
-    const previewUrl = parsed ? parsed.previewUrl : null;
-    const editHost = h("div", { class: "edit-link-box", hidden: true });
-
-    const head = h("div", { class: "viewer-head" },
-      h("div", { class: "viewer-title" },
-        h("h2", null, slot.label),
-        h("small", { class: "muted" },
-          (linked.label || "Linked file") + (linked.updatedAt ? ` · linked ${formatDate(linked.updatedAt)}` : "")
-        )
-      ),
-      h("div", { class: "viewer-actions" },
-        h("button", { type: "button", class: "btn btn-subtle small", onclick: () => openPromptModal(chapter, slotKey) }, icon("sparkles", 14), "Prompt"),
-        extLink(linked.url, { class: "btn btn-subtle small" }, "Open in Drive", icon("external", 13)),
-        h("button", {
-          type: "button",
-          class: "btn btn-subtle small",
-          onclick: () => {
-            if (!editHost.hidden) { editHost.hidden = true; return; }
-            editHost.replaceChildren(buildLinkForm(linked.url, linked.label || "", () => { editHost.hidden = true; }));
-            editHost.hidden = false;
-          }
-        }, "Edit link"),
-        h("button", {
-          type: "button",
-          class: "btn btn-subtle danger-text small",
-          title: "Unlink file",
-          onclick: () => {
-            store.removeSlotLink(chapter.id, slotKey);
-            onRefresh();
-          }
-        }, icon("trash", 14))
-      )
-    );
-
-    const body = previewUrl
-      ? h("div", { class: "pdf-frame-wrap" },
-          h("iframe", {
-            class: "pdf-frame",
-            src: previewUrl,
-            title: `${slot.label} preview for ${chapter.title}`,
-            allow: "autoplay"
-          }),
-          h("div", { class: "frame-hint muted small" },
-            "If Google Drive asks for access, make sure you're signed into your Google account in this browser or ",
-            extLink(linked.url, { class: "inline-link" }, "open the file directly in Drive"),
-            "."
-          )
-        )
-      : h("div", { class: "viewer-empty" },
-          icon("fileText", 28),
-          h("p", null, "This link is attached and ready to open."),
-          extLink(linked.url, { class: "btn primary" }, "Open linked file", icon("external", 14))
-        );
-
-    panel.append(head, editHost, body);
-  } else {
-    const head = h("div", { class: "viewer-head" },
-      h("div", { class: "viewer-title" },
-        h("h2", null, slot.label),
-        h("small", { class: "muted" }, slot.hint)
-      ),
-      h("div", { class: "viewer-actions" },
-        h("button", { type: "button", class: "btn primary small", onclick: () => openPromptModal(chapter, slotKey) }, icon("sparkles", 14), "Open prompt")
-      )
-    );
-
-    const empty = h("div", { class: "viewer-empty" },
-      h("ol", { class: "steps-list" },
-        h("li", null,
-          h("strong", null, "Copy the balanced prompt"),
-          " and paste it into Gemini to generate a clean, focused PDF."
-        ),
-        h("li", null,
-          h("strong", null, "Save the PDF in this chapter's Drive folder: "),
-          extLink(driveFolderUrl, { class: "inline-link" }, `${driveFolderPath} ↗`)
-        ),
-        h("li", null,
-          h("strong", null, "Paste the Google Drive link below"),
-          " — it saves to Firebase and previews right inside this space."
-        )
-      ),
-      buildLinkForm()
-    );
-
-    panel.append(head, empty);
-  }
-
-  return panel;
 }

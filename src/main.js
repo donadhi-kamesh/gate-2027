@@ -14,8 +14,8 @@ let lastRoute = "";
 
 function parseHash() {
   const hash = (window.location.hash || "").replace(/^#/, "");
-  const m = hash.match(/^c-([a-z]+\d+)(?:-(notes|revision|practice|pyq))?$/);
-  if (m) return { view: "chapter", chapterId: m[1], slotKey: m[2] || "notes" };
+  const m = hash.match(/^c-([a-z]+\d+)/);
+  if (m) return { view: "chapter", chapterId: m[1] };
   return { view: "tracker" };
 }
 
@@ -27,7 +27,7 @@ function render(preserveScroll = false) {
   const sameChapter = routeKey === lastRoute && route.view === "chapter";
 
   const viewNode = route.view === "chapter"
-    ? renderChapter(chapters, route.chapterId, route.slotKey, () => render(true))
+    ? renderChapter(chapters, route.chapterId, () => render(true))
     : renderTracker(chapters, () => render(true));
 
   appEl.replaceChildren(viewNode);
@@ -45,7 +45,6 @@ store.subscribe((scope) => {
     updateHeaderLive();
     return;
   }
-  // Avoid disrupting active typing or open modals
   const active = document.activeElement;
   const typing = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA");
   if (typing && scope !== "auth") {
