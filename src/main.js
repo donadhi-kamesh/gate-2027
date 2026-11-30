@@ -7,6 +7,7 @@ import { updateHeaderLive } from "./ui/header.js";
 
 const appEl = document.getElementById("app");
 let chapters = {};
+let dataLoaded = false;
 let lastRoute = "";
 
 function parseHash() {
@@ -17,6 +18,7 @@ function parseHash() {
 }
 
 function render(preserveScroll = false) {
+  if (!dataLoaded) return;
   const y = window.scrollY;
   const route = parseHash();
   const routeKey = route.view === "chapter" ? `c-${route.chapterId}` : "tracker";
@@ -61,6 +63,7 @@ async function boot() {
   store.init();
   const data = await loadSyllabusData();
   chapters = data.chapters;
+  dataLoaded = true;
   render(false);
 }
 
